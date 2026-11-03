@@ -11,6 +11,9 @@
 #include "Cart3d.h"
 #include "Communication.h"
 #include "Conc.h"
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+#include "SedimentCutCellFields.h"
+#endif
 #include "Display.h"
 #include "dsolver.h"
 #include "Dtime.h"
@@ -697,6 +700,21 @@ Display_progress(params,"Turbulent model has been created successfully...\n");
 		}
 	}
 #endif
+#endif
+
+	/* B.3 P1b repair keys: refuse them in a build that cannot honour them. */
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+	if (!params->resume)
+		Conc_zero_tracer_in_support(data_bag);
+	/* cut-cell geometry for the first profiles and the first stage */
+	SCC_update_geometry(data_bag);
+#else
+	if (params->yang_support_capacity || params->sediment_scalar_seal ||
+	    params->sediment_tracer_init_zero || params->ice_phase_advection != 1 ||
+	    params->sediment_salt_audit != 0 || params->sediment_cut_cell != 0)
+		Display_error("yang_support_capacity / sediment_scalar_seal / sediment_tracer_init_zero / "
+		              "ice_phase_advection / sediment_salt_audit / sediment_cut_cell need a build with "
+		              "VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT");
 #endif
 
 	/*------------------------------------------------------------------------*/

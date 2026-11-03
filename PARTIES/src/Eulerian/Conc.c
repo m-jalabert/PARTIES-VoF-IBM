@@ -12,6 +12,10 @@
 #include "Array.h"
 #include "Cart3d.h"
 #include "Lagrangian.h"
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+#include "VOF_DIFFUSE.h"
+#include "SedimentCutCellFields.h"
+#endif
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -77,14 +81,47 @@ static double ***Conc_yang_capacity_field(Cart3d_bag *data_bag) {
 	double ***cs = data_bag->vof->C_S;
 	if (buf == NULL)
 		buf = Memory_allocate_flow_variable(grid, data_bag->params);
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+	/* The ice transport sets C_L = 0 AND ice = 0 wherever C_S >= cutoff (the
+	 * sphere r <= R), so C_L + C_S = C_S there reads the grain as part ice.
+	 * The first mask move then removed int (1-C_S) S over the sphere from the
+	 * inventory (0.17-0.21 in B.3 P1b, 99.5-100% of the startup drop), and a
+	 * cell crossing r = R jumps between capacity ~1 and ~0.05 as the grain
+	 * moves.  The non-ice fraction there is 1. */
+	const int support_one = data_bag->params->yang_support_capacity;
+#endif
 	for (int k = grid->L_Ks; k < grid->L_Ke; k++)
 		for (int j = grid->L_Js; j < grid->L_Je; j++)
-			for (int i = grid->L_Is; i < grid->L_Ie; i++)
+			for (int i = grid->L_Is; i < grid->L_Ie; i++) {
 				buf[k][j][i] = cl[k][j][i] + cs[k][j][i];
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+				if (support_one && cs[k][j][i] >= DIFFUSE_SOLID_MASS_CUTOFF)
+					buf[k][j][i] = 1.0;
+#endif
+			}
 	return buf;
 #else
 	return data_bag->vof->C_L;
 #endif
+}
+#endif
+
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+/* The resolved grain is impermeable to the liquid-phase species: a field that
+ * does not diffuse in ice (kappa_ice_ratio < 1) or the Yang salt gets no
+ * diffusive flux across a face that touches the support.  Without this the
+ * grain interior, initialised with ambient tracer and salinity, leaks into the
+ * wake (0.26 grain volumes of interior tracer at 4 d in P1b, decaying at a
+ * resolution-dependent rate).  Temperature still conducts through the grain. */
+static inline int Conc_support_sealed(Parameters *params, int iconc) {
+	return params->sediment_scalar_seal &&
+	       (params->kappa_ice_ratio[iconc] < 1.0 ||
+	        (params->yang_salt_transport && iconc == 1));
+}
+
+static inline double Conc_support_open(double a, double b) {
+	return (a >= DIFFUSE_SOLID_MASS_CUTOFF || b >= DIFFUSE_SOLID_MASS_CUTOFF)
+	       ? 0.0 : 1.0;
 }
 #endif
 
@@ -147,7 +184,7 @@ static double Conc_innerProd(double ***vec1, double ***vec2, double ***fliq,
  */
 /******************************************************************************/
 static void Conc_laplacian(double ***Ax, double ***x, double ***fliq,
-		MAC_grid *grid, Parameters *params, int iconc) {
+		double ***cs_seal, VolumeFraction *scc, MAC_grid *grid, Parameters *params, int iconc) {
 
 	int i, j, k;
 
@@ -211,12 +248,37 @@ static void Conc_laplacian(double ***Ax, double ***x, double ***fliq,
 					lamF = Conc_phase_kappa(fliq[k][j][i], fliq[k+1][j][i], kr);
 					lamB = Conc_phase_kappa(fliq[k][j][i], fliq[k-1][j][i], kr);
 				}
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+				if (cs_seal != NULL) {
+					const double c0 = cs_seal[k][j][i];
+					lamE *= Conc_support_open(c0, cs_seal[k][j][i+1]);
+					lamW *= Conc_support_open(c0, cs_seal[k][j][i-1]);
+					lamN *= Conc_support_open(c0, cs_seal[k][j+1][i]);
+					lamS *= Conc_support_open(c0, cs_seal[k][j-1][i]);
+					lamF *= Conc_support_open(c0, cs_seal[k+1][j][i]);
+					lamB *= Conc_support_open(c0, cs_seal[k-1][j][i]);
+				}
+#endif
 
 				double inv_capacity = yang_salt
 					? 1.0 / (Conc_clamped_liquid(fliq[k][j][i]) + delta)
 					: 1.0;
+				double capacity = 1.0;
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+				if (scc != NULL) {
+					/* cut-cell content form: theta on the time diagonal,
+					 * face openings on the diffusion faces */
+					capacity = SCC_capacity(scc->scc_theta[k][j][i]);
+					lamE *= scc->scc_Ax[k][j][i+1];
+					lamW *= scc->scc_Ax[k][j][i];
+					lamN *= scc->scc_Ay[k][j+1][i];
+					lamS *= scc->scc_Ay[k][j][i];
+					lamF *= scc->scc_Az[k+1][j][i];
+					lamB *= scc->scc_Az[k][j][i];
+				}
+#endif
 
-				Ax[k][j][i] = idtimeb * x[k][j][i]
+				Ax[k][j][i] = idtimeb * capacity * x[k][j][i]
 				  - iPe * inv_capacity * iddx * ( lamE * (x[k][j][i+1] - x[k][j][i])
 				                 - lamW * (x[k][j][i] - x[k][j][i-1]) )
 				  - iPe * inv_capacity * iddy * ( lamN * (x[k][j+1][i] - x[k][j][i])
@@ -228,6 +290,8 @@ static void Conc_laplacian(double ***Ax, double ***x, double ***fliq,
 	}
 #else
 	(void)fliq;
+	(void)cs_seal;
+	(void)scc;
 
 	double ac = idtimeb + 2.0 * iPe * (iddx + iddy + iddz);
 	double ax = -iPe * iddx;
@@ -680,6 +744,10 @@ for (iconc=0; iconc<NConc; iconc++) {
 	if (iconc == 2 && params->meltwater_tracer)
 		Conc_add_meltwater_RHS(data_bag);
 #endif
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+	// Cut-cell content form: theta_old c and the swept blocking volumes
+	SCC_add_rhs(data_bag, iconc);
+#endif
 	T2 = MPI_Wtime();
 	timer->Wtime_c_rhs += T2 - T1;
 
@@ -695,6 +763,10 @@ for (iconc=0; iconc<NConc; iconc++) {
 		Conc_solve_fully_explicit(iconc, data_bag);
 	#elif defined CONC_SOLVE_CG
 		Conc_solve_cg(iconc, data_bag);
+#endif
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+		// Cut-cell content form: merge small cut cells (conservative)
+		SCC_merge(data_bag, iconc);
 #endif
 
 
@@ -2407,6 +2479,12 @@ void Conc_compute_yang_salt_source(Cart3d_bag *data_bag) {
 	double ***melt = vof->melt_src;
 	double ***src = vof->yang_salt_src;
 	double ***src_old = vof->yang_salt_src_old;
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+	/* Cut-cell salt carries content theta S, so the source per unit fluid
+	 * volume is scaled by theta (1 wherever melt_src is non-zero, unless a
+	 * grain touches the ice). */
+	double ***theta = SCC_active(params, 1) ? vof->scc_theta : NULL;
+#endif
 
 	Array_copy_withghost(src, src_old, grid, params);
 	Array_set_withghost(src, 0.0, grid, params);
@@ -2423,6 +2501,10 @@ void Conc_compute_yang_salt_source(Cart3d_bag *data_bag) {
 					/ (Conc_clamped_liquid(F[k][j][i]) + delta);
 				src[k][j][i] = -S[k][j][i] * inv_liquid
 					* melt[k][j][i];
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+				if (theta != NULL)
+					src[k][j][i] *= SCC_capacity(theta[k][j][i]);
+#endif
 			}
 		}
 	}
@@ -2460,6 +2542,95 @@ void Conc_add_yang_salt_RHS(Cart3d_bag *data_bag) {
 				rhs[k][j][i] += GAMB[stage] * src[k][j][i]
 				              + ZETB[stage] * src_old[k][j][i];
 }
+
+
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+/******************************************************************************/
+/* Salt inventory the solver conserves: int (F+delta) S with the Yang capacity
+ * actually in use (int S for the volume-averaged operator), times theta for the
+ * cut-cell salt.  Physical cells only.  *support receives the part inside the
+ * sediment support. */
+/******************************************************************************/
+double Conc_salt_inventory(Cart3d_bag *data_bag, double *support) {
+
+	MAC_grid *grid = data_bag->grid;
+	Parameters *params = data_bag->params;
+	double local[2] = {0.0, 0.0}, total[2] = {0.0, 0.0};
+
+	if (params->NConc < 2) {
+		if (support) *support = 0.0;
+		return 0.0;
+	}
+	const int yang = params->yang_salt_transport;
+	double ***S = data_bag->c[1]->data;
+	double ***F = yang ? Conc_yang_capacity_field(data_bag) : NULL;
+	double ***cs = data_bag->vof->C_S;
+	double ***theta = SCC_active(params, 1) ? data_bag->vof->scc_theta : NULL;
+	const double delta = params->yang_salt_delta;
+
+	const int i_end = min(grid->NX - 1, grid->G_Ie);
+	const int j_end = min(grid->NY - 1, grid->G_Je);
+	const int k_end = min(grid->NZ - 1, grid->G_Ke);
+	for (int k = grid->G_Ks; k < k_end; ++k)
+		for (int j = grid->G_Js; j < j_end; ++j)
+			for (int i = grid->G_Is; i < i_end; ++i) {
+				const double dv = grid->dx_u[i] * grid->dy_v[j] * grid->dz_w[k];
+				const double w = yang ? Conc_clamped_liquid(F[k][j][i]) + delta : 1.0;
+				double q = w * S[k][j][i] * dv;
+				if (theta != NULL)
+					q *= SCC_capacity(theta[k][j][i]);
+				local[0] += q;
+				if (cs[k][j][i] >= DIFFUSE_SOLID_MASS_CUTOFF)
+					local[1] += q;
+			}
+	MPI_Allreduce(local, total, 2, MPI_DOUBLE, MPI_SUM, PCW);
+	if (support) *support = total[1];
+	return total[0];
+}
+
+
+/******************************************************************************/
+/* sediment_tracer_init_zero: the grain carries no meltwater.  Conc init 38 is
+ * horizontally uniform, so the sphere starts with the ambient tracer (about
+ * 0.29 of its volume at the P1b release depth), which the grain then carries
+ * down and sheds into its wake.  Called once at t = 0, after C_S exists. */
+/******************************************************************************/
+void Conc_zero_tracer_in_support(Cart3d_bag *data_bag) {
+
+	MAC_grid *grid = data_bag->grid;
+	Parameters *params = data_bag->params;
+
+	if (!params->sediment_tracer_init_zero || !params->meltwater_tracer
+	    || params->NConc < 3 || params->sediment_cut_cell)
+		return;   /* in cut-cell form the grain interior has no capacity */
+
+	double ***c = data_bag->c[2]->data;
+	double ***cs = data_bag->vof->C_S;
+	double local = 0.0, removed = 0.0;
+	const int i_end = min(grid->NX - 1, grid->G_Ie);
+	const int j_end = min(grid->NY - 1, grid->G_Je);
+	const int k_end = min(grid->NZ - 1, grid->G_Ke);
+	for (int k = grid->G_Ks; k < k_end; ++k)
+		for (int j = grid->G_Js; j < j_end; ++j)
+			for (int i = grid->G_Is; i < i_end; ++i)
+				if (cs[k][j][i] >= DIFFUSE_SOLID_MASS_CUTOFF)
+					local += c[k][j][i] * grid->dx_u[i] * grid->dy_v[j] * grid->dz_w[k];
+	MPI_Allreduce(&local, &removed, 1, MPI_DOUBLE, MPI_SUM, PCW);
+
+	for (int k = grid->L_Ks; k < grid->L_Ke; ++k)
+		for (int j = grid->L_Js; j < grid->L_Je; ++j)
+			for (int i = grid->L_Is; i < grid->L_Ie; ++i)
+				if (cs[k][j][i] >= DIFFUSE_SOLID_MASS_CUTOFF)
+					c[k][j][i] = 0.0;
+	Conc_set_boundary_values(c, 2, CENTRAL_FULL, grid, params);
+
+	char msg[160];
+	snprintf(msg, sizeof(msg),
+	         "SEDIMENT_TRACER_INIT removed tracer volume %.12e from the sediment support\n",
+	         removed);
+	Display_progress(params, msg);
+}
+#endif // VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
 
 
 #endif // PHASE_CHANGE && VOF_DIFFUSE
@@ -3803,6 +3974,120 @@ with diagonal preconditioner see Saad 2003 iterative methods
 /******************************************************************************/
 
 
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+/*
+ Diagonal of Conc_laplacian on the cut-cell path, without the seal.  fliq is
+ the non-ice fraction.  The meltwater tracer uses the phase-weighted face
+ diffusivity; the Yang salt uses its face capacities and 1/(F+delta).
+ */
+static void Conc_scc_diagonal(double ***D, double ***fliq, VolumeFraction *scc,
+		MAC_grid *grid, Parameters *params, int iconc) {
+
+	const int Ie = min(grid->G_Ie, grid->NX - 1);
+	const int Je = min(grid->G_Je, grid->NY - 1);
+	const int Ke = min(grid->G_Ke, grid->NZ - 1);
+	const double iddx = grid->idx_c[1] * grid->idx_c[1];
+	const double iddy = grid->idy_c[1] * grid->idy_c[1];
+	const double iddz = grid->idz_c[1] * grid->idz_c[1];
+	const double iPe = 1.0 / params->Pe[iconc];
+	const double BET[] = {BETA};
+	const double idtimeb = 1.0 / (BET[params->which_stage] * params->dt);
+	const double kr = Conc_phase_kappa_ratio(params, iconc);
+	const int yang_salt = params->yang_salt_transport && iconc == 1;
+	const double delta = params->yang_salt_delta;
+
+	for (int k = grid->G_Ks; k < Ke; k++)
+		for (int j = grid->G_Js; j < Je; j++)
+			for (int i = grid->G_Is; i < Ie; i++) {
+				const double f0 = fliq[k][j][i];
+				double lx, ly, lz, inv_capacity = 1.0;
+				if (yang_salt) {
+					lx = Conc_yang_salt_face_capacity(f0, fliq[k][j][i+1], delta) * scc->scc_Ax[k][j][i+1]
+					   + Conc_yang_salt_face_capacity(f0, fliq[k][j][i-1], delta) * scc->scc_Ax[k][j][i];
+					ly = Conc_yang_salt_face_capacity(f0, fliq[k][j+1][i], delta) * scc->scc_Ay[k][j+1][i]
+					   + Conc_yang_salt_face_capacity(f0, fliq[k][j-1][i], delta) * scc->scc_Ay[k][j][i];
+					lz = Conc_yang_salt_face_capacity(f0, fliq[k+1][j][i], delta) * scc->scc_Az[k+1][j][i]
+					   + Conc_yang_salt_face_capacity(f0, fliq[k-1][j][i], delta) * scc->scc_Az[k][j][i];
+					inv_capacity = 1.0 / (Conc_clamped_liquid(f0) + delta);
+				} else {
+					lx = Conc_phase_kappa(f0, fliq[k][j][i+1], kr) * scc->scc_Ax[k][j][i+1]
+					   + Conc_phase_kappa(f0, fliq[k][j][i-1], kr) * scc->scc_Ax[k][j][i];
+					ly = Conc_phase_kappa(f0, fliq[k][j+1][i], kr) * scc->scc_Ay[k][j+1][i]
+					   + Conc_phase_kappa(f0, fliq[k][j-1][i], kr) * scc->scc_Ay[k][j][i];
+					lz = Conc_phase_kappa(f0, fliq[k+1][j][i], kr) * scc->scc_Az[k+1][j][i]
+					   + Conc_phase_kappa(f0, fliq[k-1][j][i], kr) * scc->scc_Az[k][j][i];
+				}
+				D[k][j][i] = idtimeb * SCC_capacity(scc->scc_theta[k][j][i])
+				           + iPe * inv_capacity * (iddx * lx + iddy * ly + iddz * lz);
+			}
+}
+
+/*
+ Jacobi-preconditioned CG for the cut-cell tracer.  Capacities range from 1
+ down to SCC_THETA_FLOOR, so plain CG stalls on small cut cells and diverged
+ in the first dev6 smoke run; the diagonal scaling solves closed and nearly
+ closed cells in one step.  Same operator, right-hand side and stopping test
+ as Conc_solve_cg; z and the diagonal use the merging work arrays.
+ */
+static int Conc_solve_pcg_scc(int iconc, Cart3d_bag *data_bag, double ***fliq,
+		VolumeFraction *scc) {
+
+	MAC_grid *grid = data_bag->grid;
+	Parameters *params = data_bag->params;
+	double ***data = data_bag->c[iconc]->data;
+	double ***rhs = data_bag->c[iconc]->ng_rhs;
+	double ***r = data_bag->c[0]->ng_r;
+	double ***d = data_bag->c[0]->d;
+	double ***Ad = data_bag->c[0]->ng_Ad;
+	double ***z = scc->scc_q;
+	double ***D = scc->scc_w;
+	const double EPS = 1e-16;
+	const int Ie = min(grid->G_Ie, grid->NX - 1);
+	const int Je = min(grid->G_Je, grid->NY - 1);
+	const int Ke = min(grid->G_Ke, grid->NZ - 1);
+	const double in_tot = 1.0 / (double)((grid->NX - 1) * (grid->NY - 1) * (grid->NZ - 1));
+
+	Conc_scc_diagonal(D, fliq, scc, grid, params, iconc);
+	Conc_laplacian(Ad, data, fliq, NULL, scc, grid, params, iconc);
+	for (int k = grid->G_Ks; k < Ke; k++)
+		for (int j = grid->G_Js; j < Je; j++)
+			for (int i = grid->G_Is; i < Ie; i++) {
+				r[k][j][i] = rhs[k][j][i] - Ad[k][j][i];
+				z[k][j][i] = r[k][j][i] / D[k][j][i];
+				d[k][j][i] = z[k][j][i];
+			}
+	double rz = Conc_innerProd(r, z, fliq, iconc, grid, params);
+	double RMS = 0.0;
+	int iters = 0;
+	while (iters < params->CG_MAXIT) {
+		iters++;
+		Communication_update_ghost_nodes_flow_variable(d, 'c', params->ghost_nodes, data_bag);
+		Conc_set_boundary_values(d, iconc, CENTRAL_PERTURBATION, grid, params);
+		Conc_laplacian(Ad, d, fliq, NULL, scc, grid, params, iconc);
+		const double alpha = rz / (Conc_innerProd(d, Ad, fliq, iconc, grid, params) + EPS);
+		for (int k = grid->G_Ks; k < Ke; k++)
+			for (int j = grid->G_Js; j < Je; j++)
+				for (int i = grid->G_Is; i < Ie; i++) {
+					data[k][j][i] += alpha * d[k][j][i];
+					r[k][j][i] -= alpha * Ad[k][j][i];
+					z[k][j][i] = r[k][j][i] / D[k][j][i];
+				}
+		RMS = sqrt(in_tot * Conc_innerProd(r, r, fliq, iconc, grid, params));
+		if (RMS < params->CG_ETOL)
+			break;
+		const double rz_new = Conc_innerProd(r, z, fliq, iconc, grid, params);
+		const double beta = rz_new / (rz + EPS);
+		rz = rz_new;
+		for (int k = grid->G_Ks; k < Ke; k++)
+			for (int j = grid->G_Js; j < Je; j++)
+				for (int i = grid->G_Is; i < Ie; i++)
+					d[k][j][i] = z[k][j][i] + beta * d[k][j][i];
+	}
+	if (params->rank == 0) printf("\n Concentration converged to %g after %d iterations \n ", RMS, iters);
+	return iters;
+}
+#endif
+
 int Conc_solve_cg(int iconc, Cart3d_bag *data_bag) {
 
 	int iters;
@@ -3857,6 +4142,21 @@ int Conc_solve_cg(int iconc, Cart3d_bag *data_bag) {
 #else
 	double ***fliq = NULL;
 #endif
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+	VolumeFraction *scc = SCC_active(params, iconc) ? data_bag->vof : NULL;
+	double ***cs_seal = (scc == NULL && Conc_support_sealed(params, iconc))
+	                  ? data_bag->vof->C_S : NULL;
+	/* The openings A already exclude the grain, so a cut-cell scalar weights
+	 * its face diffusivity with the non-ice fraction (the Yang capacity field,
+	 * 1 inside the support; yang_support_capacity = 1 is required).  C_L is 0
+	 * inside r <= R and 1 - C_S in the C_S tail, so it counted the grain twice:
+	 * area-weighted mean weight 0.70 on the cut faces of dev6 smoke 2. */
+	if (scc != NULL)
+		return Conc_solve_pcg_scc(iconc, data_bag, Conc_yang_capacity_field(data_bag), scc);
+#else
+	VolumeFraction *scc = NULL;
+	double ***cs_seal = NULL;
+#endif
 
 	// Inner products
 	double rr, rr_old, rr0, dAd, RMS, in_tot;
@@ -3879,7 +4179,7 @@ int Conc_solve_cg(int iconc, Cart3d_bag *data_bag) {
 #ifdef VOF_SCALAR
 	Conc_laplacian_vof(Ad, data, vfu, vfv, vfw, ng_vfc,grid, params, iconc);
 #else
-	Conc_laplacian(Ad, data, fliq, grid, params, iconc);
+	Conc_laplacian(Ad, data, fliq, cs_seal, scc, grid, params, iconc);
 #endif
 
 	for (k = Ks; k < Ke; k++) {
@@ -3921,7 +4221,7 @@ int Conc_solve_cg(int iconc, Cart3d_bag *data_bag) {
 #ifdef VOF_SCALAR
 		Conc_laplacian_vof(Ad, d , vfu, vfv, vfw, ng_vfc, grid, params, iconc);
 #else
-		Conc_laplacian(Ad, d, fliq, grid, params, iconc);
+		Conc_laplacian(Ad, d, fliq, cs_seal, scc, grid, params, iconc);
 #endif
 
 		dAd = Conc_innerProd(d, Ad, fliq, iconc, grid, params);
@@ -4530,6 +4830,17 @@ void Conc_set_conv_viscous_central_mixed(int iconc, Cart3d_bag *data_bag) {
 	const double kr_phase = Conc_phase_kappa_ratio(params, iconc);
 	const double yang_delta = params->yang_salt_delta;
 #endif
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+	/* Cut-cell content form: openings replace the seal on diffusion faces and the
+	 * per-step mask closes convection on faces inside the grain. */
+	VolumeFraction *scc = SCC_active(params, iconc) ? data_bag->vof : NULL;
+	double ***cs_seal = (scc == NULL && Conc_support_sealed(params, iconc))
+	                  ? data_bag->vof->C_S : NULL;
+#ifdef CONC_VOF_PHASEWEIGHTED
+	if (scc != NULL)
+		fliq = Conc_yang_capacity_field(data_bag);   /* non-ice weight (Conc_solve_cg) */
+#endif
+#endif
 
 	for (k = k_start; k < k_end; k++) {
 		for (j = j_start; j < j_end; j++) {
@@ -4561,6 +4872,26 @@ void Conc_set_conv_viscous_central_mixed(int iconc, Cart3d_bag *data_bag) {
 					nuS = iPe * Conc_phase_kappa(fliq[k][j][i], fliq[k][j-1][i], kr_phase);
 					nuF = iPe * Conc_phase_kappa(fliq[k][j][i], fliq[k+1][j][i], kr_phase);
 					nuB = iPe * Conc_phase_kappa(fliq[k][j][i], fliq[k-1][j][i], kr_phase);
+				}
+#endif
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+				// Same face seal as Conc_laplacian (CN halves stay consistent).
+				if (cs_seal != NULL) {
+					const double c0 = cs_seal[k][j][i];
+					nuE *= Conc_support_open(c0, cs_seal[k][j][i+1]);
+					nuW *= Conc_support_open(c0, cs_seal[k][j][i-1]);
+					nuN *= Conc_support_open(c0, cs_seal[k][j+1][i]);
+					nuS *= Conc_support_open(c0, cs_seal[k][j-1][i]);
+					nuF *= Conc_support_open(c0, cs_seal[k+1][j][i]);
+					nuB *= Conc_support_open(c0, cs_seal[k-1][j][i]);
+				}
+				if (scc != NULL) {
+					nuE *= scc->scc_Ax[k][j][i+1];
+					nuW *= scc->scc_Ax[k][j][i];
+					nuN *= scc->scc_Ay[k][j+1][i];
+					nuS *= scc->scc_Ay[k][j][i];
+					nuF *= scc->scc_Az[k+1][j][i];
+					nuB *= scc->scc_Az[k][j][i];
 				}
 #endif
 #ifdef VAR_VISC
@@ -4702,6 +5033,18 @@ void Conc_set_conv_viscous_central_mixed(int iconc, Cart3d_bag *data_bag) {
 
 				wF = w_data[k+1][j][i];
 				wB = w_data[k][j][i];
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+				if (scc != NULL) {
+					/* tracer face velocity projected on the cut-cell
+					 * volume balance (SCC_project) */
+					uE += scc->scc_dux[k][j][i+1];
+					uW += scc->scc_dux[k][j][i];
+					vN += scc->scc_duy[k][j+1][i];
+					vS += scc->scc_duy[k][j][i];
+					wF += scc->scc_duz[k+1][j][i];
+					wB += scc->scc_duz[k][j][i];
+				}
+#endif
 
 				//--------------------------------------------------------------
 				// Concentration value on the faces
@@ -4742,6 +5085,16 @@ void Conc_set_conv_viscous_central_mixed(int iconc, Cart3d_bag *data_bag) {
 
 				wcF = wF*cF;
 				wcB = wB*cB;
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+				if (scc != NULL) {
+					ucE *= scc->scc_ox[k][j][i+1];
+					ucW *= scc->scc_ox[k][j][i];
+					vcN *= scc->scc_oy[k][j+1][i];
+					vcS *= scc->scc_oy[k][j][i];
+					wcF *= scc->scc_oz[k+1][j][i];
+					wcB *= scc->scc_oz[k][j][i];
+				}
+#endif
 
 				//--------------------------------------------------------------
 				// d/dx(uc), d/dy(vc), and d/dz(wc)

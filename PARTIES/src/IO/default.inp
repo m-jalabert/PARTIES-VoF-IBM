@@ -161,6 +161,14 @@ CFG(phase_change, meltwater_tracer, 0, atoi)  // 1: conc field 2 is a meltwater 
 CFG(phase_change, yang_salt_transport, 0, atoi) // 1: Yang finite-interface salt flux/rejection terms
 CFG(phase_change, yang_salt_delta, 1.0e-6, atof) // Yang regularization delta (authors' value: 1e-6)
 CFG(phase_change, liquid_referenced_salinity, 0, atoi) // A.5.5 v1: use s/(F+delta), the LIQUID salinity, in the liquidus and the EOS instead of the volume-averaged s
+// B.3 P1b repair at resolved sediment; needs VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT.
+// The defaults reproduce the build without it.
+CFG(phase_change, yang_support_capacity, 0, atoi)     // 1: Yang capacity 1 - ice, ice = 0 in the sediment support
+CFG(phase_change, sediment_scalar_seal, 0, atoi)      // 1: salt/tracer do not diffuse across sediment-support faces
+CFG(phase_change, sediment_tracer_init_zero, 0, atoi) // 1: meltwater tracer starts at 0 inside the support
+CFG(phase_change, ice_phase_advection, 1, atoi)       // 0: the ice phase is not advected (stationary solid)
+CFG(phase_change, sediment_salt_audit, 0, atoi)       // N > 0: log the Yang salt inventory by stage every N steps
+CFG(phase_change, sediment_cut_cell, 0, atoi)         // exact cut-cell content form: 1 meltwater tracer (conc 2); 2 also the Yang salt (conc 1)
 
 
 

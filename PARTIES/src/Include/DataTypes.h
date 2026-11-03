@@ -106,6 +106,23 @@ struct volume_fraction {
 	double ***yang_salt_src_old; // Yang finite-interface salinity source, previous RK stage
 	#endif
 
+	#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+	/* Exact cut-cell geometry of the resolved grain (sediment_cut_cell = 1),
+	 * refreshed every RK stage by SCC_update_geometry over the whole local
+	 * array, ghosts included.  Faces are indexed like the MAC velocities: x-face
+	 * [k][j][i] is the west face of cell i, y-face the south face of cell j,
+	 * z-face the back face of cell k. */
+	double ***scc_theta, ***scc_theta_old;     // cell fluid fraction at the stage end E and start S
+	double ***scc_Ax, ***scc_Ay, ***scc_Az;    // face openings at E
+	double ***scc_Bx, ***scc_By, ***scc_Bz;    // swept blocking volume per face area, S -> E (unmasked)
+	double ***scc_ox, ***scc_oy, ***scc_oz;    // open-face mask, fixed for the whole step
+	double ***scc_q, ***scc_w;                 // merging work arrays (PCG scratch during the solve)
+	double ***scc_dux, ***scc_duy, ***scc_duz; // projection correction of the tracer face velocity
+	double ***scc_dprev;                       // sum over open faces of the corrected outflow, previous stage
+	double ***scc_dm, ***scc_phi, ***scc_s;    // projection domain mask, potential, source
+	double ***scc_pr, ***scc_pp, ***scc_pap, ***scc_pz; // projection CG work arrays
+	#endif
+
 };
 typedef struct volume_fraction VolumeFraction;
 
@@ -689,6 +706,14 @@ struct parameters {
 	double sublayer_ell_S;       // erf length of the salt sublayer
 	double sublayer_s_interface; // liquid salinity at the ice interface
 	double sublayer_y0;          // optional sublayer anchor (default: VOF interface)
+
+	/*---------------------- B.3 P1b sediment repair (SCALAR_SUPPORT) --------*/
+	int yang_support_capacity;     // 1: Yang capacity = 1 inside the sediment support
+	int sediment_scalar_seal;      // 1: no salt/tracer diffusion across support faces
+	int sediment_tracer_init_zero; // 1: meltwater tracer = 0 in the support at t = 0
+	int ice_phase_advection;       // 0: ice phase not advected (default 1)
+	int sediment_salt_audit;       // N > 0: Yang salt inventory by stage every N steps
+	int sediment_cut_cell;         // exact cut-cell content form: 1 meltwater tracer; 2 also the Yang salt
 
 };
 typedef struct parameters Parameters;

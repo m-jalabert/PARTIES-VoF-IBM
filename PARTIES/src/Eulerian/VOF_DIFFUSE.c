@@ -2248,7 +2248,19 @@ static void diffuse_step_ice(Cart3d_bag *db)
             fmax(0.0,1.0-v->C_S[k][j][i]-v->C_L[k][j][i]);
     VOF_DIFFUSE_set_boundary_values(v->C_L,db);
     diffuse_evolving_ice=1;
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+    /* ice_phase_advection = 0: the shelf is a stationary solid, as in the
+     * Favier/Yang phase-field form, so the ice changes only by melting and CH
+     * relaxation.  Advecting it lets the undamped lower band (ice <= the 0.9
+     * Darcy threshold) follow the grain's suction: the 15-19 um interface
+     * bulge and the wake ice of P1b, both about two cells at either grid. */
+    if (p->ice_phase_advection)
+        VOF_DIFFUSE_advect_WENO5(db,cur);
+    else
+        Array_set_withghost(cur,0.0,g,p);
+#else
     VOF_DIFFUSE_advect_WENO5(db,cur);
+#endif
     VOF_DIFFUSE_explicit_diffusion(db,tmp);
     for (int k=g->G_Ks;k<g->G_Ke;++k)
     for (int j=g->G_Js;j<g->G_Je;++j)

@@ -1,5 +1,173 @@
 # Implementation Roadmap — Yang Melting Benchmark → ECCO Sediment-from-Ice DNS
 
+> **Current B.3 study, 2026-10-26:** dev4 (**21653983/21653656**, 358 SU)
+> validates the grain-support repair.
+> - **Non-invasive:** with the keys off it is bit-identical to build_v3, including
+>   the audit-only arm, the no-grain Yang gate, the default operator and the
+>   Stage-A gate.
+> - **Fixed:** the startup salt drop (1.27×10⁻³ → 6×10⁻⁹), the 0.29-grain-volume
+>   interior tracer, the interface bulge (2.2 cells → 0, no ice advection), the
+>   advected wake ice (30× less) and early ice creep (3.0% → 0.33% at τ = 10⁻⁴).
+> - **Remaining, smaller:** about 0.05 grain volumes of tracer captured as cells
+>   cross r = R by t = 2, and a slow exchange of the sealed salinity plug.
+> - **Salt drift, corrected 2026-10-26:** the leftover drift is **not** intrinsic
+>   band drift, as first recorded. Against the matched no-grain strip, the grain
+>   box loses 16–26× more salt per unit area at the same melt. 93–95% of it is the
+>   Yang convection ∇·(uS) acting across the capacity gradient of the undamped
+>   band, driven by the grain's early flow. The support faces contribute 2×10⁻⁸
+>   of 2×10⁻⁴. It is a Yang-operator item, not a support-repair residual, and is
+>   small (3% of the melt-driven salt change in the mini box by t = 2, about 0.2%
+>   expected in production by t = 8.3).
+> - **Strip controls 21682448/21682449 completed** (0.33 SU). They are
+>   bit-identical to the October strips: the strip is quiescent, so every repair
+>   key is inert there.
+> - **dev5 21682352 (191 SU) misses the declared rule.** At 32/d the rim capture
+>   falls to 0.85× and the plug exchange to 0.81× of their 24/d values, against
+>   ≤ 0.75×. Band convection (0.47×) and settling (0.88%) pass, and the seal does
+>   its job (seal off doubles the plug exchange). So **repair32 is held**, and the
+>   interior treatment is revisited first. The capture is a near-cancelling
+>   "conveyor" through the staircase support: gross in/out flows of about
+>   0.7 grain volumes per 2 time units against a net of 0.05.
+> - **Repaired 24/d production 21682447 completed to t = 8.3 (2,006 SU).**
+>   Meltwater below 4 d is 0.91–0.96 grain volumes (fluid / all cells; October:
+>   1.14 / 1.23). Below 12 d it is 0.023–0.067 (October: 0.12 / 0.21). The range
+>   is the captured rim tracer (about 0.045 grain volumes, riding with the
+>   grain). Settling is unchanged (0.57%), and salt holds to −2.2×10⁻⁷.
+> - **repair32 21695024 completed 2026-10-27 (8,888 SU; balance 24,126 SU). The
+>   24/32 screen, declared before submission, fails.**
+>   - **Passes:** settling 0.43%; fluid penetration 3.5 / 2.2 / 3.6% at 2 / 4 / 6 d;
+>     heat flux ≤ 4.9% at all depths.
+>   - **Fails:** fluid penetration 7.2% at 8 d; salt flux 5.5–40% at 8–16 d; tracer
+>     flux 6.8–173%.
+>   - **Cause: the rim capture, not the wake.** The 32−24 transport differences
+>     decompose exactly into the support content, which differs by 0.020 grain
+>     volumes: the 32/d grain releases its rim tracer at 8–12 d, while the 24/d
+>     grain keeps it.
+>   - **What converges:** wake plus rim agree to about 2% (0.05% at 4 d).
+>     Undershoots of −0.03 in the liquid tracer at the grain's upper surface
+>     after t ≈ 4 have the same origin.
+> - **Standing physical results (both resolutions):**
+>   - settling to 0.43%;
+>   - meltwater carried below 4 d: 0.985 grain volumes (wake plus rim), of which
+>     0.94–0.96 is in the fluid;
+>   - below 8 d: 0.26 (fluid 0.22);
+>   - below 12 d: 0.02–0.07.
+>   October's 1.26 and 0.21 were artifacts.
+> - **Fix under way (user decision 2026-10-27).** An offline 2-D prototype
+>   (`proto_capacity_transport.py`, no SU) compared seven schemes and chose S6:
+>   exact cut-cell fluid fractions at r = R, the open-face flux
+>   F = u_f − (1 − A)U·n, merging of small cells, and the blocking applied per
+>   stage as exact swept volumes.
+>   - Against the build_v4 treatment, retention drops 50–100× and fluid transport
+>     converges at first order (24→32: +1.0% / +2.0% below 2 / 4 d).
+>   - Uniform fields stay within ±0.3%; conservation is exact.
+>   - Smooth-capacity variants fail: they either retain tracer or suppress the
+>     dragged boundary layer.
+>
+>   **2026-10-28:** the first solver version (build_v5) failed its smoke run.
+>   The tracer CG diverged within two steps, while every other field stayed
+>   bit-identical (the tracer is passive). The causes were open covered faces
+>   that carried the non-rigid IBM interior flow, a one-stage lag of the
+>   tracer's grain geometry, and plain CG on capacities down to 10⁻¹⁰.
+>   build_v5b fixes all three: a predicted stage path, faces covered for the
+>   whole step closed, a per-stage tracer-velocity projection on a shell around
+>   the grain (exact uniform-tracer consistency), Jacobi PCG and two-hop
+>   merging.
+>
+>   **2026-10-29: smoke 2 (21740327) passed every declared check.** Every
+>   non-tracer field is bit-identical to dev4 A4; a uniform tracer stays
+>   uniform to 4.7 × 10⁻⁷; closed cells hold ≤ 2.4 × 10⁻¹¹ grain volumes; the
+>   content matches the reference's meltwater source to 8 × 10⁻⁹ grain volumes;
+>   solvers are healthy. The full round was then cancelled before it started:
+>   the tracer's face diffusivity also carried the C_L weight, which counts the
+>   grain a second time on top of the exact openings (mean weight 0.70 on cut
+>   faces). build_v5c uses the non-ice fraction (flag-off code identical in every
+>   object). **Smoke 3 (21755845) passed on 2026-10-30**; the fix moves the
+>   tracer only in cut cells (≤ 1.5 × 10⁻³ by t = 0.5). The full round is
+>   queued as **21782733** and **21782734**, with C24_v5b reported alongside;
+>   the criteria are unchanged. **build_v6** extends the cut cells to the Yang
+>   salt (`sediment_cut_cell = 2`); next to the grain it is the tracer scheme.
+>   Its test, dev7, is decided by a no-ice twin in which S + c must stay 1 to
+>   solver precision. **The dev7 smoke (21783002) passed:** S + c − 1 stays
+>   within 1.2 × 10⁻⁶, the twin conserves salt to 4 × 10⁻¹¹, and the grain path
+>   moves by only 7 × 10⁻⁶ d. The full dev7 round is **21784401** and
+>   **21784402**.
+>
+>   **2026-10-30: dev6 and dev7 both pass every declared criterion.**
+>   - **Tracer.** It is passive bit for bit, holds ≤ 2.5 × 10⁻¹¹ grain volumes
+>     in closed cells, and its 24/32 transport below 2 d agrees to 0.81%
+>     (build_v4: 2.62%).
+>   - **Salt.** In the no-ice twin S + c = 1 holds to 1.2 × 10⁻⁶ through t = 2.
+>     All regressions are bit-identical, and settling is unchanged to
+>     2 × 10⁻⁴.
+>
+>   The cut-cell 24/32 pair (October 26 rule, about 12.5–13k SU) was
+>   **submitted on the user's decision**: cut24 **21795499**, cut32
+>   **21795500**, strips **21795501** and **21795502**.
+>
+>   **2026-11-01: cut-cell pair done (about 12,970 SU; balance 10,136 SU).**
+>   The declared screen **fails on fluxes only.**
+>   - **Settling:** 0.43%.
+>   - **Fluid penetration at 2/4/6/8 d:** 1.4/0.4/0.8/1.5%; October's 8 d
+>     failure (7.2%) is gone.
+>   - **Fluxes:** the worst mismatch is 8.1%, down from 173%. It sits only at
+>     the grain-top level at grain depths 8–12 d: the salt and tracer boundary
+>     layer on the trailing side, about six cells thick at 24/d. Window averages
+>     there agree to 1.6–5%, and the wake to ≤ 2.6%.
+>   - **Standing numbers:** peak meltwater below 4/8/12 d is 0.97/0.21/0.017
+>     grain volumes.
+>
+>   How to treat the flux miss is the user's decision. The pair rerun (about 10.9k SU) is likely after the
+>   downtime. **Anvil is down 2026-11-06 23:59 to 11-13.**
+>
+> [RESULTS_DIAG_20261025.md](../../../PARTIES/testcases/ECCO_TESTS/StageB3_scenarios/P1b_shelf/reports/RESULTS_DIAG_20261025.md) §6.
+
+> **B.3 study, 2026-10-25 (historical):** a read-only re-analysis of the October 5/6
+> runs traces the open P1b failures to four defects at the resolved grain.
+> (1) The grain interior starts with ambient tracer (0.29 grain volumes); the
+> all-cell penetration metric counts it. That is 0.26 grain volumes at 4 d (21%
+> of the 1.26 headline) and about 80% of the 24/32 difference that failed the
+> 12-d screen. The plug also leaks into the wake at a resolution-dependent rate.
+> (2) The Yang capacity C_L+C_S drops to C_S inside the support, which explains
+> the startup salt drop, the moving-boundary drift and a stiff rim behind the S
+> overshoot. (3) Early ice motion is real Darcy creep at τ = 10⁻³. (4) The ice
+> phase is advected, so the undamped band follows the grain (bulge, wake ice).
+> A flag-gated repair (`VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT`, build_v4) is
+> implemented. Tests dev4a/dev4b (**21653983/21653656**, caps 512 + 448 SU) are
+> submitted. No P1b transport number should be quoted as physical until the
+> repaired pair is rerun.
+> [RESULTS_DIAG_20261025.md](../../../PARTIES/testcases/ECCO_TESTS/StageB3_scenarios/P1b_shelf/reports/RESULTS_DIAG_20261025.md).
+
+> **B.3 study, 2026-10-06 (historical):** repaired-Yang P2 **21093999 completed**
+> to t = 8.3 for **8,748.62 SU**. Settling refinement passes (0.40%), but
+> deep penetration still fails (15.37% below 12 d versus 5%); deep scalar
+> covariance fluxes, salt drift/overshoot and wake ice remain open. Added early
+> samples also fail the 1% ice-rigidity gate in both runs. The interface bulge
+> shrinks 22% under combined refinement. Initial sediment masking predicts
+> almost all of the startup salt-capacity jump; later drift is unresolved.
+> Queue empty, balance **35,570.3 SU**, no outstanding cap. Prioritize a short
+> capacity/phase-update diagnostic before bottom continuation or production.
+> [RESULTS_YANG_P2_20261006.md](../../../PARTIES/testcases/ECCO_TESTS/StageB3_scenarios/P1b_shelf/reports/RESULTS_YANG_P2_20261006.md).
+
+> **B.3 study, 2026-10-05 (historical):** repaired-Yang continuation **21061279 completed**
+> to t ≈ 20.5 and now melts (+0.458 d³). Weighted salt drift (0.0169%), local
+> salinity overshoot (3.93%) and wake ice remain; full acceptance is open.
+> Bounded same-operator P2 **21093999** is pending on Priority to t = 8.3;
+> control **21093997 completed**. Outstanding cap **11,520 SU**. Balance
+> **44,319.0 SU**; **32,799.0 SU** after reservation. The older default P2 transport failure
+> remains recorded; larger production is conditional. Current findings:
+> [RESULTS_YANG_20261005.md](../../../PARTIES/testcases/ECCO_TESTS/StageB3_scenarios/P1b_shelf/reports/RESULTS_YANG_20261005.md).
+
+> **B.3 study, 2026-10-04 (historical):** the no-ice twins and P2 segment are analyzed.
+> Settling refinement passes (0.40% versus 2%); deep tracer penetration and
+> S/tracer covariance fluxes miss the 5% target (15% and 23–37%). P2 stopped at
+> t = 9.777 before contact. Larger production remains conditional. The corrected
+> repaired-Yang continuation **21061279** is pending, capped at 4,800 SU;
+> **48,591.7 SU** remain, **43,791.7 SU** after reserving that cap.
+> The current report is
+> [RESULTS_FOLLOWUP_20261004.md](../../../PARTIES/testcases/ECCO_TESTS/StageB3_scenarios/P1b_shelf/reports/RESULTS_FOLLOWUP_20261004.md).
+> Earlier status blocks below retain their historical dates.
+
 > **B.2 CLOSED, 2026-09-08.** All debugging checks pass, re-verified under
 > a solver fix in job **20492853**. The [closure report](YANG_ECCO_B2_CLOSURE_REPORT.md)
 > supersedes the historical handover and old Darcy/confinement recommendations.
@@ -76,7 +244,7 @@
 > - **Limitations:** near-ice results (≲ 3.4 d), the melt rate and its sign are
 >   band-kernel-biased.
 >
-> See [RESULTS_20977443.md](../../../PARTIES/testcases/ECCO_TESTS/StageB3_scenarios/P1b_shelf/RESULTS_20977443.md).
+> See [RESULTS_20977443.md](../../../PARTIES/testcases/ECCO_TESTS/StageB3_scenarios/P1b_shelf/reports/RESULTS_20977443.md).
 > P2 and the Yang-at-sediment repair are proposed, not submitted.
 >
 > The dedicated record is
@@ -3703,8 +3871,8 @@ this coarse low-Sc run as a result.
 
 ### B.3 Full ECCO production inputs — scenario design and two precursors
 
-**Design rewritten 2026-09-11; results updated 2026-09-27. Bounded P1 feasibility
-job 20906327 COMPLETED; full P1 remains OPEN.** The records below
+**Design rewritten 2026-09-11; study updated 2026-10-05. P1b and the P2 segment
+are analyzed; full scalar-resolution acceptance remains OPEN.** The records below
 supersedes unresolved selections and linear-EOS starting defaults in the design.
 Stage A and B.2 are closed with the limitations recorded in the
 [Stage-A summary](YANG_VALIDATION_SUMMARY.md) and
@@ -3771,11 +3939,12 @@ maximum was 2 µm/s.
 - **Box:** 8 × 22 × 8 d at 24/d (19.46 M cells), T_END = 30 (0.82 s).
 - **Control:** a matched ice-only control isolates what the grain does to the layer.
 
-**Cost:** about 1.9k SU each for P1b and the control (2.5k each with 30% margin).
-P2 at 32/d is about 6k SU after analysis.
+**Measured costs (2026-10-04):** P1b and each full control cost about 3,009 SU;
+the validated strip controls cost minutes. P2 cost 12,164 SU to reach t = 9.777
+and became much slower near the bottom. Earlier estimates of 6–9k SU are superseded.
 
 **Result 2026-10-01:** the segment is complete. Highlights are in the header block; full
-results are in `StageB3_scenarios/P1b_shelf/RESULTS_20977443.md`.
+results are in `StageB3_scenarios/P1b_shelf/reports/RESULTS_20977443.md`.
 
 **Submitted 2026-09-30:**
 - P1b-Yang **20973340** failed at t = 0.738 (Yang salt field unstable at the moving grain).
@@ -3785,6 +3954,391 @@ results are in `StageB3_scenarios/P1b_shelf/RESULTS_20977443.md`.
 - each 1 node, 128 ranks, `shared`, 24 h;
 - binary `build_v2`;
 - pre-flights cost about 62 SU in total.
+
+**Follow-up decision, 2026-10-26 (current):**
+- dev4a **21653983** and dev4b **21653656** completed (exit 0, 44/40 min on
+  2 nodes, **358 SU**). Every arm reached t = 2.
+- **Regression:** A1 (keys off), A5 (audit only), G2 (all keys, no grain),
+  NI (default operator, keys off) and SA (Stage-A header) are bit-identical to
+  their build_v3/recorded references over every saved dataset. The B.1.0
+  contract and the Stage-A gate hold for build_v4.
+- **Passes:** E1 startup salt 6×10⁻⁹ (was 1.27×10⁻³); E5 rigidity 0.33% with
+  τ = 10⁻⁴ (was 3.03%, scaling exactly with τ); E6 interface contour 0 cells with
+  `ice_phase_advection = 0` (was 2.23); E7 settling within 0.65%; E8 tracer/melt
+  ≤ 9.4×10⁻⁷ and heat 1.5×10⁻¹⁰.
+- **Declared numbers missed:**
+  - E2 drift is 1.2–1.8×10⁻⁶ against 10⁻⁶; the mask channel is 1.7×10⁻¹³.
+    *Corrected 2026-10-26:* this is not the gate's intrinsic band drift. The
+    kernel gate melts about 37× faster than P1b, so it was the wrong per-area
+    baseline. Against the matched strip, 93–95% of the A3/A4 drift is convection
+    across the undamped band (exact discrete budget, `salt_advection_budget.py`),
+    and the support contributes nothing measurable.
+  - E4 support tracer is 0.052 grain volumes against 10⁻³ (was 0.288). Cells
+    crossing r = R carry fluid tracer into the support, almost fully while the IBM
+    interior lags at startup and about 7% of the swept tracer afterwards. It stays
+    in the rim.
+  - E9 ice below 0.5 d is 1.1×10⁻⁴ against 10⁻⁵ (was 3.4×10⁻³). The remainder is
+    the interface tanh tail at 0.52 d, not wake ice.
+- The sealed salinity plug exchanges about 10% of its deficit per 2 time units
+  (support salt +3.1%).
+- Configuration carried forward: A4 (capacity + seal + tracer init zero + no
+  ice advection + τ = 10⁻⁴).
+- **Submitted:** dev5a **21682352** (wholenode, 2 nodes, 2.5 h, 640-SU cap):
+  M32_A4 (A4 at 32/d) and A6_noseal. If the capture and plug exchange fall at
+  least with the cell size, the residuals count as discretization error and the
+  32/d production run follows (about 8.7k SU). Otherwise the interior treatment
+  is revisited first.
+- **Also submitted:** repaired 24/d production **21682447** (wholenode, 5 nodes,
+  4 h, 2,560-SU cap; A4 keys plus `sediment_salt_audit = 100`; deck = the
+  October 5 24/d snapshot, fresh start to t = 8.3). Strip controls **21682448**
+  (24/d) and **21682449** (32/d) run on shared at ≤ 2 SU each. The 24/d run is
+  needed in either dev5 outcome: it gives the first transport numbers from the
+  repaired model and compares like-for-like with the unrepaired October 5 run.
+  Stage: `submit_repair_pair_20261026/` (`make_repair_pair.py`,
+  `job_repair_pair.sh`); scoring: `compare_repair_p2.py`.
+- Anvil maintenance reservation `NOV_6_DOWNTIME`: all nodes, 2026-11-06 23:59 to
+  11-13 23:59. Production must complete before it.
+- **Update 2026-10-26, afternoon.**
+  - **Strip controls.** 21682448 (45 s) and 21682449 (103 s) completed to
+    t = 8.3 for 0.33 SU. Both are bit-identical to the October strips 21019101
+    and 21093997 over their common history, in every profile block and every
+    saved field (u = 0, so the keys are inert); see `check_strip_controls.py`.
+  - **E2 corrected.** The strips gave the matched quiescent baseline:
+    −7.2×10⁻⁷ per d² by t ≈ 2 at 24/d, against −1.2 to −1.9×10⁻⁵ in the
+    repaired mini box at the same melt. Central ∇·(uS) is not capacity-weighted,
+    so it changes Σ(F+δ)S by Σ u_f S_f ΔW on faces crossing the band.
+    `salt_advection_budget.py` evaluates this term exactly. It gives 93% (A4) and
+    95% (A3) of the audit drift, 0 in the strips, and 2×10⁻⁸ on support faces.
+    The A4 remainder equals the strip drift, so the budget closes.
+  - **Declared before dev5 runs** (method only; non-gating for repair32): at
+    32/d, ∫R_adv per d² by t = 2 ≤ 9.0×10⁻⁶ (3/4 of 1.20×10⁻⁵) means the band
+    convection counts as discretization error; otherwise it becomes a
+    Yang-operator follow-up (capacity-consistent convection or damping across
+    the whole band). A6_noseal is expected to match A4's band term to within 5%.
+  - **Stage A is unaffected:** its convective runs use the default F-masked
+    operator (`yang_salt_transport = 0`, ∫S conserved exactly). The Yang
+    operator ran there only in the quiescent 1-D Le = 100 gate. The term matters
+    only where `yang_salt_transport = 1` meets flow at the band, which so far
+    means B.3 P1b.
+- **Update 2026-10-26, evening: dev5 and repair24.**
+  - **dev5a 21682352** (191.4 SU), scored with `compare_dev5.py`.
+    - **Misses:** support tracer at t = 2 is 0.0529 → 0.0452 (0.85×) and the plug
+      salt change +3.19% → +2.59% (0.81×), both against the declared ≤ 0.75×.
+    - **Passes:** band convection −1.20×10⁻⁵ → −5.66×10⁻⁶ per d² (0.47×, about
+      second order); settling 0.88%; seal-off band term 1.000×.
+    - **Seal off:** plug exchange 2.02×, support tracer 1.31×.
+    - **Health at 32/d** is fine (rigidity 0.37%, no protrusion).
+    - **Per the declared rule, repair32 is held** and the interior treatment is
+      revisited.
+  - **Mechanism** (`support_tracer_budget.py`): staircase faces carry the solid
+    velocity. By t = 2, wake fluid flows in through the upper faces (+0.66 grain
+    volumes) and interior content flows out ahead of the grain (−0.72). Cells
+    switching in and out recycle both, leaving a net +0.05. Emptying, extension
+    and face-zeroing each break consistency or conservation. A capacity-weighted
+    form is the consistent route but is a multi-day operator change.
+  - **repair24 21682447** (2,005.9 SU) against the October 5 run, fluid-only at
+    matched depth (`analyze_repair24.py`). At t = 8.3, meltwater below
+    2/4/6/8/12 d is 0.357/0.914/0.564/0.217/0.023 grain volumes, against
+    0.603/1.139/0.759/0.379/0.122 in October. All-cell values are higher by the
+    captured 0.044, which sits at the grain (16 d).
+    - Settling is within 0.57%.
+    - Net melt is +1.8% over the control.
+    - The salt audit gives −2.2×10⁻⁷, the band loss 0.24% of the melt-driven
+      change.
+  - **User decision (2026-10-26): run repair32 now under a revised rule**,
+    declared before submission (report §6).
+    - **Scored:** settling ≤ 2%; fluid-cell penetration ≤ 5% where the 24/d
+      peak is ≥ 0.1 grain volumes (2, 4, 6, 8 d); flux profiles ≤ 5%.
+    - **Reported only:** all-cell penetration, 12 d as [fluid, all], the
+      support content, the salt audit and band convection.
+    - **Meaning of a pass:** the 2–8 d transport is converged under the build_v4
+      interior treatment. The rim capture stays open: a capacity-weighted
+      treatment is the follow-up, and the pair is rerun (about 10.5k SU) if it
+      changes the answer.
+    - **Submitted:** repair32 **21695024** (5 nodes, 18 h, 11,520-SU cap), from
+      `submit_repair_pair_20261026` (build_v4 a59c5f0a…). Scoring:
+      `compare_repair_p2.py --run24 run_repair24_21682447 --run32
+      run_repair32_21695024 --ctrl24 run_strip24r_21682448 --ctrl32
+      run_strip32r_21682449`.
+- **Update 2026-10-27: repair32 result.**
+  - **21695024** ran 13 h 53 min on 640 ranks with exit 0, **8,887.8 SU**. It
+    reached t = 8.3 with salt at −1.2×10⁻⁷.
+  - **Screen** (`results/repair_refinement_24_32/`):
+    - settling 0.43%, pass;
+    - fluid penetration 3.5 / 2.2 / 3.6 / **7.2%** at 2 / 4 / 6 / 8 d;
+    - flux_vT ≤ 4.9%;
+    - flux_vS 1.4 / **5.5 / 23 / 40%**;
+    - flux_vtracer **6.8 / 16 / 101 / 173%**.
+    **The declared screen fails.**
+  - **Attribution (exact).** Where the grain is below a level, all-cell minus
+    fluid is the support content, so the 32−24 differences split exactly. At the
+    fluid maxima (grain at 12.8 d) the support differs by −0.020. The fluid
+    differences are +0.0135 / +0.0206 / +0.0156 at 2 / 4 / 8 d; the all-cell ones
+    are −0.0066 / +0.0005 / −0.0045. After t ≈ 3 the 32/d grain releases about
+    0.016 grain volumes of rim tracer at 8–12 d, while the 24/d grain holds
+    0.045–0.055.
+  - **Against October:** the absolute 8-d difference is unchanged (0.017 grain
+    volumes). Its relative size doubled because the artifact-free signal is
+    half as large. Salt flux improved at every depth.
+  - **Health:** finite, salt ≤ 2.2×10⁻⁷, liquid S ≤ 1. The new liquid-tracer
+    undershoots (−0.026 / −0.034 after t ≈ 4) all lie at the grain's upper
+    surface: the central face flux drains fluid cells next to the support's
+    retained tracer.
+  - **Next:** a capacity-weighted interior treatment (design plus a dev6 with
+    pre-declared criteria) before any rerun of the pair (about 10.9k SU).
+- **Update 2026-10-27, night: interior-treatment prototype (user chose the fix).**
+  - **Results** (`results/interior_proto_20261027.json`, report §6).
+    - S0, the build_v4 treatment, reproduces the solver: retention converges as
+      resolution^0.5, and the all-cell total is converged only by compensation.
+    - Smooth capacities fail. Centred at R, the inner smear retains (order
+      0.65). Outside R, the dragged boundary layer is suppressed (fluid excess
+      below 2 d = 0.050 / 0.068 / 0.084).
+    - The A·u flux form violates the GCL.
+    - Sharp cut cells without merging are unstable.
+    - **S6** (exact cut cells, open-face flux, merging, per-stage exact swept
+      blocking) gives retention 2.5×10⁻⁴ → 1.3×10⁻⁴ (S0: 1.4×10⁻² → 1.2×10⁻²).
+      Its fluid transport changes by +1.0% / +2.0% at 2 / 4 d from 24 to 32, at
+      first order. Uniform fields hold to ±0.3%, and conservation is exact.
+  - **Plan (build_v5).**
+    - Exact sphere geometry per RK stage.
+    - Content-form tracer in `Conc_set_RHS`/`Conc_solve_cg`, with θ on the
+      Crank–Nicolson diagonal and A-weighted faces.
+    - Merging computed redundantly in the halos.
+    - Salinity follows, with the Yang source restricted to phase change.
+    - dev6 with criteria fixed before submission.
+  - **Progress:** geometry module `src/Eulerian/SedimentCutCell.c` is done and
+    unit-tested (`test_scc.c`): volumes exact to 10⁻¹¹; per-cell swept-volume
+    identity to 2×10⁻⁵ of a cell with 16×8-point path quadrature. Flag-off
+    builds contain none of it.
+  - **2026-10-28: content-form tracer implemented (build_v5; key
+    `sediment_cut_cell`).**
+    - Per-stage geometry along X_old → X, with the open mask fixed per step.
+    - Masked convection, A-weighted diffusion, θ on the Crank–Nicolson
+      diagonal, the θ_old/blocking right-hand side, and halo-redundant
+      merging.
+    - Content diagnostics.
+    - Clean builds; the Stage-A build has none of it.
+
+    dev6 is staged with criteria fixed in advance: bit-identity regressions
+    (R0/NI/SA), passive identity of every non-tracer field, uniform-tracer
+    consistency, retention, transport refinement better than build_v4, and
+    health. A smoke run (**21735719**) goes first.
+  - **2026-10-28: smoke 1 failed, build_v5b.**
+    - **Failure.** From the second stage the tracer CG stalled (217, 653 and
+      2,314 iterations) and then diverged; the tracer was NaN by t = 0.05.
+      Every other dataset and mobile.dat matched dev4 A4 bit for bit.
+    - **Cause 1:** covered faces between R − 2h and R stayed open. The IBM
+      interior is not rigid: |u − U| ≈ 1.2% of U on the first covered layer.
+      Those faces fed cells of zero capacity.
+    - **Cause 2:** the tracer saw the grain one RK stage late. That misses
+      6–12% of a cell per stage at the full-run grain CFL.
+    - **Cause 3:** plain CG stalls on the capacity range.
+    - **Fix (build_v5b):**
+      - a predicted stage path S → E spanning the transport interval;
+      - faces covered for the whole step closed, with a 0.05h margin;
+      - `SCC_project`, a per-stage Neumann projection of the tracer face
+        velocity on a shell R + 4h, so that a uniform tracer stays exactly
+        uniform;
+      - Jacobi PCG;
+      - two-hop merging.
+    - **Builds:** clean. The flag-off code differs only in two `__LINE__`
+      constants.
+    - **Retention criterion.** It was redefined before any scored run, to
+      content in closed cells ≤ 10⁻⁴ grain volumes. The support column also
+      counts fluid inside the inner half of the cut cells, about 0.03 grain
+      volumes.
+    - Smoke 2 (**21740327**, C24/U24 to t = 0.5) is running.
+  - **2026-10-29: smoke 2 passed; full dev6 submitted.**
+    - **Passive:** every non-tracer dataset (12 files) and mobile.dat (131
+      rows) are bit-identical to dev4 A4 in both arms.
+    - **Uniform tracer (U24):** max |c − 1| = 4.7 × 10⁻⁷ where θ ≥ 0.5; content
+      constant to 5 × 10⁻¹³.
+    - **Closed cells:** ≤ 2.4 × 10⁻¹¹ grain volumes (the capacity floor).
+    - **Conservation (C24):** the content change equals the reference's
+      meltwater source to 8 × 10⁻⁹ grain volumes.
+    - **Health:** tracer PCG ≤ 4 iterations; projection ≤ 201 iterations, all
+      converged; no unopened-face or unmerged-cell warnings.
+    - **Support column:** a flat 0.008–0.009 grain volumes (real cut-cell fluid),
+      where build_v4 grew to 0.027 by t = 0.5.
+    - **Cost:** about 15–20% per step over build_v4.
+    - **Full round:** **21755488** (C32, NI, SA) and **21755489** (R0, C24,
+      U24), 2 wholenode nodes each, about 460 SU. **Cancelled while pending**
+      (no SU used):
+      - **Rim weight.** Cut-face diffusion was weighted by ½(C_L,a + C_L,b) ×
+        A. C_L is 0 inside r ≤ R and 1 − C_S in the tail, so the grain counted
+        twice: the area-weighted mean weight on the ~5,300 cut faces is 0.70.
+      - **build_v5c.** It uses the non-ice fraction (the Yang capacity field,
+        1 inside the support) and requires yang_support_capacity = 1. Flag-off
+        .text is identical to build_stagea_v5b in every object.
+      - **Next.** Smoke 3 is **21755845** (debug). The full round adds C24_v5b
+        (reported only) to measure the change. The criteria are unchanged.
+  - **2026-10-30: smoke 3 passed; full dev6 on build_v5c submitted.**
+    - **Checks.** Passive bit for bit; U24 uniform to 1.6 × 10⁻⁶; closed cells
+      ≤ 2.4 × 10⁻¹¹ grain volumes; solver statistics identical to smoke 2.
+    - **Effect of the fix by t = 0.5.** The tracer changes only in cut cells
+      (≤ 1.5 × 10⁻³ against ~0.27). The near-grain content changes by
+      −1.3 × 10⁻⁵ grain volumes.
+    - **Full round.** **21782733** (C32, NI, SA) and **21782734** (R0, C24, U24,
+      C24_v5b).
+  - **2026-10-30: build_v6, the cut-cell Yang salt (`sediment_cut_cell = 2`).**
+    - **Code.** Salt reuses the tracer's geometry, openings, projected face
+      velocity, swept terms and merging, keeping F + δ as its operator weight.
+      New code covers the Yang face capacities and 1/(F + δ) in the PCG
+      diagonal, merge weights θ(F + δ), and θ on the Yang source and on the salt
+      inventory.
+    - **Builds.** Key-1 runs are unchanged by construction. Flag-off .text is
+      identical in every object.
+    - **dev7 criteria (fixed before any run).**
+      - Bit identity: R6 (key 0) vs dev4 A4, R7 (key 1) vs dev6 C24, NI, SA.
+      - No-ice twin NT24: max |S + c − 1| ≤ 10⁻⁴ where θ ≥ 0.5.
+      - Salt in closed cells ≤ 10⁻⁴ grain volumes.
+      - Health, including liquid S within [−10⁻³, 1 + 10⁻³].
+      - Reported: settling and transport vs dev6, and the 24/32 salt below 2 d.
+    - **Jobs.** Smoke **21783002** (debug); the full round follows as two
+      2-node jobs.
+    - **Smoke passed (2026-10-30).**
+      - NT24: |S + c − 1| ≤ 1.2 × 10⁻⁶; salt conserved to 4 × 10⁻¹¹.
+      - CS24: closed-cell salt 6 × 10⁻¹¹ grain volumes; the salt deficit below
+        2 d mirrors the tracer excess to four digits; grain path unchanged
+        (7 × 10⁻⁶ d).
+      - Full round: **21784401** (CS32, NI, SA) and **21784402** (R6, R7, CS24,
+        NT24).
+  - **2026-10-30: dev6 and dev7 full rounds pass every criterion.**
+    - **dev6.**
+      - R0, NI and SA are bit-identical.
+      - C24, U24, C32 and C24_v5b are passive over 42 files.
+      - U24 stays uniform to 2.8 × 10⁻⁶; closed cells hold ≤ 2.5 × 10⁻¹¹ grain
+        volumes.
+      - 24/32 tracer excess below 2 d: 0.2380 vs 0.2361 (0.81%; build_v4
+        2.62%).
+      - The rim-weight fix changes it by 7 × 10⁻⁵.
+    - **dev7.**
+      - R6, R7 (key 1 vs dev6 C24, including the tracer), NI and SA are
+        bit-identical.
+      - NT24: |S + c − 1| ≤ 1.2 × 10⁻⁶ through t = 2, salt conserved to 10⁻¹⁰.
+      - Closed-cell salt ≤ 7 × 10⁻¹¹ grain volumes.
+      - Settling vs the old salt changes by 2 × 10⁻⁴.
+      - Freshwater excess below 2 d agrees to 0.46% (24/32).
+      - The salt change below 2 d (−1.24) is minus the grain volume (no salt
+        inside) minus the freshwater excess.
+    - **Next.** The cut-cell pair (cut24/cut32 plus strips) is staged under the
+      October 26 rule, about 12.5–13k SU. **Submitted 2026-10-30 (user
+      decision):** cut24 **21795499** (5 h limit), cut32 **21795500** (22.5 h),
+      strip24c **21795501**, strip32c **21795502**.
+  - **2026-11-01: cut-cell pair results.** Both runs reached t = 8.30 cleanly.
+    cut24 took 3 h 35 m (+14% vs October) and cut32 16 h 40 m (+20%).
+    - **Passes.** Settling 0.43%; fluid penetration 1.4/0.4/0.8/1.5% at
+      2/4/6/8 d (October 3.5/2.2/3.6/7.2%).
+    - **Fails.** Fluxes: worst 8.1% (October 173%).
+      - The failure is salt and tracer only (temperature 1.4–2.9%), at
+        y − y_grain ≈ +0.5 d, at grain depths 8 and 12 d.
+      - At 8 d it is mostly a steep flank sampled at different sub-cell
+        positions: window averages agree to ≤ 2%.
+      - At 12 d the peak itself differs by about 8% while the flux is eight
+        times weaker.
+      - The wake 0.5–3 d above the grain agrees to 0.6–2.6%.
+    - **Standing numbers.** Strip drift and band convection account for the
+      salt-inventory drift. The cells centred inside R hold real fluid only
+      (0.009 grain volumes). Meltwater below 4/8/12 d: 0.97/0.21/0.017 grain
+      volumes.
+
+**Follow-up decision, 2026-10-25 (historical):**
+- On the user's instruction to move forward, the October 5/6 data were
+  re-analyzed without new jobs. Four defects at the resolved grain were found;
+  full numbers are in
+  [RESULTS_DIAG_20261025.md](../../../PARTIES/testcases/ECCO_TESTS/StageB3_scenarios/P1b_shelf/reports/RESULTS_DIAG_20261025.md).
+- **Interior tracer.** Init 38 fills the sphere with ambient tracer (0.288 of
+  its volume) and the tracer operator only half-seals it. The penetration metric
+  sums all cells. The interior plug is 0.261/0.266 grain volumes at 4 d and
+  0.141/0.167 at 12 d (24/32). It supplies about 80% of the 0.0326 difference at
+  the 12-d crossing. Fluid-only penetration still differs by up to 21%, because
+  the plug leaks at a resolution-dependent rate.
+- **Yang capacity.** The ice transport sets C_L = ice = 0 where C_S ≥ 0.05
+  (r ≤ R), so C_L+C_S = C_S reads the grain as part ice. This gives the startup
+  drop (99.5–100% of it), a capacity jump of 1 ↔ 0.05 for cells crossing r = R
+  (later drift), and a rim with dt·λ/2 ≈ 1.4 > 1 in the Crank–Nicolson explicit
+  half (overshoot). The default operator never overshoots.
+- **Rigidity.** Early bulk-ice motion is real: audit, cell-centred and
+  solver-damped measures agree (3.7% at t = 0.1, 32/d). It sits in the first
+  bulk-ice row above the grain and is consistent with u ≈ τ|∇p| at τ = 10⁻³.
+- **Ice advection.** The ice phase is advected with the fluid. Faces with
+  ice ≤ 0.9 are undamped, so the band follows the grain's suction (bulge ≈2.3
+  cells at both grids, wake ice). The Favier/Yang phase field is not advected.
+- **Repair.** Compile flag `VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT` with
+  `[phase_change]` keys `yang_support_capacity`, `sediment_scalar_seal`,
+  `sediment_tracer_init_zero`, `ice_phase_advection`, `sediment_salt_audit`. All
+  defaults reproduce build_v3, and builds without the flag reject the keys.
+  build_v4 `a59c5f0a…`; Stage-A rebuild `6347c7c3…`.
+- **Tests submitted:** dev4a **21653983** (wholenode, A0–A3; resubmitted from debug 21653654) and dev4b **21653656**
+  (wholenode: A4, A5, G2/NI/Stage-A regressions). Caps 512 + 448 SU. The mini box
+  is the dev3 Yang deck run to t = 2. Criteria in the report §6 were fixed before
+  submission.
+- The repaired 24/32 pair (about 1.8k + 8.7k SU) follows only if dev4 passes.
+  Bottom continuation and larger production remain deferred.
+
+**Follow-up decision, 2026-10-06 (historical):**
+- Repaired-Yang P2 **21093999 completed**, exit 0:0, t ≈ 8.3, 13:40:11 on
+  640 ranks, **8,748.62 SU**. Checkpoint/Data/Particle match. The grain remains
+  3.284 d above the bottom; this is not a test of near-wall conditioning.
+- Same-operator refinement passes settling (**0.3995%** versus 2%), but fails
+  penetration below 12 d (**15.37%** versus 5%) and deep tracer covariance
+  fluxes (**23.19–36.24%**). Deep salinity covariance is also sensitive on a
+  weak absolute scale. Net melt changes only **1.055%** at the common endpoint.
+- Salt drift improves to **1.40×10⁻⁴** and sampled liquid S to **1.02190**;
+  wake ice falls to **0.00212 d³**. Full acceptance remains open. Added early
+  samples exceed 1% bulk-ice/domain speed in both resolutions, correcting any
+  full-run interpretation of the previous later-frame rigidity pass.
+- The interface bulge shrinks **19.4 → 15.1 µm**, about 22%, while remaining
+  roughly 2.3–2.4 cells. This is substantial combined refinement sensitivity,
+  not validated mechanical bending or an isolated width-convergence result.
+- Initial C_L is nonzero in sediment support and is subsequently zeroed by
+  phase transport, changing Yang capacity C_L+C_S. An initial-field calculation
+  predicts almost all of the first salt-inventory drop. This identifies a
+  capacity/initialization consistency lead; later drift still requires diagnosis.
+- No new simulation submitted. Queue empty; balance **35,570.3 SU**, no
+  outstanding cap. Next work is a bounded instrumented capacity/mask/phase and
+  salt-stage diagnostic, then validated repair and separate timestep/width
+  tests. Bottom continuation and larger production remain deferred.
+- Current report:
+  [RESULTS_YANG_P2_20261006.md](../../../PARTIES/testcases/ECCO_TESTS/StageB3_scenarios/P1b_shelf/reports/RESULTS_YANG_P2_20261006.md).
+
+**Follow-up decision, 2026-10-05 (historical):**
+- Repaired-Yang continuation **21061279 completed** to t ≈ 20.5 for 4,272.53 SU.
+  Net ice loss is positive (+0.4581 d³), settling and order-one tracer transport
+  remain almost unchanged, and the earlier crash does not recur. Weighted salt
+  drift reaches 1.69×10⁻⁴, sampled S reaches 1.03935, and wake ice persists.
+  Heat/tracer budgets and sampled rigidity pass, but full numerical acceptance
+  remains open. Audit salt with ∫(clip(C_L+C_S,0,1)+δ)S, not raw ∫S.
+- Submitted bounded repaired-Yang P2 **21093999**, 32/d, max_dt = 0.0025,
+  to t = 8.3, with fields every 0.1 and matched strip control **21093997**.
+  P2 waits for successful control completion; combined caps are **11,522 SU**.
+  The control subsequently completed in 84 s for 0.187 SU; P2's dependency is
+  cleared and it is pending on Priority with an outstanding 11,520-SU cap.
+  This screen compares repaired Yang at both resolutions and measures deep
+  transport, salt-drift/overshoot and wake-ice sensitivity before bottom approach.
+  It is diagnostic work, not acceptance of a larger production case.
+- Current report:
+  [RESULTS_YANG_20261005.md](../../../PARTIES/testcases/ECCO_TESTS/StageB3_scenarios/P1b_shelf/reports/RESULTS_YANG_20261005.md).
+
+**Follow-up decision, 2026-10-04 (historical):**
+- The repaired Yang capacity C_L + C_S (non-ice capacity) in build_v3 passed the
+  short moving-grain gate, unchanged no-grain gate, and default-operator bit-identity
+  checks (21006068). Full repaired-Yang production is still outstanding: 21021949
+  failed in batch setup; corrected continuation **21061279** resumes the saved
+  21021157 checkpoint with a 4,800-SU cap. There is one queued simulation.
+- The no-ice twins establish a <0.8% speed perturbation from stratification, with
+  approximately one grain volume of initial-sublayer tracer carried below 4 d.
+  Acceleration and wall geometry are not separated by the uniform twin alone.
+- P2's combined space/time/interface-width screen passes settling but misses
+  deep scalar penetration and covariance-flux targets. Profile-sampling differences
+  are too small to account for the penetration discrepancy. Budget/rigidity passes
+  do not override the scalar screen or the default-kernel freezing/wake artifacts.
+- Prioritize the repaired-Yang comparison, then isolate deep scalar sensitivity
+  using matched short refinements before bottom approach. Diagnose P2's growing
+  pressure iterations from saved logs before spending on contact. No larger box,
+  new concentration arm, 48/d run or P2 continuation was submitted in this study.
+- Full report and reproducible artifacts:
+  [RESULTS_FOLLOWUP_20261004.md](../../../PARTIES/testcases/ECCO_TESTS/StageB3_scenarios/P1b_shelf/reports/RESULTS_FOLLOWUP_20261004.md).
 
 #### B.3 P1a result — 2026-09-27 audit (superseded by P1b on 2026-09-28)
 
@@ -4538,16 +5092,87 @@ parameters, including passive nonzero salt for conservation checks.
    (Yang, B.2), sign-flipping at ~1 (P1a). Re-gate the melt kernel whenever the regime changes.
 9. **The Yang salt operator needs sediment treated as non-ice.** Its capacity 1/(F+δ) is
    about 10⁶ at C_L = 0 support cells beside water, and the moving grain made it diverge (P1b
-   job 20973340). build_v3 uses C_L + C_S under `VOF_IBM`; it is under test in dev3 (21006068).
+   job 20973340). build_v3 uses C_L + C_S under `VOF_IBM`; dev3 (21006068) and the
+   longer continuation (21061279) establish stability and positive net melting.
+   The latter exposes weighted salt drift, local S overshoot and persistent wake ice;
+   full acceptance remains open (2026-10-05 report).
 8. **Check that every division by a phase fraction is safe inside the resolved solid.**
    In B.3 P1b, liquid-referenced salinity s/(C_L+δ) was validated in fluid-only gates but
    reaches ~10³ inside a resolved grain. The symptom was a pressure loop stuck at a
    round-off-quantized divergence. A build that prints the divergence location found it
    in one short job.
+10. **Keep the IBM interior out of physical inventories and out of the physics.** The
+   fictitious fluid inside a resolved grain holds whatever the scalar init wrote
+   there. P1b's grain carried 0.29 grain volumes of ambient tracer, and the
+   all-cell penetration metric counted it as transport (2026-10-25). Initialize
+   the interior consistently (tracer 0), seal it against species diffusion, and
+   score transport on fluid cells only.
+11. **A phase-fraction capacity must follow the same support convention as the
+   phase transport.** When transport says the support is neither liquid nor
+   ice, capacity C_L+C_S = C_S makes the grain look like ice to the salt
+   operator. The result is a startup inventory drop, salt creation and
+   destruction at the moving rim, and a stiff rim that breaks Crank–Nicolson's
+   maximum principle.
+12. **Compare a drift with a baseline that has the same forcing.** The dev4 salt
+   residual was first attributed to intrinsic band drift because it matched the
+   1-D kernel gate per unit area. That gate melts about 37× faster than P1b. The
+   matched quiescent strip drifts 16–26× less at the same melt, and an exact
+   discrete budget then located the excess: convection across the band
+   (2026-10-26). Normalize by the driving process (here, the melt-driven phase
+   term), or use the case-matched control, and close the budget term by term
+   before calling a residual intrinsic.
 
 ---
 
-## RESOURCE STATUS AND FORWARD REQUIREMENT (as of 2026-08-31)
+## RESOURCE STATUS AND FORWARD REQUIREMENT (updated 2026-10-25)
+
+### Current balance and bounded forward work
+
+**2026-10-26 (evening):** dev4 used **358 SU**, the strips **0.33 SU**, dev5a
+**191.4 SU** and repair24 **2,005.9 SU**. `mybalance` reads **33,014.2 SU**.
+**2026-10-27:** repair32 **21695024** used **8,887.8 SU**; `mybalance` reads
+**24,126.4 SU**. Nothing is queued. A rerun of the repaired pair after an
+interior-treatment change would cost about 10.9k at measured rates (2.0k + 8.9k),
+leaving about 13k.
+
+**2026-10-25 (historical):** `mybalance` is unchanged at **35,570.3 SU**; no job ran between
+October 6 and 25. dev4a **21653983** (512-SU cap) and dev4b **21653656**
+(448-SU cap) are submitted, about 600 SU expected. If dev4 passes, the
+repaired 24/32 pair to t = 8.3 is estimated at 1.8k + 8.7k SU (10.5k, 13.6k with
+30% contingency), plus strip controls under 1 SU each. That fits the balance.
+The deferred bottom continuation (26.5–34.5k SU at the old default-P2 rate)
+does not fit alongside it.
+
+**2026-10-06 (historical):**
+
+`mybalance` reports **35,570.3 SU** on `phy250167` (351,282.7 used of 386,853).
+Queue empty; no outstanding cap. Repaired-Yang continuation **21061279**
+completed for **4,272.53 SU**, within its 4,800-SU cap. Bounded Yang P2
+**21093999 completed** to t ≈ 8.3 for **8,748.62 SU**, within its 11,520 cap;
+the matched strip control **21093997** cost **0.187 SU**, within its 2-SU cap.
+The P2 charge is inside the 10,485-SU planning estimate with contingency.
+Measured Yang 32/d field-to-field costs after startup are about **881–993 SU
+per code-time unit**; full-run average is about 1,054 SU/code-time. No repaired
+Yang near-bottom rate has been measured.
+
+The older default P2 measured throughput averaged 4,152 cell-steps per core-second, but the last
+saved interval cost **11,928 SU per code-time unit** as pressure iterations
+repeatedly hit 2,000 near the bottom. A constant-last-rate continuation to t = 12
+would cost **26.5k SU**, **34.5k with 30% contingency**; this is not a bound.
+The average-rate 2.8k-SU continuation estimate is withdrawn. Contact continuation
+is deferred because it would consume most of the unreserved balance and does not
+resolve the earlier deep-tracer screening failure.
+
+The user plans to request additional allocation this week. Build that request
+around the measured P2 costs, repaired-Yang throughput (about 196–223 SU per
+code-time unit at 24/d), the completed same-operator screen's deep-transport
+failure, startup capacity/initialization consistency, salt overshoot, early
+rigidity and pressure-conditioning work. Update each proposed
+run's numeric deck, observation window, SU cap and storage estimate before
+submission; require the combined outstanding caps to fit the then-live balance.
+The historical sweep/hero requests below are not a current campaign commitment.
+
+### Historical 2026-08-31 estimates (superseded for current P1b planning)
 
 **Allocation `phy250167`: 386,853 SU limit, 309,843 used, 77,010 SU remaining (20 %).**
 
@@ -4638,11 +5263,12 @@ does not capture it. Treat the `Sc = 70` arms as the least certain line items.
 | `VOF_DIFFUSE_SHELL_FRACTION_NONSOLID` | B | release criterion normalised by non-solid shell volume; removes the `φ_liq` ceiling artifact. **Requires recalibrating `F_release`** |
 | `VOF_DIFFUSE_SEDIMENT_CLIP_RESTORE` | B | ~~rim-local restore of clipped mass~~ **SUPERSEDED by `..._CH_MASK`, do not use** (§B.1.4-fix rounds 1–2) |
 | `VOF_DIFFUSE_SEDIMENT_CLIP_AUDIT N` | B | log-only `SED_CLIP_AUDIT` lines every `N` steps: sediment trim, un-placed residual, and the fraction of the melt budget involved |
+| `VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT` | B.3 | P1b repair at the resolved grain (2026-10-25); requires the sediment ice transport. Compiles the paths only. The `[phase_change]` keys `yang_support_capacity`, `sediment_scalar_seal`, `sediment_tracer_init_zero`, `ice_phase_advection` and `sediment_salt_audit` select them; their defaults reproduce build_v3. Builds without the flag reject the keys. See RESULTS_DIAG_20261025.md |
 
 | New input block | Keys |
 |---|---|
 | `[eos]` | `eos_q, eos_betaT, eos_betaS, eos_Tmd0, eos_Tmd_slope` |
-| `[phase_change]` | `stefan, T_melt, liquidus_slope, melt_band_eps` |
+| `[phase_change]` | `stefan, T_melt, liquidus_slope, melt_band_eps`; B.3 repair keys `yang_support_capacity, sediment_scalar_seal, sediment_tracer_init_zero` (0/1), `ice_phase_advection` (default 1), `sediment_salt_audit` (N) |
 | `[vof]` | `darcy_tau`, `vof_slab_x0` (init-27 interface location; default 0.9) |
 | `[conc]` | `kappa_ice_ratio` (per-field array), `theta_ice` (+ reuse `cbd0/cbd2/cbd5`, `conc_init_type`) |
 | `[particle]` | `F_release` |

@@ -21,6 +21,10 @@ void Conc_add_latent_heat_RHS(Cart3d_bag *data_bag);
 void Conc_add_meltwater_RHS(Cart3d_bag *data_bag);
 void Conc_compute_yang_salt_source(Cart3d_bag *data_bag);
 void Conc_add_yang_salt_RHS(Cart3d_bag *data_bag);
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+double Conc_salt_inventory(Cart3d_bag *data_bag, double *support);
+void Conc_zero_tracer_in_support(Cart3d_bag *data_bag);
+#endif
 #endif
 void Conc_store_old_data(Concentration *c, MAC_grid *grid, Parameters *params) ;
 void Conc_set_boundary_values(double ***data , int iconc ,int type, MAC_grid *grid , Parameters *params);

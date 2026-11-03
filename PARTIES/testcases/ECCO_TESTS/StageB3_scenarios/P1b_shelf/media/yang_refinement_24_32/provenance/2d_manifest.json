@@ -1,0 +1,1122 @@
+{
+  "mode": "2d",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "intended_seconds": 39.58856604650116,
+  "timing": "32-cell physical time slowed; opening 1.5 s and final 4 s holds",
+  "slowdown": 150.0,
+  "pairing": "Nearest saved 24-cell particle depth for each 32-cell saved field; no field interpolation",
+  "max_pair_depth_difference_d": 0.045151097548245644,
+  "frames": [
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_0.h5",
+        "t": 0.0,
+        "depth": 0.8500000000000014
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_0.h5",
+        "t": 0.0,
+        "depth": 0.8500000000000014
+      },
+      "target_depth": 0.8500000000000014
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_1.h5",
+        "t": 0.015269501953756393,
+        "depth": 0.8516419291547912
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_1.h5",
+        "t": 0.09950634823471084,
+        "depth": 0.8951771608633088
+      },
+      "target_depth": 0.8951771608633088
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_2.h5",
+        "t": 0.19901269646942168,
+        "depth": 0.9841915373873604
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_2.h5",
+        "t": 0.19950634823471025,
+        "depth": 0.9836286676872383
+      },
+      "target_depth": 0.9836286676872383
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_3.h5",
+        "t": 0.2990126964694215,
+        "depth": 1.094109731531855
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_3.h5",
+        "t": 0.2995063482347109,
+        "depth": 1.0920110151061095
+      },
+      "target_depth": 1.0920110151061095
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_4.h5",
+        "t": 0.3990126964694205,
+        "depth": 1.2173511181755146
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_4.h5",
+        "t": 0.3995063482347132,
+        "depth": 1.2135856756716947
+      },
+      "target_depth": 1.2135856756716947
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_5.h5",
+        "t": 0.4990126964694195,
+        "depth": 1.3508251444470645
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_5.h5",
+        "t": 0.4995063482347155,
+        "depth": 1.34540558463787
+      },
+      "target_depth": 1.34540558463787
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_6.h5",
+        "t": 0.5990126964694218,
+        "depth": 1.492729014826022
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_6.h5",
+        "t": 0.5995063482347134,
+        "depth": 1.4857316858314924
+      },
+      "target_depth": 1.4857316858314924
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_7.h5",
+        "t": 0.6990126964694241,
+        "depth": 1.6417883717075021
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_7.h5",
+        "t": 0.6995063482347113,
+        "depth": 1.6333115725544722
+      },
+      "target_depth": 1.6333115725544722
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_8.h5",
+        "t": 0.7990126964694264,
+        "depth": 1.7969960105857368
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_8.h5",
+        "t": 0.7995063482347091,
+        "depth": 1.78714713698594
+      },
+      "target_depth": 1.78714713698594
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_9.h5",
+        "t": 0.8990126964694287,
+        "depth": 1.9575177240175634
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_9.h5",
+        "t": 0.899506348234707,
+        "depth": 1.9464025826978428
+      },
+      "target_depth": 1.9464025826978428
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_10.h5",
+        "t": 0.999012696469431,
+        "depth": 2.1226444729471687
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_10.h5",
+        "t": 0.9995063482347049,
+        "depth": 2.1103628411465323
+      },
+      "target_depth": 2.1103628411465323
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_11.h5",
+        "t": 1.099012696469429,
+        "depth": 2.291765830756475
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_11.h5",
+        "t": 1.0995063482347027,
+        "depth": 2.278409625159181
+      },
+      "target_depth": 2.278409625159181
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_12.h5",
+        "t": 1.1990126964694268,
+        "depth": 2.464353688572789
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_12.h5",
+        "t": 1.1995063482347006,
+        "depth": 2.450006426563693
+      },
+      "target_depth": 2.450006426563693
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_13.h5",
+        "t": 1.2990126964694246,
+        "depth": 2.6399495868140015
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_13.h5",
+        "t": 1.2995063482346985,
+        "depth": 2.624687076248847
+      },
+      "target_depth": 2.624687076248847
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_14.h5",
+        "t": 1.3990126964694225,
+        "depth": 2.818155251923038
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_14.h5",
+        "t": 1.3995063482346963,
+        "depth": 2.8020455878385917
+      },
+      "target_depth": 2.8020455878385917
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_15.h5",
+        "t": 1.4990126964694204,
+        "depth": 2.998626283483432
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_15.h5",
+        "t": 1.4995063482346942,
+        "depth": 2.981728657312498
+      },
+      "target_depth": 2.981728657312498
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_16.h5",
+        "t": 1.5990126964694182,
+        "depth": 3.1810623353004956
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_16.h5",
+        "t": 1.599506348234692,
+        "depth": 3.163429606275887
+      },
+      "target_depth": 3.163429606275887
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_17.h5",
+        "t": 1.699012696469416,
+        "depth": 3.3652015321157975
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_17.h5",
+        "t": 1.69950634823469,
+        "depth": 3.34688188699743
+      },
+      "target_depth": 3.34688188699743
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_18.h5",
+        "t": 1.799012696469414,
+        "depth": 3.5508207354667434
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_18.h5",
+        "t": 1.7995063482346878,
+        "depth": 3.5318541444128257
+      },
+      "target_depth": 3.5318541444128257
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_19.h5",
+        "t": 1.8990126964694118,
+        "depth": 3.7377220865033642
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_19.h5",
+        "t": 1.8995063482346857,
+        "depth": 3.718146032210189
+      },
+      "target_depth": 3.718146032210189
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_20.h5",
+        "t": 1.9990126964694097,
+        "depth": 3.925739482031659
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_20.h5",
+        "t": 1.9995063482346835,
+        "depth": 3.9055843543500757
+      },
+      "target_depth": 3.9055843543500757
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_21.h5",
+        "t": 2.0990126964694076,
+        "depth": 4.114725018513292
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_21.h5",
+        "t": 2.0995063482346814,
+        "depth": 4.094019643809554
+      },
+      "target_depth": 4.094019643809554
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_22.h5",
+        "t": 2.1990126964694054,
+        "depth": 4.304556130049171
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_22.h5",
+        "t": 2.1995063482346793,
+        "depth": 4.28332311835114
+      },
+      "target_depth": 4.28332311835114
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_23.h5",
+        "t": 2.2990126964694033,
+        "depth": 4.495122622460608
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_23.h5",
+        "t": 2.299506348234677,
+        "depth": 4.473384046693594
+      },
+      "target_depth": 4.473384046693594
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_24.h5",
+        "t": 2.399012696469401,
+        "depth": 4.686334628386467
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_24.h5",
+        "t": 2.399506348234675,
+        "depth": 4.664107394030083
+      },
+      "target_depth": 4.664107394030083
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_25.h5",
+        "t": 2.499012696469399,
+        "depth": 4.878111575058433
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_25.h5",
+        "t": 2.499506348234673,
+        "depth": 4.8554116782231045
+      },
+      "target_depth": 4.8554116782231045
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_26.h5",
+        "t": 2.599012696469397,
+        "depth": 5.070386071266771
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_26.h5",
+        "t": 2.5995063482346707,
+        "depth": 5.0472270723744135
+      },
+      "target_depth": 5.0472270723744135
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_27.h5",
+        "t": 2.699012696469395,
+        "depth": 5.263101591049688
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_27.h5",
+        "t": 2.6995063482346686,
+        "depth": 5.2394937804402275
+      },
+      "target_depth": 5.2394937804402275
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_28.h5",
+        "t": 2.7990126964693927,
+        "depth": 5.456206535334804
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_28.h5",
+        "t": 2.7995063482346665,
+        "depth": 5.432160623156639
+      },
+      "target_depth": 5.432160623156639
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_29.h5",
+        "t": 2.8990126964693905,
+        "depth": 5.649660256499741
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_29.h5",
+        "t": 2.8995063482346644,
+        "depth": 5.625183746794939
+      },
+      "target_depth": 5.625183746794939
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_30.h5",
+        "t": 2.9990126964693884,
+        "depth": 5.843426195438987
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_30.h5",
+        "t": 2.9995063482346622,
+        "depth": 5.818525690596703
+      },
+      "target_depth": 5.818525690596703
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_31.h5",
+        "t": 3.0990126964693863,
+        "depth": 6.037471797563679
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_31.h5",
+        "t": 3.09950634823466,
+        "depth": 6.012154351321023
+      },
+      "target_depth": 6.012154351321023
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_32.h5",
+        "t": 3.199012696469384,
+        "depth": 6.2317719337954784
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_32.h5",
+        "t": 3.199506348234658,
+        "depth": 6.206041821266044
+      },
+      "target_depth": 6.206041821266044
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_33.h5",
+        "t": 3.299012696469382,
+        "depth": 6.42630268488705
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_33.h5",
+        "t": 3.299506348234656,
+        "depth": 6.4001638897063255
+      },
+      "target_depth": 6.4001638897063255
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_34.h5",
+        "t": 3.39901269646938,
+        "depth": 6.6210426985967725
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_34.h5",
+        "t": 3.3995063482346537,
+        "depth": 6.594499511855844
+      },
+      "target_depth": 6.594499511855844
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_35.h5",
+        "t": 3.4990126964693777,
+        "depth": 6.815975870297281
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_35.h5",
+        "t": 3.4995063482346516,
+        "depth": 6.789030572023684
+      },
+      "target_depth": 6.789030572023684
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_36.h5",
+        "t": 3.5990126964693756,
+        "depth": 7.011086102350401
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_36.h5",
+        "t": 3.5995063482346494,
+        "depth": 6.983741149398016
+      },
+      "target_depth": 6.983741149398016
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_37.h5",
+        "t": 3.6990126964693735,
+        "depth": 7.206358286219883
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_37.h5",
+        "t": 3.6995063482346473,
+        "depth": 7.1786167393343465
+      },
+      "target_depth": 7.1786167393343465
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_38.h5",
+        "t": 3.7990126964693713,
+        "depth": 7.401781403880284
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_38.h5",
+        "t": 3.799506348234645,
+        "depth": 7.373644436418957
+      },
+      "target_depth": 7.373644436418957
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_39.h5",
+        "t": 3.899012696469369,
+        "depth": 7.597344409730319
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_39.h5",
+        "t": 3.899506348234643,
+        "depth": 7.568812869175137
+      },
+      "target_depth": 7.568812869175137
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_40.h5",
+        "t": 3.999012696469367,
+        "depth": 7.793035669492786
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_40.h5",
+        "t": 3.999506348234641,
+        "depth": 7.764112000334459
+      },
+      "target_depth": 7.764112000334459
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_41.h5",
+        "t": 4.099012696469365,
+        "depth": 7.988846866281758
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_41.h5",
+        "t": 4.099506348234657,
+        "depth": 7.959532193860655
+      },
+      "target_depth": 7.959532193860655
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_42.h5",
+        "t": 4.199012696469363,
+        "depth": 8.18477039072784
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_42.h5",
+        "t": 4.199506348234673,
+        "depth": 8.155064579579443
+      },
+      "target_depth": 8.155064579579443
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_43.h5",
+        "t": 4.299012696469361,
+        "depth": 8.380796877873102
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_43.h5",
+        "t": 4.299506348234688,
+        "depth": 8.350701291415074
+      },
+      "target_depth": 8.350701291415074
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_44.h5",
+        "t": 4.3990126964693586,
+        "depth": 8.57691912931719
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_44.h5",
+        "t": 4.399506348234704,
+        "depth": 8.546435265430512
+      },
+      "target_depth": 8.546435265430512
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_45.h5",
+        "t": 4.499012696469356,
+        "depth": 8.773131678263162
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_45.h5",
+        "t": 4.4995063482347195,
+        "depth": 8.742259402499723
+      },
+      "target_depth": 8.742259402499723
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_46.h5",
+        "t": 4.599012696469354,
+        "depth": 8.96942745886958
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_46.h5",
+        "t": 4.599506348234735,
+        "depth": 8.93816708189276
+      },
+      "target_depth": 8.93816708189276
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_47.h5",
+        "t": 4.699012696469352,
+        "depth": 9.165799667561954
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_47.h5",
+        "t": 4.699506348234751,
+        "depth": 9.134152584234533
+      },
+      "target_depth": 9.134152584234533
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_48.h5",
+        "t": 4.79901269646935,
+        "depth": 9.362243856165025
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_48.h5",
+        "t": 4.799506348234766,
+        "depth": 9.330210550801201
+      },
+      "target_depth": 9.330210550801201
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_49.h5",
+        "t": 4.899012696469348,
+        "depth": 9.55875530632652
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_49.h5",
+        "t": 4.899506348234782,
+        "depth": 9.52633543211714
+      },
+      "target_depth": 9.52633543211714
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_50.h5",
+        "t": 4.999012696469346,
+        "depth": 9.755327726748884
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_50.h5",
+        "t": 4.999506348234798,
+        "depth": 9.722522195051702
+      },
+      "target_depth": 9.722522195051702
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_51.h5",
+        "t": 5.099012696469344,
+        "depth": 9.95195678693471
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_51.h5",
+        "t": 5.099506348234813,
+        "depth": 9.918766655817558
+      },
+      "target_depth": 9.918766655817558
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_52.h5",
+        "t": 5.1990126964693415,
+        "depth": 10.148639374760977
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_52.h5",
+        "t": 5.199506348234829,
+        "depth": 10.115064456101853
+      },
+      "target_depth": 10.115064456101853
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_53.h5",
+        "t": 5.299012696469339,
+        "depth": 10.34537083946179
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_53.h5",
+        "t": 5.299506348234845,
+        "depth": 10.311411247262853
+      },
+      "target_depth": 10.311411247262853
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_54.h5",
+        "t": 5.399012696469337,
+        "depth": 10.542146492588074
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_54.h5",
+        "t": 5.39950634823486,
+        "depth": 10.507803384278645
+      },
+      "target_depth": 10.507803384278645
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_55.h5",
+        "t": 5.499012696469335,
+        "depth": 10.738963753123086
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_55.h5",
+        "t": 5.499506348234876,
+        "depth": 10.704237729701692
+      },
+      "target_depth": 10.704237729701692
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_56.h5",
+        "t": 5.599012696469333,
+        "depth": 10.93582003930894
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_56.h5",
+        "t": 5.5995063482348915,
+        "depth": 10.900710670135771
+      },
+      "target_depth": 10.900710670135771
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_57.h5",
+        "t": 5.699012696469331,
+        "depth": 11.132711024723292
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_57.h5",
+        "t": 5.699506348234907,
+        "depth": 11.097218960465334
+      },
+      "target_depth": 11.097218960465334
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_58.h5",
+        "t": 5.799012696469329,
+        "depth": 11.3296336878514
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_58.h5",
+        "t": 5.799506348234923,
+        "depth": 11.29376017147209
+      },
+      "target_depth": 11.29376017147209
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_59.h5",
+        "t": 5.899012696469327,
+        "depth": 11.526586490686975
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_59.h5",
+        "t": 5.899506348234938,
+        "depth": 11.490331602879909
+      },
+      "target_depth": 11.490331602879909
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_60.h5",
+        "t": 5.9990126964693244,
+        "depth": 11.723566919476886
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_60.h5",
+        "t": 5.999506348234954,
+        "depth": 11.686930430604164
+      },
+      "target_depth": 11.686930430604164
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_61.h5",
+        "t": 6.099012696469322,
+        "depth": 11.920571440782307
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_61.h5",
+        "t": 6.09950634823497,
+        "depth": 11.883554524355121
+      },
+      "target_depth": 11.883554524355121
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_62.h5",
+        "t": 6.19901269646932,
+        "depth": 12.117598410001168
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_62.h5",
+        "t": 6.199506348234985,
+        "depth": 12.080202084919954
+      },
+      "target_depth": 12.080202084919954
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_63.h5",
+        "t": 6.299012696469318,
+        "depth": 12.314646860248804
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_63.h5",
+        "t": 6.299506348235001,
+        "depth": 12.276870749949161
+      },
+      "target_depth": 12.276870749949161
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_64.h5",
+        "t": 6.399012696469316,
+        "depth": 12.511714168423314
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_64.h5",
+        "t": 6.3995063482350165,
+        "depth": 12.473558516847332
+      },
+      "target_depth": 12.473558516847332
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_65.h5",
+        "t": 6.499012696469314,
+        "depth": 12.708797718023622
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_65.h5",
+        "t": 6.499506348235032,
+        "depth": 12.670264101277223
+      },
+      "target_depth": 12.670264101277223
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_66.h5",
+        "t": 6.599012696469312,
+        "depth": 12.905896739249364
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_66.h5",
+        "t": 6.599506348235048,
+        "depth": 12.866985658492403
+      },
+      "target_depth": 12.866985658492403
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_67.h5",
+        "t": 6.6990126964693095,
+        "depth": 13.103010280860282
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_67.h5",
+        "t": 6.699506348235063,
+        "depth": 13.06372127029354
+      },
+      "target_depth": 13.06372127029354
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_68.h5",
+        "t": 6.799012696469307,
+        "depth": 13.300135610231095
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_68.h5",
+        "t": 6.799506348235079,
+        "depth": 13.260469709910305
+      },
+      "target_depth": 13.260469709910305
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_69.h5",
+        "t": 6.899012696469305,
+        "depth": 13.49727092205368
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_69.h5",
+        "t": 6.899506348235095,
+        "depth": 13.457229600949132
+      },
+      "target_depth": 13.457229600949132
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_70.h5",
+        "t": 6.999012696469303,
+        "depth": 13.6944156849853
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_70.h5",
+        "t": 6.99950634823511,
+        "depth": 13.653998967995129
+      },
+      "target_depth": 13.653998967995129
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_71.h5",
+        "t": 7.099012696469301,
+        "depth": 13.89156832220025
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_71.h5",
+        "t": 7.099506348235126,
+        "depth": 13.850776162144907
+      },
+      "target_depth": 13.850776162144907
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_72.h5",
+        "t": 7.199012696469299,
+        "depth": 14.088725630231666
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_72.h5",
+        "t": 7.199506348235142,
+        "depth": 14.047559782815624
+      },
+      "target_depth": 14.047559782815624
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_73.h5",
+        "t": 7.299012696469297,
+        "depth": 14.285885724509424
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_73.h5",
+        "t": 7.299506348235157,
+        "depth": 14.244347400764909
+      },
+      "target_depth": 14.244347400764909
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_74.h5",
+        "t": 7.399012696469295,
+        "depth": 14.483047056778222
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_74.h5",
+        "t": 7.399506348235173,
+        "depth": 14.441136295966173
+      },
+      "target_depth": 14.441136295966173
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_75.h5",
+        "t": 7.4990126964692925,
+        "depth": 14.68020597420001
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_75.h5",
+        "t": 7.4995063482351885,
+        "depth": 14.637923888127691
+      },
+      "target_depth": 14.637923888127691
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_76.h5",
+        "t": 7.59901269646929,
+        "depth": 14.877357387647912
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_76.h5",
+        "t": 7.599506348235204,
+        "depth": 14.834706233934915
+      },
+      "target_depth": 14.834706233934915
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_77.h5",
+        "t": 7.699012696469288,
+        "depth": 15.074496711713225
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_77.h5",
+        "t": 7.69950634823522,
+        "depth": 15.03147798900465
+      },
+      "target_depth": 15.03147798900465
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_78.h5",
+        "t": 7.799012696469286,
+        "depth": 15.271617832034412
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_78.h5",
+        "t": 7.799506348235235,
+        "depth": 15.228232857500512
+      },
+      "target_depth": 15.228232857500512
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_79.h5",
+        "t": 7.899012696469284,
+        "depth": 15.468710474923078
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_79.h5",
+        "t": 7.899506348235251,
+        "depth": 15.424962380402798
+      },
+      "target_depth": 15.424962380402798
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_80.h5",
+        "t": 7.999012696469282,
+        "depth": 15.66576160201894
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_80.h5",
+        "t": 7.999506348235267,
+        "depth": 15.62165449645568
+      },
+      "target_depth": 15.62165449645568
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_81.h5",
+        "t": 8.099012696469298,
+        "depth": 15.862755313754839
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_81.h5",
+        "t": 8.099506348235247,
+        "depth": 15.818293387745811
+      },
+      "target_depth": 15.818293387745811
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_82.h5",
+        "t": 8.199012696469314,
+        "depth": 16.059669188735498
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_82.h5",
+        "t": 8.199506348235227,
+        "depth": 16.014858194929314
+      },
+      "target_depth": 16.014858194929314
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157/Data_83.h5",
+        "t": 8.29901269646933,
+        "depth": 16.256470721769457
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999/Data_83.h5",
+        "t": 8.299506348235207,
+        "depth": 16.21131962422121
+      },
+      "target_depth": 16.21131962422121
+    }
+  ],
+  "controls": {
+    "24": {
+      "run": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_strip24_yang_21019101",
+      "area_scale": 2304.0
+    },
+    "32": {
+      "run": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_strip32_yang_short_21093997",
+      "area_scale": 4096.0
+    }
+  },
+  "crop": "2D central slice x=2.5..5.5 d; 3D core x,z=2.5..5.5 d; depth horizontal",
+  "three_d_sampling_stride": null,
+  "isosurfaces": null,
+  "script_sha256": "eac083ba56a1d4c136a2a44086ee722c0168c8dd5aba41f888c1a50552195e56",
+  "movie_sha256": "de0fd3f2c5334cd799b4ef801721290cac08e7bb01cb468d55eb90a2ca5e9a39"
+}

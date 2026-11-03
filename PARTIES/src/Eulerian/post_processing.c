@@ -10,6 +10,9 @@
 #include "Memory.h"
 #include "Grid.h"
 #include "Communication.h"
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+#include "SedimentCutCellFields.h"
+#endif
 #include "Immersed.h"
 #include "Display.h"
 #include "Array.h"
@@ -937,7 +940,17 @@ void ECCO_write_profiles(Cart3d_bag *db)
     MAC_grid *g=db->grid;
     Parameters *p=db->params;
     if(p->NConc<3) { Display_progress(p,"ECCO_PROFILES requires T,S,tracer\n"); MPI_Abort(PCW,94); }
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+    /* Repair runs append fluid/support splits and the conserved salt
+     * inventory.  Without an active key the reduction and the file are
+     * exactly those of the build without the flag. */
+    const int repair=p->yang_support_capacity || p->sediment_scalar_seal ||
+        p->sediment_tracer_init_zero || p->ice_phase_advection!=1 || p->sediment_salt_audit>0 ||
+        p->sediment_cut_cell;
+    const int M=repair ? 17 : 13;
+#else
     enum {M=13};
+#endif
     const int ny=g->NY-1;
     double *local=calloc((size_t)ny*M,sizeof(double));
     double *sum=calloc((size_t)ny*M,sizeof(double));
@@ -973,19 +986,45 @@ void ECCO_write_profiles(Cart3d_bag *db)
         a[5]+=weight*vv*T; a[6]+=weight*vv*S; a[7]+=weight*vv*tr;
         a[8]+=weight*eps; a[9]+=ice*dv;
         a[10]+=T*dv; a[11]+=S*dv; a[12]+=tr*dv;
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+        if(repair) {
+            double cap=fmin(1.0,fmax(0.0,db->vof->C_L[k][j][i]+cs));
+            if(!fluid && p->yang_support_capacity) cap=1.0;
+            const double w_salt=p->yang_salt_transport ? cap+p->yang_salt_delta : 1.0;
+            if(p->sediment_cut_cell) {
+                /* content form: tracer content theta c everywhere; the support
+                 * column is the content left inside r <= R (retention) */
+                const double q=SCC_capacity(db->vof->scc_theta[k][j][i])*tr*dv;
+                a[13]+=q;
+                if(!fluid) { a[14]+=q; a[16]+=dv; }
+            } else if(fluid) a[13]+=tr*dv; else { a[14]+=tr*dv; a[16]+=dv; }
+            /* conserved salt inventory: theta (F+delta) S for the cut-cell salt */
+            a[15]+=w_salt*S*dv*(SCC_active(p,1) ? SCC_capacity(db->vof->scc_theta[k][j][i]) : 1.0);
+        }
+#endif
     }
     MPI_Allreduce(local,sum,ny*M,MPI_DOUBLE,MPI_SUM,PCW);
     if(p->rank==0) {
         FILE *f=fopen("ecco_profiles.csv",(!p->resume && p->time==0.0) ? "w" : "a");
         if(!f) MPI_Abort(PCW,96);
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+        if(ftell(f)==0) fprintf(f,"time,step,y,liquid_volume,mean_v,mean_T,mean_S,mean_tracer,flux_vT,flux_vS,flux_vtracer,epsilon_integral,ice_volume,T_integral,S_integral,tracer_integral%s\n",
+            repair ? ",tracer_fluid_integral,tracer_support_integral,salt_inventory,support_volume" : "");
+#else
         if(ftell(f)==0) fprintf(f,"time,step,y,liquid_volume,mean_v,mean_T,mean_S,mean_tracer,flux_vT,flux_vS,flux_vtracer,epsilon_integral,ice_volume,T_integral,S_integral,tracer_integral\n");
+#endif
         for(int j=0;j<ny;++j) {
             double *a=sum+j*M,den=a[0];
             double mv=den>0?a[1]/den:NAN,mT=den>0?a[2]/den:NAN,mS=den>0?a[3]/den:NAN,mt=den>0?a[4]/den:NAN;
-            fprintf(f,"%.17g,%d,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g\n",
+            fprintf(f,"%.17g,%d,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g",
                 p->time,p->ntime,g->yc[j],den,mv,mT,mS,mt,
                 den>0?a[5]/den-mv*mT:NAN,den>0?a[6]/den-mv*mS:NAN,den>0?a[7]/den-mv*mt:NAN,
                 a[8],a[9],a[10],a[11],a[12]);
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+            if(repair)
+                fprintf(f,",%.17g,%.17g,%.17g,%.17g",a[13],a[14],a[15],a[16]);
+#endif
+            fputc('\n',f);
         }
         if(fclose(f)!=0) MPI_Abort(PCW,97);
     }

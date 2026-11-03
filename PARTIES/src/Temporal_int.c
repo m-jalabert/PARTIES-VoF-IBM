@@ -13,6 +13,9 @@
 
 #include "Array.h"
 #include "Conc.h"
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+#include "SedimentCutCellFields.h"
+#endif
 #include "Communication.h"
 #include "Display.h"
 #include "Dtime.h"
@@ -41,6 +44,49 @@
 #include "VOF_DIFFUSE.h"
 #include <math.h>
 #include <float.h>
+
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+/* sediment_salt_audit = N (log only): attribute each change of the salt
+ * inventory the solver conserves to the operation between two probes.
+ *   MASK   sediment mask move (C_S, C_L rebuilt at the new grain position)
+ *   PHASE  ice transport (melting and CH relaxation change the Yang capacity)
+ *   SALT   the scalar solves
+ *   OTHER  salt solve -> next mask move; expected to stay zero
+ * Sums run from the first probe (t = 0, or the resume time). */
+enum { SALT_AUDIT_OTHER = 0, SALT_AUDIT_MASK, SALT_AUDIT_PHASE, SALT_AUDIT_SALT };
+
+static void Temporal_salt_audit(Cart3d_bag *db, int channel)
+{
+    static int started = 0;
+    static double q0 = 0.0, q_last = 0.0, sum[4] = {0.0, 0.0, 0.0, 0.0};
+    Parameters *p = db->params;
+    if (p->sediment_salt_audit <= 0 || p->NConc < 2)
+        return;
+    double support = 0.0;
+    const double q = Conc_salt_inventory(db, &support);
+    if (!started) {
+        char msg[200];
+        started = 1;
+        q0 = q_last = q;
+        snprintf(msg, sizeof(msg), "SALT_AUDIT start time=%.12e Q0=%.15e support=%.15e\n",
+                 p->time, q, support);
+        Display_progress(p, msg);
+        return;
+    }
+    sum[channel] += q - q_last;
+    q_last = q;
+    if (channel == SALT_AUDIT_SALT && p->which_stage == 2 &&
+        (p->ntime <= 5 || p->ntime % p->sediment_salt_audit == 0)) {
+        char msg[360];
+        snprintf(msg, sizeof(msg),
+                 "SALT_AUDIT ntime=%d time=%.12e Q=%.15e rel=%.6e mask=%.9e phase=%.9e "
+                 "salt=%.9e other=%.9e support=%.12e\n",
+                 p->ntime, p->time, q, (q - q0) / q0, sum[SALT_AUDIT_MASK],
+                 sum[SALT_AUDIT_PHASE], sum[SALT_AUDIT_SALT], sum[SALT_AUDIT_OTHER], support);
+        Display_progress(p, msg);
+    }
+}
+#endif
 
 
 #define TIMEFILE "timesteps.dat"
@@ -727,6 +773,9 @@ void Temporal_int_all_the_equations(Cart3d_bag *data_bag, Debug_trace *dtrace) {
 
     #elif defined VOF_DIFFUSE
 
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+        Temporal_salt_audit(data_bag, SALT_AUDIT_OTHER);
+#endif
 		#ifdef VOF_IBM
 		#ifdef VOF_DIFFUSE_SEDIMENT_ICE_TRANSPORT
         VOF_DIFFUSE_move_ice_mask(data_bag);
@@ -735,8 +784,16 @@ void Temporal_int_all_the_equations(Cart3d_bag *data_bag, Debug_trace *dtrace) {
         VOF_DIFFUSE_compute_C_S(data_bag);
 #endif
 		#endif
-		        
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+        Temporal_salt_audit(data_bag, SALT_AUDIT_MASK);
+        SCC_update_geometry(data_bag);   /* cut-cell tracer geometry, predicted stage path */
+        SCC_project(data_bag);           /* tracer face velocity on the cut-cell volume balance */
+#endif
+
         VOF_DIFFUSE_step(data_bag);
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+        Temporal_salt_audit(data_bag, SALT_AUDIT_PHASE);
+#endif
 
     #endif /* advection method */
 
@@ -817,6 +874,9 @@ void Temporal_int_all_the_equations(Cart3d_bag *data_bag, Debug_trace *dtrace) {
 
 #ifdef CONC
 	Conc_int_equations(data_bag, DTRACE("Conc_int_equations"));
+#endif
+#ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+	Temporal_salt_audit(data_bag, SALT_AUDIT_SALT);
 #endif
 
 

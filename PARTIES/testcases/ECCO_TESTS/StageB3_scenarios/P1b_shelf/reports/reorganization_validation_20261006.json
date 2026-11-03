@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-06",
+  "original_files_located": 202,
+  "byte_unchanged_files": 193,
+  "intentional_updates": [
+    "README.md",
+    "reports/RESULTS_YANG_20261005.md",
+    "reports/RESULTS_FOLLOWUP_20261004.md",
+    "scripts/prepare.py",
+    "reports/RESULTS_YANG_P2_20261006.md",
+    "reports/RESULTS_20977443.md",
+    "results/yang_refinement_24_32/package_manifest.json",
+    "results/yang_refinement_24_32/README.md",
+    "media/archive/yang_24/README.md"
+  ],
+  "original_audit_manifest_archived": true,
+  "local_markdown_links_verified": 134,
+  "completed_input_snapshot_files_verified": 24,
+  "flat_stage_files_verified": 100,
+  "working_python_scripts_syntax_valid": 17,
+  "batch_scripts_syntax_valid": 7,
+  "input_generation_check": "Generated into scratch; P2 Yang deck compared with completed-run physical parameters at rtol=1e-12, atol=1e-14.",
+  "simulations_submitted": 0,
+  "video_validation": "media/yang_refinement_24_32/provenance/video_validation.json"
+}

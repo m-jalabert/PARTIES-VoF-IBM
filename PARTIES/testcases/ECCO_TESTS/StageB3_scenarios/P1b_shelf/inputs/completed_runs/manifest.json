@@ -1,0 +1,46 @@
+{
+  "yang_24": {
+    "source_run": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p1b_yang_21021157",
+    "files": {
+      "p_fixed.inp": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "parties.inp": "7ab89f1555569e80641993d6bf7ef9216b8275249189ae0cefd12cd07a2213e1",
+      "p_mobile.inp": "320fa5473f66dcfd5cb471c4190fce090c85da7667176110b3fd8e53ea0ed1b5",
+      "case.json": "0c204a9c24f33fa0d66facfc286344cdab0ca22c59cbeaca1bb07ef7ae06d4ed",
+      "stop.inp": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "Boundary.scenario.h": "b544639e5c1ae2e5103e3e229733b9fdd7036d668a26778a6229d25d99b91511"
+    }
+  },
+  "control_yang_24": {
+    "source_run": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_strip24_yang_21019101",
+    "files": {
+      "stop.inp": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "Boundary.scenario.h": "b544639e5c1ae2e5103e3e229733b9fdd7036d668a26778a6229d25d99b91511",
+      "case.json": "0c204a9c24f33fa0d66facfc286344cdab0ca22c59cbeaca1bb07ef7ae06d4ed",
+      "p_fixed.inp": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "p_mobile.inp": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "parties.inp": "a32b019e7d64831da40bac394c73bcf2f5bc381705c4aba573332e956dde9f18"
+    }
+  },
+  "yang_32": {
+    "source_run": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_p2_yang_short_21093999",
+    "files": {
+      "Boundary.scenario.h": "b544639e5c1ae2e5103e3e229733b9fdd7036d668a26778a6229d25d99b91511",
+      "case.json": "0c204a9c24f33fa0d66facfc286344cdab0ca22c59cbeaca1bb07ef7ae06d4ed",
+      "p_fixed.inp": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "parties.inp": "ad5abe834207a196d0172cd491f29fd8839916346a20319dceb20d4bba961f71",
+      "p_mobile.inp": "320fa5473f66dcfd5cb471c4190fce090c85da7667176110b3fd8e53ea0ed1b5",
+      "stop.inp": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "control_yang_32": {
+    "source_run": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_strip32_yang_short_21093997",
+    "files": {
+      "p_mobile.inp": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "case.json": "0c204a9c24f33fa0d66facfc286344cdab0ca22c59cbeaca1bb07ef7ae06d4ed",
+      "Boundary.scenario.h": "b544639e5c1ae2e5103e3e229733b9fdd7036d668a26778a6229d25d99b91511",
+      "stop.inp": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "p_fixed.inp": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "parties.inp": "bf170a8c687200f2478160c4371678bd4aa4ac23bb0fa70eda913dcae3377745"
+    }
+  }
+}

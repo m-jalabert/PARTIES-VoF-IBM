@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-06",
+  "files": {
+    "README.md": {
+      "sha256": "d1c6c2ce1c71b86b7f6269668233325b8bd0bd73715056125d45b1458fdd6f09",
+      "bytes": 4051
+    },
+    "Yang_refinement_24_vs_32_2D.mp4": {
+      "sha256": "de0fd3f2c5334cd799b4ef801721290cac08e7bb01cb468d55eb90a2ca5e9a39",
+      "bytes": 1757001
+    },
+    "Yang_refinement_24_vs_32_3D.mp4": {
+      "sha256": "da699296ee302a872a11103960e4a6f0fb35c87b61c13533999dd2520bc2e1b2",
+      "bytes": 1049266
+    },
+    "Yang_refinement_2D_still.png": {
+      "sha256": "4be7ee9080090427bd1156a427e7b17d925e1218072684d00ca6cce6b1db74b2",
+      "bytes": 606850
+    },
+    "Yang_refinement_3D_still.png": {
+      "sha256": "bb9645b5cbef80691ca2cc2af1f066fa9b5a8283c3fcb63c91ee5b7bb8afb959",
+      "bytes": 409548
+    },
+    "Yang_refinement_comparison.pdf": {
+      "sha256": "edc303e5796c74628231934388d69d23a154ac0e3c4f4c188a53016234f2dbba",
+      "bytes": 40245
+    },
+    "Yang_refinement_comparison.png": {
+      "sha256": "403d75ad8ce66ffa64782ff73ff6ea60e98208130aaec802f020f9224b29f613",
+      "bytes": 196987
+    },
+    "provenance/2d_manifest.json": {
+      "sha256": "13ea95c5f2d6adcc434d8ed5069e49fe933906cce0733d1ac4d576965324a12b",
+      "bytes": 40298
+    },
+    "provenance/3d_manifest.json": {
+      "sha256": "81db3f3bb8a6621fec104111bd5f6b5fdc7efc7bb647f716fa30c6b3c2db9ff0",
+      "bytes": 40316
+    },
+    "provenance/make_refinement_videos.py": {
+      "sha256": "eac083ba56a1d4c136a2a44086ee722c0168c8dd5aba41f888c1a50552195e56",
+      "bytes": 18255
+    },
+    "provenance/render_2d.log": {
+      "sha256": "caf8ac6ba0dadf63bbc5c760e5695cc18ca0eccbcb46eba0e27060c8d69256a2",
+      "bytes": 124
+    },
+    "provenance/render_3d.log": {
+      "sha256": "b92fd2e4e48235617deb2c75e79a772d76d04b1ec0e21afb828de8a0df452991",
+      "bytes": 124
+    },
+    "provenance/requirements.txt": {
+      "sha256": "8feef1c66eafce0b77eb30ddecc5e7949318f7cd75a76a1a058ce1d13ff9d2df",
+      "bytes": 208
+    },
+    "provenance/runtime.json": {
+      "sha256": "0092d8c77f746ac557d5c1146e8c8c7534e9e78b2f34d03c439c25aa7df92388",
+      "bytes": 456
+    },
+    "provenance/verify_refinement_videos.py": {
+      "sha256": "a30e463a42bd1a3564e1db015cf2f570254d6cdd50e34eb2ea3dd39392036e17",
+      "bytes": 2116
+    },
+    "provenance/video_validation.json": {
+      "sha256": "049f81264fc602158651062fb1785ea5844f775b4297cc73e11e2a203530590e",
+      "bytes": 1363
+    },
+    "provenance/yang_p2_interface_24.json": {
+      "sha256": "8f40a8688efe31987fc88569080b50b5c565fd05ce0b7525786ca7909b565c68",
+      "bytes": 22242
+    },
+    "provenance/yang_p2_interface_32.json": {
+      "sha256": "571a4286dfe3bd529efe211db37b50c2494d46e220a413bdd6ac824d671fa99e",
+      "bytes": 22247
+    },
+    "provenance/yang_p2_matched_below_12d.csv": {
+      "sha256": "7932298b8bf65926d01b8765c1ed1725f5198fdd82c1ac866625fa2268bcef44",
+      "bytes": 120070
+    },
+    "provenance/yang_p2_matched_below_4d.csv": {
+      "sha256": "dedb00592bdbfb54089751e0f9c3cf66bc5ef0ad69fecee41068b201e293572a",
+      "bytes": 120070
+    },
+    "provenance/yang_p2_summary.json": {
+      "sha256": "ebb58bac37d38e8281bc6c61d8fdfa698508c82b66f9a996d6e8766a6f29d29d",
+      "bytes": 22950
+    }
+  }
+}

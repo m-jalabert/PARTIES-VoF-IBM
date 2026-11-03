@@ -104,6 +104,27 @@ VolumeFraction *VoF_create(MAC_grid *grid, Parameters *params) {
     Array_set_withghost(vof->yang_salt_src, 0.0, grid, params);
     Array_set_withghost(vof->yang_salt_src_old, 0.0, grid, params);
     #endif
+    #ifdef VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+    if (params->sediment_cut_cell) {
+        double ****scc[] = {&vof->scc_theta, &vof->scc_theta_old, &vof->scc_Ax, &vof->scc_Ay,
+                            &vof->scc_Az, &vof->scc_Bx, &vof->scc_By, &vof->scc_Bz,
+                            &vof->scc_ox, &vof->scc_oy, &vof->scc_oz, &vof->scc_q, &vof->scc_w};
+        for (size_t n = 0; n < sizeof(scc) / sizeof(scc[0]); ++n) {
+            *scc[n] = Memory_allocate_flow_variable(grid, params);
+            Array_set_withghost(*scc[n], 1.0, grid, params);   /* all fluid, all open */
+        }
+        Array_set_withghost(vof->scc_Bx, 0.0, grid, params);
+        Array_set_withghost(vof->scc_By, 0.0, grid, params);
+        Array_set_withghost(vof->scc_Bz, 0.0, grid, params);
+        double ****proj[] = {&vof->scc_dux, &vof->scc_duy, &vof->scc_duz, &vof->scc_dprev,
+                             &vof->scc_dm, &vof->scc_phi, &vof->scc_s,
+                             &vof->scc_pr, &vof->scc_pp, &vof->scc_pap, &vof->scc_pz};
+        for (size_t n = 0; n < sizeof(proj) / sizeof(proj[0]); ++n) {
+            *proj[n] = Memory_allocate_flow_variable(grid, params);
+            Array_set_withghost(*proj[n], 0.0, grid, params);  /* no correction yet */
+        }
+    }
+    #endif
     #endif
 
     vof->f_sigma_old_x = Memory_allocate_noghost_variable(grid, params);

@@ -974,6 +974,19 @@
 //#define VOF_DIFFUSE_SEDIMENT_ICE_TRANSPORT
 //#define ECCO_PROFILES
 
+/* B.3 P1b scalar/phase repair at resolved sediment (2026-10-25).  Compiles the
+ * code paths only; each part is selected by a [phase_change] key whose default
+ * reproduces the build without this flag:
+ *   yang_support_capacity      Yang salt capacity 1 - ice, with ice = 0 in the
+ *                              sediment support (no capacity jump at the grain)
+ *   sediment_scalar_seal       no diffusive flux of salt/tracer (fields with
+ *                              kappa_ice_ratio < 1, and Yang salt) across faces
+ *                              that touch the support
+ *   sediment_tracer_init_zero  meltwater tracer = 0 inside the support at t = 0
+ *   ice_phase_advection = 0    the ice phase is not advected (stationary solid)
+ *   sediment_salt_audit = N    log the Yang salt inventory by stage every N steps */
+//#define VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT
+
 #if defined(VOF_DIFFUSE_SEDIMENT_ICE_TRANSPORT) && !(defined(VOF_IBM) && defined(LAG_PARTICLE_RESOLVED) && defined(PHASE_CHANGE) && defined(CONC) && defined(VOF_DIFFUSE_SEDIMENT_CH_MASK) && defined(GRID_UNIFORM))
 #error "Sediment ice transport requires resolved VOF_IBM, PHASE_CHANGE, CONC, sediment CH mask, and a uniform grid"
 #endif
@@ -982,6 +995,9 @@
 #endif
 #if defined(ECCO_PROFILES) && !defined(VOF_DIFFUSE_SEDIMENT_ICE_TRANSPORT)
 #error "ECCO_PROFILES requires sediment ice transport for its phase accounting"
+#endif
+#if defined(VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT) && !(defined(VOF_DIFFUSE_SEDIMENT_ICE_TRANSPORT) && defined(CONC_VOF_PHASEWEIGHTED))
+#error "VOF_DIFFUSE_SEDIMENT_SCALAR_SUPPORT requires sediment ice transport and CONC_VOF_PHASEWEIGHTED"
 #endif
 
 #endif
