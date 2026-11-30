@@ -124,6 +124,22 @@ CFG(vof, weno_order, 5, atoi)     // Advection order for diffuse-interface trans
 CFG(vof, ch_iter_max, 300, atoi)  // Max iterations for implicit CH solve
 CFG(vof, ch_tol, 1e-9, atof)      // Tolerance for implicit CH solve
 CFG(vof, bridge_volume_over_r3, 0.09375, atof) // Rajesh/Sauret bridge target V/R^3
+CFG(vof, mass_restore_until, -1.0, atof) // Restore the global C_L integral every RK stage while time < this (< 0: never)
+CFG(vof, vof_mass_log, 0, atoi)          // Append phase integrals to vof_mass.dat every N steps (0: off)
+CFG(vof, pocket_radius, 0.1, atof)       // init_type 27: radius of the static planar gas pocket
+CFG(vof, bridge_area_per_wedge, 0.0035, atof) // init_type 28: seeded liquid area per wedge (0: dry)
+CFG(vof, bridge_contact_tol, 0.02, atof) // init_type 28: surface gap below which a contact gets bridges
+CFG(vof, bridge_area_wall_factor, 1.0, atof) // init_type 28: grain-wall wedges get this times bridge_area_per_wedge
+CFG(vof, region_constraint, 0, atoi)     // C1-B: 1 keeps the sharp area of every closed liquid body and gas pocket (planar 2D)
+CFG(vof, region_every, 1, atoi)          // C1-B: steps between corrections (labelling is serial on rank 0)
+CFG(vof, region_band, 3, atoi)           // C1-B: band (cells) around each region that is measured and corrected
+CFG(vof, region_min_cells, 20, atoi)     // C1-B: regions smaller than this are tracked but not corrected
+CFG(vof, region_log, 0, atoi)            // C1-B: write regions.dat every N steps (0: off)
+CFG(vof, region_conserve, 0, atoi)       // C1-B: 0 off; 1 erases liquid bodies below region_min_cells that touch no rim and liquid born without ancestors; the gas left is credited to the owning gas region
+CFG(vof, region_gas, 1, atoi)            // C1-B: 1 corrects gas pockets too (as before); 0 corrects liquid bodies only, gas pockets take the remaining pore area
+CFG(vof, fresh_cell, 0, atoi)            // 1: cells the diffuse solid has just left (C_S below 0.05) take the liquid share of their fluid neighbours instead of the MCL extension
+CFG(vof, ccf_disk_rim, 0, atoi)       // Experimental planar disk contact-line quadrature
+CFG(vof, csf_solid_cutoff, 0.05, atof)   // no CSF on faces whose face-averaged C_S exceeds this (article: 0.05)
 
 // Test cases 
 // Rider & Kothe Advection testcase (1998) 
@@ -214,8 +230,12 @@ CFG(particle, e_dry_particles, 0.97, atof)  // Coeff. of restitution of particle
 CFG(particle, Ndt_coll, 10, atoi)     // Number of fluid timesteps per collision
 CFG(particle, mu_k, 0.15, atof)       // Kinetic coefficient of friction
 CFG(particle, mu_s, 0.8, atof)        // Static coefficient of friction
+CFG(particle, mu_r, 0.0, atof)        // Rolling friction coefficient: torque cap mu_r * R_r * Fn (LIN_TAN, planar 2D); 0 = off
 CFG(particle, PoissonsRatio, 0.22, atof)  // Poisson's ratio
 CFG(particle, Psi_crit, 1.0, atof)    // Critical non-dim angle for sliding
+CFG(particle, contact_gap, 0.0, atof)  // Positive length overrides the mechanical contact offset; independent of lubrication roughness
+CFG(particle, ibm_face_reaction, 0, atoi)
+CFG(particle, ibm_weight_interior, 0, atoi)
 CFG(particle, roughness, 3e-3, atof)  // Fraction of radius to limit lubrication
 CFG(particle, lub_range, 2.0, atof)  // Range of lubrication force divided by grid cell size
 CFG(particle, erm_range, 4.0, atof)  // Range of electrostatic force divided by grid cell size
@@ -281,6 +301,9 @@ CFG(output, output_vfu, NO, atoi)     // particle indicator function
 CFG(output, output_vfv, NO, atoi)     // particle indicator function
 CFG(output, output_vfw, NO, atoi)     // particle indicator function
 CFG(output, output_vfc, NO, atoi)     // particle indicator function
+CFG(output, output_vof_light, 0, atoi) // 1: VOF group of Data_N.h5 keeps C_L, C_S, C_G, psi_LG only
+CFG(output, resume_every, 1, atoi)     // write Resume_N.h5 every k outputs (always at a stop)
+CFG(output, grain_log, 0, atoi)        // append every mobile grain to grains.dat every N steps (0: off)
 
 // SLICE_OUTPUT
 CFG(output, slice_axis, 2, atoi)      // Specification of the axis to be sliced: 0=X, 1=Y, 2=Z

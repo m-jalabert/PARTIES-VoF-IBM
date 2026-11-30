@@ -491,6 +491,21 @@
 
      VolumeFraction *vof = data_bag->vof;
 
+     #ifdef VOF_DIFFUSE
+     /* [output] output_vof_light = 1: the phase fields and psi_LG only. */
+     if (params->output_vof_light) {
+         sprintf(fieldname, "%s/C_L", groupname);
+         Output_h5_flow_variable(vof->C_L, file_id, fieldname, grid, params, DTRACE("Output_h5_flow_variable"));
+         sprintf(fieldname, "%s/C_S", groupname);
+         Output_h5_flow_variable(vof->C_S, file_id, fieldname, grid, params, DTRACE("Output_h5_flow_variable"));
+         sprintf(fieldname, "%s/C_G", groupname);
+         Output_h5_flow_variable(vof->C_G, file_id, fieldname, grid, params, DTRACE("Output_h5_flow_variable"));
+         sprintf(fieldname, "%s/psi_LG", groupname);
+         Output_h5_flow_variable(vof->psi_LG, file_id, fieldname, grid, params, DTRACE("Output_h5_flow_variable"));
+     }
+     else {
+     #endif
+
      // Write volume fraction F
      sprintf(fieldname, "%s/F", groupname);
      Output_h5_flow_variable(vof->F, file_id, fieldname, grid, params, DTRACE("Output_h5_flow_variable"));
@@ -661,6 +676,10 @@
     //    Output_h5_flow_variable(vof->vfc_smooth, file_id, fieldname, grid, params, DTRACE("Output_h5_flow_variable"));
 
 #endif
+
+     #ifdef VOF_DIFFUSE
+     } // not output_vof_light
+     #endif
 
  #endif // VOF
 

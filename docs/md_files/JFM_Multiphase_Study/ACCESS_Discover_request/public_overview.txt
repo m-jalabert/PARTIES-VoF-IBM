@@ -1,0 +1,7 @@
+Capillary cohesion and collapse of wet granular columns: grain-resolved simulations across contact angle and Bond number
+
+Wet sand holds its shape because small water bridges between the grains pull them together. How strongly they pull depends on how well water wets the grains, measured by the contact angle: clean quartz is strongly wetting, while aged or organically coated sands are much less so. This project determines when a column of wet grains stands or collapses as the contact angle, the grain size (Bond number) and the water content change, and how a failing column falls and spreads. The simulations resolve the air, every water bridge with its moving contact lines, and every grain with its collisions, using a diffuse-interface immersed-boundary method that we developed and validated under our Explore allocation (manuscript under review at the Journal of Computational Physics).
+
+We will run about 40 production simulations of a 20-grain column (about one million grid cells each) and about 80 smaller verification runs on Purdue Anvil CPU nodes, as independent MPI jobs of 32-64 cores each. Software: our in-house solver PARTIES (C, MPI), built with OpenMPI, HYPRE, FFTW3 and HDF5; analysis in Python (NumPy, SciPy, h5py, Matplotlib) and ParaView.
+
+The results will give a stability map of wet granular columns in contact angle and Bond number, relevant to moist slopes, water-repellent soils and wet granulation, and will be submitted to the Journal of Fluid Mechanics.

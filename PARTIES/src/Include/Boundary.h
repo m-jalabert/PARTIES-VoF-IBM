@@ -325,7 +325,7 @@
 #undef  PARTICLE_TRN           // Save Particle_*.h5 files for every timestep in
                                //     subfolder './trn'
 #define  SUBSTEP                // Resolve particle collisions with sub-timesteps
-#undef STARTUP                // Prescribe velocity for particle
+#define STARTUP               // Prescribe velocity for particle (wet-aggregate hold stage: startup_time)
 #undef  FORCES_DAT             // Print out 'forces.dat' - F acting on particle // error here
 #undef  DRY_COLLISION          // Turn off fluid forces for large St collisions
 #undef ROUGH_COLLISION        // Start collision at surface roughness

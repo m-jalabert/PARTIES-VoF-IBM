@@ -29,6 +29,7 @@
 typedef struct {
     double X[3];
     double R;
+    int ID;
 } VoFInitSolidGeom;
 
 static double vof_init_solid_support_extra(double cn)
@@ -95,6 +96,7 @@ vof_init_collect_diffuse_solid_geometry(Cart3d_bag *data_bag,
             geom[n_total + n].X[1] = particles[n].X[1];
             geom[n_total + n].X[2] = particles[n].X[2];
             geom[n_total + n].R = particles[n].R;
+            geom[n_total + n].ID = particles[n].ID;
         }
 
         n_total += n_particles;
@@ -1462,6 +1464,433 @@ void VoF_init_liu17_self_assembly_floating_cylinders_2d(Cart3d_bag *data_bag)
 
 
 /*******************************************************************************
+ * VoF_init_planar_gas_pocket_2d  (init_type = 27)
+ *
+ * Wet-aggregate study, test V1(a): a static circular gas pocket of radius
+ * [vof] pocket_radius centred in a liquid-filled planar box.  Used to measure
+ * how fast the diffuse scheme loses a closed pocket.
+ ******************************************************************************/
+void VoF_init_planar_gas_pocket_2d(Cart3d_bag *data_bag)
+{
+    MAC_grid       *grid   = data_bag->grid;
+    Parameters     *params = data_bag->params;
+    VolumeFraction *vof    = data_bag->vof;
+    double       ***F      = vof->F;
+
+    const double R   = params->pocket_radius;
+    const double x_c = 0.5 * (params->xmin + params->xmax);
+    const double y_c = 0.5 * (params->ymin + params->ymax);
+
+    const double dx = grid->dx_c[0];
+    const double dy = grid->dy_c[0];
+    const double denom = 2.0 * sqrt(2.0) * params->Cn;
+
+    const int S = 8;
+    const double inv_S = 1.0 / (double)S;
+    const double w_samp = inv_S * inv_S;
+
+    for (int k = grid->G_Ks; k < grid->G_Ke; ++k) {
+        for (int j = grid->G_Js; j < grid->G_Je; ++j) {
+            const double y_min = grid->yc[j] - 0.5 * dy;
+
+            for (int i = grid->G_Is; i < grid->G_Ie; ++i) {
+                const double x_min = grid->xc[i] - 0.5 * dx;
+                double cl = 0.0;
+
+                for (int sj = 0; sj < S; ++sj) {
+                    const double y = y_min + (sj + 0.5) * dy * inv_S;
+                    for (int si = 0; si < S; ++si) {
+                        const double x = x_min + (si + 0.5) * dx * inv_S;
+                        const double r = sqrt((x - x_c) * (x - x_c) +
+                                              (y - y_c) * (y - y_c));
+                        cl += w_samp * 0.5 * (1.0 + tanh((r - R) / (denom + 1.0e-30)));
+                    }
+                }
+
+                F[k][j][i] = cl;
+#ifdef VOF_DIFFUSE
+                vof->C_L[k][j][i] = cl;
+#endif
+            }
+        }
+    }
+
+    vof->initial_volume = -1.0;
+
+    {
+        char msg[200];
+        snprintf(msg, sizeof(msg),
+                 "Planar gas pocket IC: radius %.6g at (%.6g, %.6g), Cn=%.6g\n",
+                 R, x_c, y_c, params->Cn);
+        Display_progress(params, msg);
+    }
+}
+
+
+#if defined(VOF_DIFFUSE) && defined(VOF_IBM) && defined(LAG_PARTICLE_RESOLVED)
+
+/*
+ * One contact of the aggregate: grain a with grain b (b >= 0) or with a
+ * domain wall (b < 0, wall = -1 - b: 0 xmin, 1 xmax, 2 ymin, 3 ymax).
+ */
+typedef struct {
+    int a, b;
+    double gap;       /* surface gap (< 0: overlap)                   */
+    double ell;       /* seed size: region (d_a + d_b) / 2 < ell      */
+    double xc[2];     /* contact point                                */
+} VoFBridgeContact;
+
+static double vof_bridge_wall_distance(const Parameters *params, int wall,
+                                       double x, double y)
+{
+    switch (wall) {
+    case 0:  return x - params->xmin;
+    case 1:  return params->xmax - x;
+    case 2:  return y - params->ymin;
+    default: return params->ymax - y;
+    }
+}
+
+/*
+ * Surface distance from (x, y) to member b of a contact (> 0 outside), and
+ * its gradient (the outward unit normal) in n.  b >= 0 is a grain, b < 0 a
+ * wall.
+ */
+static double vof_bridge_member_distance(const VoFInitSolidGeom *geom,
+                                         const Parameters *params,
+                                         int b, double x, double y,
+                                         double n[2])
+{
+    if (b < 0) {
+        const int wall = -1 - b;
+        n[0] = (wall == 0) ? 1.0 : (wall == 1) ? -1.0 : 0.0;
+        n[1] = (wall == 2) ? 1.0 : (wall == 3) ? -1.0 : 0.0;
+        return vof_bridge_wall_distance(params, wall, x, y);
+    }
+
+    const double dx = x - geom[b].X[0];
+    const double dy = y - geom[b].X[1];
+    const double r = sqrt(dx * dx + dy * dy) + 1.0e-30;
+    n[0] = dx / r;
+    n[1] = dy / r;
+    return r - geom[b].R;
+}
+
+static int vof_bridge_inside_any_solid(const VoFInitSolidGeom *geom, int n_geom,
+                                       const Parameters *params,
+                                       double x, double y)
+{
+    if (x < params->xmin || x > params->xmax ||
+        y < params->ymin || y > params->ymax)
+        return 1;
+
+    for (int n = 0; n < n_geom; ++n) {
+        const double dx = x - geom[n].X[0];
+        const double dy = y - geom[n].X[1];
+        if (dx * dx + dy * dy < geom[n].R * geom[n].R)
+            return 1;
+    }
+    return 0;
+}
+
+static int vof_bridge_compare_double(const void *pa, const void *pb)
+{
+    const double a = *(const double *)pa;
+    const double b = *(const double *)pb;
+    return (a > b) - (a < b);
+}
+
+/*
+ * ell such that the fluid part of {(d_a + d_b) / 2 < ell} has area
+ * target_area.  For two grains this set is an ellipse with foci at the grain
+ * centres, for a grain and a wall a parabola around the grain; outside the
+ * solids it is the two smooth wedges either side of the contact point.  The
+ * region is sampled on a fine square around the contact point; ell is the
+ * target_area/dA-th smallest (d_a + d_b) / 2 among fluid samples, so no
+ * bisection is needed.  Returns -1 if the region cannot hold target_area
+ * within ell <= R_a.
+ */
+static double vof_bridge_solve_ell(const VoFInitSolidGeom *geom, int n_geom,
+                                   const Parameters *params,
+                                   const VoFBridgeContact *c,
+                                   double target_area)
+{
+    const double Ra = geom[c->a].R;
+    const double Rmin = (c->b >= 0 && geom[c->b].R < Ra) ? geom[c->b].R : Ra;
+    const double ds = Rmin / 400.0;
+    const double dA = ds * ds;
+    const long n_target = (long)ceil(target_area / dA);
+
+    for (double ell_max = 0.25 * Rmin; ell_max <= Ra + 1.0e-12; ell_max *= 2.0) {
+        /* Bounds the ellipse / parabola for ell <= ell_max (wall case: sqrt(4 R ell + 4 ell^2)). */
+        const double H = Rmin + 3.0 * ell_max;
+        const int N = (int)ceil(2.0 * H / ds);
+        long cap = 1024, n = 0;
+        double *m = (double *)malloc((size_t)cap * sizeof(double));
+        Memory_check_allocation(m);
+
+        for (int jj = 0; jj < N; ++jj) {
+            const double y = c->xc[1] - H + (jj + 0.5) * ds;
+            for (int ii = 0; ii < N; ++ii) {
+                const double x = c->xc[0] - H + (ii + 0.5) * ds;
+                double na[2], nb[2];
+                const double da = vof_bridge_member_distance(geom, params, c->a, x, y, na);
+                if (da >= 2.0 * ell_max)
+                    continue;
+                const double db = vof_bridge_member_distance(geom, params, c->b, x, y, nb);
+                const double mm = 0.5 * (da + db);
+                if (mm >= ell_max)
+                    continue;
+                if (vof_bridge_inside_any_solid(geom, n_geom, params, x, y))
+                    continue;
+                if (n == cap) {
+                    cap *= 2;
+                    m = (double *)realloc(m, (size_t)cap * sizeof(double));
+                    Memory_check_allocation(m);
+                }
+                m[n++] = mm;
+            }
+        }
+
+        if (n > n_target) {
+            qsort(m, (size_t)n, sizeof(double), vof_bridge_compare_double);
+            const double ell = m[n_target - 1];
+            free(m);
+            return ell;
+        }
+        free(m);
+    }
+    return -1.0;
+}
+
+/*******************************************************************************
+ * VoF_init_aggregate_pendular_bridges_2d  (init_type = 28)
+ *
+ * Wet-aggregate study, item C2: seeds pendular liquid at every contact of an
+ * arbitrary planar packing read from p_mobile.inp / p_fixed.inp, in air.
+ *
+ *   - A contact is a grain pair, or a grain and a domain wall, whose surface
+ *     gap is below [vof] bridge_contact_tol.
+ *   - Each contact gets the fluid part of {x : (d_a(x) + d_b(x)) / 2 < ell},
+ *     d the surface distances: two smooth wedges either side of the contact
+ *     point.  ell is solved per contact so the region has area
+ *     2 * [vof] bridge_area_per_wedge: a touching pair holds two wedges.
+ *   - The seed is smoothed with the equilibrium tanh profile and clipped by
+ *     the diffuse C_S, like the other particle-aware initializers.  It need
+ *     not be the equilibrium shape: the hold stage relaxes it.
+ *   - grain-wall contacts get bridge_area_wall_factor times that area: for
+ *     equal area a wall wedge reaches a larger filling angle on the grain.
+ *   - bridge_area_per_wedge = 0 gives a dry (all-gas) domain.
+ *
+ * Rank 0 writes the contact list to bridge_seed.dat.
+ ******************************************************************************/
+void VoF_init_aggregate_pendular_bridges_2d(Cart3d_bag *data_bag)
+{
+    MAC_grid       *grid   = data_bag->grid;
+    Parameters     *params = data_bag->params;
+    VolumeFraction *vof    = data_bag->vof;
+    double       ***F      = vof->F;
+
+    const double Cn = params->Cn;
+    const double bw = 2.0 * sqrt(2.0) * Cn;
+    const double shift_S = sqrt(2.0) * log(19.0) * Cn;
+    const double denom_S = 2.0 * sqrt(2.0) * Cn;
+    const double support_extra = vof_init_solid_support_extra(Cn);
+    const double A_w = params->bridge_area_per_wedge;
+    const double tol = params->bridge_contact_tol;
+
+    /* Every rank needs every grain to find the contacts. */
+    int n_geom = 0;
+    VoFInitSolidGeom *geom =
+        vof_init_collect_diffuse_solid_geometry(data_bag,
+                                                params->Lx + params->Ly,
+                                                &n_geom);
+
+    /* Sort by ID so all ranks index the grains the same way. */
+    for (int a = 1; a < n_geom; ++a) {
+        VoFInitSolidGeom g = geom[a];
+        int b = a - 1;
+        while (b >= 0 && geom[b].ID > g.ID) {
+            geom[b + 1] = geom[b];
+            --b;
+        }
+        geom[b + 1] = g;
+    }
+
+    int n_contacts = 0, cap = 16;
+    VoFBridgeContact *contacts =
+        (VoFBridgeContact *)malloc((size_t)cap * sizeof(VoFBridgeContact));
+    Memory_check_allocation(contacts);
+
+    if (A_w > 0.0) {
+        for (int a = 0; a < n_geom; ++a) {
+            for (int b = -4; b < n_geom; ++b) {
+                if (b >= 0 && b <= a)
+                    continue;
+
+                VoFBridgeContact c;
+                c.a = a;
+                c.b = b;
+                if (b >= 0) {
+                    const double dx = geom[b].X[0] - geom[a].X[0];
+                    const double dy = geom[b].X[1] - geom[a].X[1];
+                    const double dist = sqrt(dx * dx + dy * dy);
+                    c.gap = dist - geom[a].R - geom[b].R;
+                    const double s = (geom[a].R + 0.5 * c.gap) / (dist + 1.0e-30);
+                    c.xc[0] = geom[a].X[0] + s * dx;
+                    c.xc[1] = geom[a].X[1] + s * dy;
+                } else {
+                    const int wall = -1 - b;
+                    c.gap = vof_bridge_wall_distance(params, wall,
+                                                     geom[a].X[0],
+                                                     geom[a].X[1]) - geom[a].R;
+                    c.xc[0] = geom[a].X[0];
+                    c.xc[1] = geom[a].X[1];
+                    if (wall == 0) c.xc[0] = params->xmin;
+                    if (wall == 1) c.xc[0] = params->xmax;
+                    if (wall == 2) c.xc[1] = params->ymin;
+                    if (wall == 3) c.xc[1] = params->ymax;
+                }
+                if (c.gap >= tol)
+                    continue;
+
+                /* Grain-wall wedges hold more filling angle per area; scale them. */
+                const double A_c = (b < 0) ? A_w * params->bridge_area_wall_factor : A_w;
+                c.ell = vof_bridge_solve_ell(geom, n_geom, params, &c, 2.0 * A_c);
+                if (c.ell <= 0.0) {
+                    char msg[200];
+                    snprintf(msg, sizeof(msg),
+                             "init_type 28: cannot seed area %.4g at contact "
+                             "(%d, %d)\n", 2.0 * A_c, a, b);
+                    if (params->rank == 0)
+                        Display_error(msg);
+                    MPI_Abort(PCW, EXIT_FAILURE);
+                }
+
+                if (n_contacts == cap) {
+                    cap *= 2;
+                    contacts = (VoFBridgeContact *)realloc(
+                        contacts, (size_t)cap * sizeof(VoFBridgeContact));
+                    Memory_check_allocation(contacts);
+                }
+                contacts[n_contacts++] = c;
+            }
+        }
+    }
+
+    const double dx = grid->dx_c[0];
+    const double dy = grid->dy_c[0];
+    const int S = 6;
+    const double inv_S = 1.0 / (double)S;
+    const double w_samp = inv_S * inv_S;
+
+    for (int k = grid->G_Ks; k < grid->G_Ke; ++k) {
+        const double z = grid->zc[k];
+        for (int j = grid->G_Js; j < grid->G_Je; ++j) {
+            const double y_min = grid->yc[j] - 0.5 * dy;
+
+            for (int i = grid->G_Is; i < grid->G_Ie; ++i) {
+                const double x_min = grid->xc[i] - 0.5 * dx;
+                double cl = 0.0;
+
+                for (int sj = 0; sj < S && n_contacts > 0; ++sj) {
+                    const double y = y_min + (sj + 0.5) * dy * inv_S;
+                    for (int si = 0; si < S; ++si) {
+                        const double x = x_min + (si + 0.5) * dx * inv_S;
+
+                        /*
+                         * Signed distance to the union of seeds (< 0 inside):
+                         * (d_a + d_b)/2 - ell divided by its gradient norm
+                         * |n_a + n_b|/2, floored where the normals oppose
+                         * (deep in the gap, well inside the liquid).
+                         */
+                        double phi = 1.0e30;
+                        for (int n = 0; n < n_contacts; ++n) {
+                            const VoFBridgeContact *c = &contacts[n];
+                            const double ddx = x - c->xc[0];
+                            const double ddy = y - c->xc[1];
+                            const double reach = geom[c->a].R + c->ell + 6.0 * bw;
+                            if (ddx * ddx + ddy * ddy > reach * reach)
+                                continue;
+                            double na[2], nb[2];
+                            const double da = vof_bridge_member_distance(geom, params, c->a, x, y, na);
+                            const double db = vof_bridge_member_distance(geom, params, c->b, x, y, nb);
+                            double g = 0.5 * sqrt((na[0] + nb[0]) * (na[0] + nb[0]) +
+                                                  (na[1] + nb[1]) * (na[1] + nb[1]));
+                            if (g < 0.25)
+                                g = 0.25;
+                            const double p = (0.5 * (da + db) - c->ell) / g;
+                            if (p < phi)
+                                phi = p;
+                        }
+                        if (phi > 6.0 * bw)
+                            continue;
+
+                        double cl_samp = 0.5 * (1.0 - tanh(phi / (bw + 1.0e-30)));
+                        const double cs_samp =
+                            vof_init_diffuse_solid_fraction(geom, n_geom, x, y, z,
+                                                            shift_S, denom_S,
+                                                            support_extra);
+                        cl += w_samp * vof_init_clip_liquid_by_solid(cl_samp, cs_samp);
+                    }
+                }
+
+                if (cl < 0.0) cl = 0.0;
+                if (cl > 1.0) cl = 1.0;
+                F[k][j][i] = cl;
+                vof->C_L[k][j][i] = cl;
+            }
+        }
+    }
+
+    vof->initial_volume = -1.0;
+
+    if (params->rank == 0) {
+        FILE *f = fopen("bridge_seed.dat", "w");
+        if (f != NULL) {
+            fprintf(f, "# init_type 28: area per wedge %.6e (wall factor %.3f), contact tol %.6e, Cn %.6e\n",
+                    A_w, params->bridge_area_wall_factor, tol, Cn);
+            fprintf(f, "# wall partners: -1 xmin, -2 xmax, -3 ymin, -4 ymax\n");
+            fprintf(f, "# ID_a ID_b gap ell x_contact y_contact filling_angle_deg\n");
+            for (int n = 0; n < n_contacts; ++n) {
+                const VoFBridgeContact *c = &contacts[n];
+                /*
+                 * Small-wedge estimate of the filling angle on grain a: the
+                 * gap is y^2 / (2 R_eff), so (d_a + d_b)/2 < ell reaches
+                 * y = 2 sqrt(R_eff ell) from the contact point.
+                 */
+                double R_eff = geom[c->a].R;
+                if (c->b >= 0)
+                    R_eff = geom[c->a].R * geom[c->b].R / (geom[c->a].R + geom[c->b].R);
+                double sb = 2.0 * sqrt(R_eff * c->ell) / geom[c->a].R;
+                if (sb > 1.0) sb = 1.0;
+                fprintf(f, "%d %d %.6e %.6e %.6e %.6e %.3f\n",
+                        geom[c->a].ID,
+                        (c->b >= 0) ? geom[c->b].ID : c->b,
+                        c->gap, c->ell, c->xc[0], c->xc[1],
+                        asin(sb) * 180.0 / PI);
+            }
+            fclose(f);
+        }
+    }
+
+    {
+        char msg[240];
+        snprintf(msg, sizeof(msg),
+                 "Aggregate bridge IC: %d grains, %d contacts, %.4g per wedge "
+                 "(%.4g seeded in total), contact tol %.4g, Cn=%.6g\n",
+                 n_geom, n_contacts, A_w, 2.0 * A_w * n_contacts, tol, Cn);
+        Display_progress(params, msg);
+    }
+
+    free(contacts);
+    free(geom);
+}
+
+#endif
+
+
+/*******************************************************************************
  * VoF_droplet_flat_plate_175deg
  *
  * Initialise a spherical-cap droplet (contact angle θ = 175°) resting on the
@@ -2233,8 +2662,14 @@ void VoF_init_all_heavy(Cart3d_bag *data_bag)
 
   for (int k=grid->G_Ks; k<=grid->G_Ke; ++k)
   for (int j=grid->G_Js; j<=grid->G_Je; ++j)
-  for (int i=grid->G_Is; i<=grid->G_Ie; ++i)
+  for (int i=grid->G_Is; i<=grid->G_Ie; ++i) {
     F[k][j][i] = 1.0;
+#ifdef VOF_DIFFUSE
+    /* VOF_DIFFUSE_init rebuilds C_S first, which copies C_L back into F, so
+     * an initializer that only sets F leaves an empty domain. */
+    vof->C_L[k][j][i] = 1.0;
+#endif
+  }
 }
 
 /******************************************************************************/

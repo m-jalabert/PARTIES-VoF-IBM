@@ -1,0 +1,142 @@
+% ACCESS Discover request (upgrade of an Explore project) -- Main Document
+% Limits: 2 pages (request form), PDF, 1-inch margins, 11 pt or larger (ACCESS).
+% Build: ./build.sh
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,skip=2pt]{caption}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Capillary cohesion and collapse of wet granular columns -- ACCESS Discover main document},
+  pdfauthor={Maxime Jalabert, Eckart Meiburg}}
+
+\definecolor{ink}{HTML}{1F2A33}
+\titleformat{\section}{\normalfont\sffamily\bfseries\color{ink}}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{4pt}{1pt}
+\setlist{nosep,leftmargin=1.1em,topsep=1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{empty}
+\newcommand{\tg}{t_g}
+
+\begin{document}
+
+\begin{center}
+{\sffamily\bfseries\large\color{ink} Capillary cohesion and collapse of wet granular columns:\\
+grain-resolved simulations across contact angle and Bond number}\\[3pt]
+{\small Maxime Jalabert (PhD candidate) and Eckart Meiburg (Professor), Mechanical Engineering, UC Santa Barbara\\
+ACCESS Discover request (upgrade of our Explore project) \;$\cdot$\; 350{,}000 ACCESS Credits on Purdue Anvil CPU}
+\end{center}
+\vspace{-8pt}
+{\color{ink}\rule{\linewidth}{0.8pt}}
+\vspace{-16pt}
+
+\section{Research objectives}
+Moist sand holds a vertical wall because water bridges between the grains pull them together; dry sand
+collapses. This capillary cohesion governs moist slopes and excavations, powder handling and wet
+granulation~\cite{Mitarai2006,Herminghaus2005}. Its strength depends on how well water wets the grains: clean quartz has
+contact angles $\theta<30^\circ$, aged or organically coated sands $40$--$80^\circ$~\cite{Doerr2000}. Discrete-element models
+replace each bridge by a pairwise force law calibrated on static bridges, so they cannot show how water moves between
+contacts, how pores trap air, or how bridges break while grains move. Resolving the water, the air and every grain, we ask:
+\begin{enumerate}[label=\textbf{Q\arabic*.}]
+\item At what contact angle does a wet granular column lose its cohesion, and how does this threshold move
+with the Bond number $\mathrm{Bo}=\rho_L g D^2/\sigma$, the grain weight against capillarity?
+\item How does a failing column collapse (mode, time scale, runout), and how does $\theta$ change it?
+\item How much do the water content and small imperfections of the packing shift the threshold?
+\end{enumerate}
+The results will form a \emph{J.\ Fluid Mech.}\ paper and the second part of M.~Jalabert's dissertation.
+
+\section{Method and preliminary results}
+We use the diffuse-interface immersed-boundary solver developed under our Explore allocation (progress report;
+\emph{J.\ Comput.\ Phys.}, under review~\cite{Jalabert2026}). It adds to the grain-resolving code PARTIES~\cite{Biegert2017}
+a Cahn--Hilliard liquid--gas phase field, a contact angle imposed on moving grains, and capillary forces and torques on
+the grains, alongside its collision and lubrication models. The case is a column of 20 sand disks
+($\rho_s/\rho_L=2.65$, $4\times5$ square packing) on a wall in air, with water seeded at every contact ($0.021\,D^2$ per
+wedge, pendular regime). The bridges relax for $2\,\tg$ ($\tg=\sqrt{D/g}$) with the grains held; the grains are then released.
+The grid is $1600\times600$ ($0.96$\,M cells, $D/h=100$). The planar geometry (parallel rods) resolves the contact lines
+at $D/h=100$, where a 3D column would need several hundred million cells. In 2D every pore between touching grains is
+a sealed air pocket, and the phase-field scheme slowly fills such pores or drains the bridges, depending on $\theta$,
+biasing the very trend we measure. Since the submission we have therefore added a per-region volume constraint that holds the water
+of each bridge, a bridge initializer and a 2D lubrication force. Runs on UCSB's cluster (Fig.~\ref{fig:columns}) give the
+first points of the stability map:
+\begin{itemize}
+\item $D=1$\,mm ($\mathrm{Bo}=0.13$): at $\theta=20$--$60^\circ$ the column stands still for 7--10\,$\tg$; the dry column collapses.
+\item $D=3$\,mm ($\mathrm{Bo}=1.21$): $60^\circ$ and $75^\circ$ collapse by the same mode (the base row slides out and the
+packing folds toward a rhombic one); at $20^\circ$ and $40^\circ$ all 31 contacts stay closed. The threshold lies between $40^\circ$ and $60^\circ$.
+\end{itemize}
+Two observations shape the plan. A falling heap traps one grain between four sub-cell contacts, where the flow goes
+unstable ($4.8\,\tg$ after release at $75^\circ$, $9.3\,\tg$ at $60^\circ$); reaching the deposit needs a contact-model fix.
+And the standing $20^\circ$ and $40^\circ$ columns drift slowly on a base row that rolls without slipping, because the model
+has no rolling resistance; that sensitivity must be tested.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/columns_D3mm.pdf}
+\caption{Wet columns at $D=3$\,mm ($\mathrm{Bo}=1.21$), latest output of each run (time after release). Grains tan, water
+blue, air white.}
+\label{fig:columns}
+\end{figure}
+\vspace{-6pt}
+
+\section{Planned simulations and resource justification}
+\textbf{Cost basis.} A production run (40 MPI ranks) costs 1.3--1.6\,s per step on UCSB's 40-core Xeon Gold 6148 nodes,
+0.014--0.018 core-hours per step. We budget 0.022 on Anvil's EPYC 7763 nodes ($\times1.3$ for their lower memory bandwidth
+per core), at 1 credit per Anvil CPU core-hour. Ten $\tg$ after release take $2\times10^5$ steps at $D=2$--$3$\,mm
+($\Delta t=5\times10^{-5}$; 4{,}400 credits) and $4\times10^5$ at 1\,mm ($\Delta t=2.5\times10^{-5}$, the capillary limit; 8{,}800).
+A new hold stage adds 1{,}760.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l X r r@{}}
+\toprule
+ & Campaign & Runs & Credits \\
+\midrule
+A & Stability map (Q1): $45,50,55^\circ$ at 3\,mm; six angles $20$--$75^\circ$ at 2\,mm; $70,75,80^\circ$ at 1\,mm & 12 & 66{,}000 \\
+B & Imperfections (Q3): two more row-shift seeds at the two angles bracketing the threshold, 2 and 3\,mm & 8 & 49{,}300 \\
+C & Deposit (Q2): contact fix on $\sim$60 small boxes (15{,}000); collapsing cases run $12.5\,\tg$ longer (6 at 2--3\,mm, 3 at 1\,mm incl.\ dry) & 9 + tests & 81{,}000 \\
+D & Water content (Q3): $0.5\times$ and $2\times$ the water at $40^\circ$ and $60^\circ$, 3\,mm & 4 & 24{,}600 \\
+E & Resolution: $D/h=150$ (2.2\,M cells) at $40^\circ$, $60^\circ$; bridge-force convergence at $D/h=150$, 200 & 2 + 8 small & 37{,}700 \\
+F & Sensitivity: rolling resistance, sand-like friction, wetted wall (two angles each) & 6 + tests & 28{,}400 \\
+G & Porting, restart regression and scaling tests on Anvil & tests & 5{,}000 \\
+\midrule
+ & Subtotal & 41 + $\sim$80 small & 292{,}000 \\
+ & Contingency 20\,\% (so far every wet run with moving grains needed a rerun) & & 58{,}000 \\
+ & \textbf{Total requested} & & \textbf{350{,}000} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\vspace{-6pt}
+
+\section{Resources, software and storage}
+\textbf{Anvil CPU.} Each run is an MPI job of 32--64 ranks within one node ($<10$\,GB). The volume constraint gathers each
+2D field on one rank, so runs do not scale past a node; the efficient use is 8--12 independent runs at a time. The solver
+is CPU-only, so no GPUs are requested. Long runs are chained through checkpoints (restarts with active contacts verified,
+also on a different rank count). On UCSB's shared cluster our jobs waited up to two days behind 100--200 others, which
+held the preliminary campaign to 2--4 concurrent runs. \textbf{Software:} PARTIES (C/MPI, in-house,
+\href{https://github.com/m-jalabert/PARTIES-VoF-IBM}{github.com/m-jalabert/PARTIES-VoF-IBM}) with OpenMPI, HYPRE, FFTW3 and
+HDF5, from Anvil modules or built in user space; analysis in Python (NumPy, SciPy, h5py, Matplotlib) and ParaView.
+\textbf{Storage:} 7--20\,GB per run with reduced output, about 1\,TB in total. \textbf{Timeline:} months 1--4, A and G; 3--7, B and the contact fix;
+6--10, C, D and E; 9--12, F and the JFM manuscript.
+
+\vspace{-4pt}
+{\footnotesize
+\renewcommand{\refname}{\vspace{-14pt}}
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Mitarai2006} N.~Mitarai, F.~Nori, Wet granular materials, \emph{Adv.\ Phys.}\ 55 (2006) 1--45.
+\bibitem{Herminghaus2005} S.~Herminghaus, Dynamics of wet granular matter, \emph{Adv.\ Phys.}\ 54 (2005) 221--261.
+\bibitem{Doerr2000} S.\,H.~Doerr, R.\,A.~Shakesby, R.\,P.\,D.~Walsh, Soil water repellency: its causes, characteristics and hydro-geomorphological significance, \emph{Earth-Sci.\ Rev.}\ 51 (2000) 33--65.
+\bibitem{Jalabert2026} M.~Jalabert, E.~Meiburg, A diffuse-interface immersed-boundary method with continuum capillary forcing for wetting fluid--structure interaction, \emph{J.\ Comput.\ Phys.}, under review (2026).
+\bibitem{Biegert2017} E.~Biegert, B.~Vowinckel, E.~Meiburg, A collision model for grain-resolving simulations of flows over dense, mobile, polydisperse granular sediment beds, \emph{J.\ Comput.\ Phys.}\ 340 (2017) 105--127.
+\end{thebibliography}}
+
+\end{document}

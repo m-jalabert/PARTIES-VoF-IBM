@@ -479,6 +479,22 @@ struct parameters {
 	int ch_iter_max;      // Max iterations for implicit CH solve
 	double ch_tol;        // Tolerance for implicit CH solve
 	double bridge_volume_over_r3; // Capillary-bridge target liquid volume V/R^3
+	double mass_restore_until;    // Restore the global C_L integral every RK stage while time < this (< 0: never)
+	int    vof_mass_log;          // Append phase integrals to vof_mass.dat every N steps (0: off)
+	double pocket_radius;         // init_type 27: radius of the static planar gas pocket
+	double bridge_area_per_wedge; // init_type 28: seeded liquid area per wedge (per unit span)
+	double bridge_contact_tol;    // init_type 28: surface gap below which a contact gets bridges
+	double bridge_area_wall_factor; // init_type 28: grain-wall wedges get this times bridge_area_per_wedge
+	int    region_constraint;     // C1-B: 1 keeps the sharp area of every closed liquid body and gas pocket
+	int    region_every;          // C1-B: steps between corrections
+	int    region_band;           // C1-B: band (cells) around each region that is measured and corrected
+	int    region_min_cells;      // C1-B: regions smaller than this are tracked but not corrected
+	int    region_log;            // C1-B: write regions.dat every N steps (0: off)
+	int    region_conserve;       // C1-B: 1 erases droplets (small, off the rims) and liquid born without ancestors
+	int    region_gas;            // C1-B: 1 corrects gas regions too, 0 liquid bodies only
+	int    fresh_cell;            // 1: cells the solid has just left take the liquid share of their fluid neighbours
+	int ccf_disk_rim;             // Use conditional saturation and a delta at the planar disk radius
+	double csf_solid_cutoff;      // no CSF on faces whose C_S exceeds this (article value 0.05)
 
 
 
@@ -569,8 +585,12 @@ struct parameters {
 	double e_dry_wall, e_dry_particles;  // Restitution coefficients
 	double Psi_crit;  // Critical impact angle for ATFM
 	double mu_k, mu_s;  // Kinetic and static friction coefficients
+	double mu_r;        // Rolling friction coefficient (LIN_TAN, planar 2D); 0 = no rolling resistance
 	double PoissonsRatio;
 	double roughness;
+	double contact_gap;  // Mechanical surface separation at first contact (simulation length units)
+	int ibm_face_reaction;  // Planar particle reaction from applied Eulerian face forces
+	int ibm_weight_interior; // Planar fictitious-fluid momentum with local mixture density
 	double lub_range;  // Range of lubrication force divided by grid cell size
 	double erm_range;  // Range of electrostatic force divided by grid cell size
 	double F_erm;      // Electrostatic repulsion coefficient
@@ -616,6 +636,9 @@ struct parameters {
 	int output_vfv;
 	int output_vfw;
 	int output_vfc;
+	int output_vof_light;  // 1: Data_N.h5 keeps C_L, C_S, C_G, psi_LG of the VOF group only
+	int resume_every;      // write Resume_N.h5 every k outputs (and always at a stop)
+	int grain_log;         // append every mobile grain to grains.dat every N steps (0: off)
 
 	// switches for statistics2D
 
@@ -1553,6 +1576,11 @@ struct collision {
 
 	// Tangential collision force
 	double zeta_t[3], zeta_t_old[3];
+
+	// Rolling spring of lin_tan_rolling() (planar 2D): accumulated rolling
+	// displacement R_r * (theta_p - theta_p2).  Stays zero while mu_r = 0.
+	// Checkpointed in the zeta_t[2] slot, which is identically zero in 2D.
+	double zeta_r, zeta_r_old;
 
 	// Tangential collision parameters
 	int type;

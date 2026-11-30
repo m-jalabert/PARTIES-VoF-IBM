@@ -59,9 +59,9 @@ void Collision_pp_new(Collision **pc_ptr, Collision **pc2_ptr,
 		Collision_bag *bag, Parameters *params);
 Collision *Collision_pw_new(int wall_ID, Collision_bag *bag, Parameters *params);
 void Collision_fill_bag_particle(Collision_bag *bag, double center_distance,
-		double surface_distance, Parameters *params);
+		double surface_distance, double contact_offset, Parameters *params);
 void Collision_fill_bag_wall(Collision_bag *bag, int dim, int side,
-		double center_distance, double surface_distance, Parameters *params);
+		double center_distance, double surface_distance, double contact_offset, Parameters *params);
 static double Collision_geom_dot(const double *a, const double *b);
 static double Collision_geom_dist_sq(const double *a, const double *b);
 static int Collision_wall_dim_is_active(int dim);
@@ -358,9 +358,7 @@ void Collision_particle(Particle *p, Particle *p_start, int stage,
 		}
 
 		bag -> p2 = p2;
-#ifdef ROUGH_COLLISION
-		collision_offset = params->roughness * 0.5 * (p->R + p2->R);
-#endif
+		collision_offset = Collision_contact_offset(params, 0.5 * (p->R + p2->R));
 
 		// Distance particle centers have to be within to have a collision
 		center_cutoff_dist = p->R + p2->R + collision_offset;
@@ -384,7 +382,7 @@ void Collision_particle(Particle *p, Particle *p_start, int stage,
 			if (Collision_check_ownership(midpoint, stage, grid)) {
 
 				surface_distance = center_distance - center_cutoff_dist;
-				Collision_fill_bag_particle(bag, center_distance, surface_distance, params);
+				Collision_fill_bag_particle(bag, center_distance, surface_distance, collision_offset, params);
 
 #ifdef STORE_COLLISION
 				// Look for existing particle collisions
@@ -441,6 +439,7 @@ void Collision_particle(Particle *p, Particle *p_start, int stage,
 				} // if tangential velocity large enough
 #elif defined LIN_TAN
 				lin_tan(pc, pc2, bag, params);
+				lin_tan_rolling(pc, pc2, bag, params);
 #endif
 				Collision_project_twod_particle(p);
 				Collision_project_twod_particle(p2);
@@ -483,7 +482,7 @@ void Collision_particle(Particle *p, Particle *p_start, int stage,
 
 					// Don't adjust surface distance for roughness
 					surface_distance = center_distance - (p->R + p2->R);
-					Collision_fill_bag_particle(bag, center_distance, surface_distance, params);
+					Collision_fill_bag_particle(bag, center_distance, surface_distance, 0.0, params);
 
 	#if defined LUBRICATION_NORMAL || defined LUBRICATION_TANGENTIAL
 					//----------------------------------------------------------
@@ -568,10 +567,7 @@ void Collision_wall(Particle *p, Cart3d_bag *data_bag) {
 	int new_collision;
 
 	// Distance at which collision takes place
-	double collision_offset = 0.0;
-#ifdef ROUGH_COLLISION
-	collision_offset = params->roughness * p->R;
-#endif
+	double collision_offset = Collision_contact_offset(params, p->R);
 
 #if defined LUBRICATION_NORMAL || defined LUBRICATION_TANGENTIAL
 	interaction_range = max(interaction_range, params->lub_range * h);
@@ -619,7 +615,7 @@ int count =0;
 
 				// Reorient overlap distance to account for offset
 				surface_distance -= collision_offset;
-				Collision_fill_bag_wall(bag, dim, side, center_distance, surface_distance, params);
+				Collision_fill_bag_wall(bag, dim, side, center_distance, surface_distance, collision_offset, params);
 
 #ifdef STORE_COLLISION
 				// Look for existing wall collision
@@ -662,6 +658,7 @@ int count =0;
 				} // if tangential velocity large enough
 #elif defined LIN_TAN
 				lin_tan(pc, NULL, bag, params);
+				lin_tan_rolling(pc, NULL, bag, params);
 #endif
 				Collision_project_twod_particle(p);
 
@@ -677,7 +674,7 @@ int count =0;
 #if defined LUBRICATION_NORMAL || defined LUBRICATION_TANGENTIAL || defined ELECTROSTATIC_REPULSION || defined COHESION
 				// Check if particles are close enough to interact
 				if (surface_distance <= interaction_range) {
-					Collision_fill_bag_wall(bag, dim, side, center_distance, surface_distance, params);
+					Collision_fill_bag_wall(bag, dim, side, center_distance, surface_distance, 0.0, params);
 
 	#if defined LUBRICATION_NORMAL || defined LUBRICATION_TANGENTIAL
 					//----------------------------------------------------------
@@ -1021,7 +1018,7 @@ Collision *Collision_pw_new(int wall_ID, Collision_bag *bag, Parameters *params)
  */
 /******************************************************************************/
 void Collision_fill_bag_particle(Collision_bag *bag, double center_distance,
-		double surface_distance, Parameters *params) {
+		double surface_distance, double contact_offset, Parameters *params) {
 
 	int i;
 
@@ -1108,10 +1105,13 @@ void Collision_fill_bag_particle(Collision_bag *bag, double center_distance,
 #endif
 
 	// Distance (radius) of contact point from particles 'p' and 'p2'
-//	R_cp  = temp * center_distance;
-//	R2_cp = center_distance - R_cp;
 	R_cp  = p->R;
 	R2_cp = p2->R;
+	if (contact_offset > 0.0) {
+		// Both tangential forces act at the same point, midway between surfaces.
+		R_cp = 0.5 * (center_distance + p->R - p2->R);
+		R2_cp = center_distance - R_cp;
+	}
 	bag -> R_cp  = R_cp;
 	bag -> R2_cp = R2_cp;
 
@@ -1180,7 +1180,7 @@ void Collision_fill_bag_particle(Collision_bag *bag, double center_distance,
  */
 /******************************************************************************/
 void Collision_fill_bag_wall(Collision_bag *bag, int dim, int side,
-		double center_distance, double surface_distance, Parameters *params) {
+		double center_distance, double surface_distance, double contact_offset, Parameters *params) {
 
 	int i;
 
@@ -1277,9 +1277,9 @@ void Collision_fill_bag_wall(Collision_bag *bag, int dim, int side,
 #endif
 
 	// Distance (radius) of contact point from particle 'p'
-//	R_cp = center_distance;
-	R_cp = p->R;
+	R_cp = contact_offset > 0.0 ? center_distance : p->R;
 	bag -> R_cp = R_cp;
+	bag -> R2_cp = 0.0;
 
 	// Relative rotational velocity of particle and wall
 #ifdef TWOD_CARTESIAN

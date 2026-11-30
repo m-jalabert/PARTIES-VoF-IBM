@@ -44,7 +44,8 @@ static double Particle_ibm_exchange_range(MAC_grid *grid, Parameters *params)
 	(void)params;
 #endif
 
-	return range;
+	// A rank owning the midpoint of a finite-gap contact needs both disks.
+	return max(range, 0.5 * params->contact_gap);
 }
 
 

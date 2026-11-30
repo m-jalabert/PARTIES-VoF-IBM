@@ -30,8 +30,41 @@
 
 static double diffuse_liquid_mass_integral(Cart3d_bag *db);
 static double diffuse_bound_liquid_fraction(Cart3d_bag *db);
-static void diffuse_restore_liquid_mass(Cart3d_bag *db, double target_mass,
-                                        const char *where);
+static double diffuse_restore_liquid_mass(Cart3d_bag *db, double target_mass,
+                                          const char *where);
+
+/*
+ * Liquid budget written to vof_mass.dat when [vof] vof_mass_log > 0.  The
+ * running totals are changes of the C_L integral over every physical cell,
+ * solid rim included: the CH solve conserves that integral, so the budget
+ * closes as  int_CL_all(t) - int_CL_all(0) = solve + clip + mcl + restore + region + other.
+ * The MCL projection writes C_L inside the diffuse solid (C_S >= 0.05), which
+ * a fluid-only integral does not see.
+ */
+static double diffuse_solve_cum   = 0.0;  /* CH solve (conservative; should stay ~0) */
+static double diffuse_clip_cum    = 0.0;  /* per-stage clip to [0, 1 - C_S] */
+static double diffuse_mcl_cum     = 0.0;  /* MCL projection + admissibility clip */
+static double diffuse_restore_cum = 0.0;  /* global mass restoration */
+static double diffuse_other_cum   = 0.0;  /* between stages: C_S rebuild clip for moving grains */
+static double diffuse_region_cum  = 0.0;  /* C1-B per-region constraint */
+static double diffuse_last_all    = 0.0;  /* all-cell integral at the end of the last stage */
+static int    diffuse_last_all_set = 0;
+
+/*
+ * Global mass restoration is on while time < [vof] mass_restore_until, so a
+ * run can hold its grains with restoration on and release them with it off.
+ * Compiling with VOF_DIFFUSE_RESTORE_MASS_EVERY_STAGE=1 keeps it on always.
+ */
+static int diffuse_restore_mass_active(const Parameters *params, double time)
+{
+#if VOF_DIFFUSE_RESTORE_MASS_EVERY_STAGE
+    (void)params;
+    (void)time;
+    return 1;
+#else
+    return time < params->mass_restore_until;
+#endif
+}
 #if defined(VOF_IBM) && defined(LAG_PARTICLE_RESOLVED)
 
 typedef struct {
@@ -541,30 +574,34 @@ void VOF_DIFFUSE_init(Cart3d_bag *db)
     VOF_DIFFUSE_set_boundary_values(vof->C_L, db);
     VOF_DIFFUSE_update_phase_cache(db);
 
-    #if VOF_DIFFUSE_RESTORE_MASS_EVERY_STAGE
-    double initial_mass = diffuse_liquid_mass_integral(db);
-    #endif
+    /* params->time is not set before the time loop starts; init is t = 0. */
+    const int restore = diffuse_restore_mass_active(db->params, 0.0);
+    double initial_mass = 0.0;
+    if (restore)
+        initial_mass = diffuse_liquid_mass_integral(db);
 
     diffuse_bound_liquid_fraction(db);
     VOF_DIFFUSE_set_boundary_values(vof->C_L, db);
     VOF_DIFFUSE_update_phase_cache(db);
 
-    #if VOF_DIFFUSE_RESTORE_MASS_EVERY_STAGE
-    diffuse_restore_liquid_mass(db, initial_mass, "initial C_L+CS projection");
-    #endif
+    if (restore)
+        diffuse_restore_liquid_mass(db, initial_mass, "initial C_L+CS projection");
 
 #ifdef VOF_IBM
     VOF_DIFFUSE_apply_contact_angle(db);
 
-    #if VOF_DIFFUSE_RESTORE_MASS_EVERY_STAGE
-    diffuse_restore_liquid_mass(db, initial_mass, "initial MCL projection");
-    #endif
+    if (restore)
+        diffuse_restore_liquid_mass(db, initial_mass, "initial MCL projection");
 
 #endif
 
     VOF_DIFFUSE_set_boundary_values(vof->C_L, db);
     VOF_DIFFUSE_update_phase_cache(db);
     VOF_DIFFUSE_set_boundary_values(vof->C_G, db);
+
+    /* C1-B: region targets are the areas of the initial condition. */
+    if (db->params->region_constraint)
+        VOF_DIFFUSE_region_constraint(db, NULL);
 }
 
 
@@ -692,6 +729,31 @@ void VOF_DIFFUSE_compute_C_S(Cart3d_bag *db)
     const double shift = sqrt(2.0) * log(19.0) * cn;
     const double denom = 2.0 * sqrt(2.0) * cn;
 
+    /*
+     * fresh_cell (S5): keep the previous C_S, so that cells the solid has just
+     * left can take their liquid share from the fluid around them (below).
+     */
+    static double *cs_prev = NULL;
+    static size_t cs_prev_n = 0;
+    const int nI = grid->L_Ie - grid->L_Is;
+    const int nJ = grid->L_Je - grid->L_Js;
+    const int nK = grid->L_Ke - grid->L_Ks;
+    const size_t nLoc = (size_t)nI * nJ * nK;
+#define CS_PREV(k, j, i) cs_prev[((size_t)((k) - grid->L_Ks) * nJ + ((j) - grid->L_Js)) * nI + ((i) - grid->L_Is)]
+    const int fresh = params->fresh_cell && cs_prev != NULL && cs_prev_n == nLoc;
+    if (params->fresh_cell) {
+        if (cs_prev_n != nLoc) {
+            free(cs_prev);
+            cs_prev = (double *)malloc(nLoc * sizeof(double));
+            Memory_check_allocation(cs_prev);
+            cs_prev_n = nLoc;
+        }
+        for (int k = grid->L_Ks; k < grid->L_Ke; ++k)
+        for (int j = grid->L_Js; j < grid->L_Je; ++j)
+        for (int i = grid->L_Is; i < grid->L_Ie; ++i)
+            CS_PREV(k, j, i) = vof->C_S[k][j][i];
+    }
+
     Array_set_withghost(vof->C_S, 0.0, grid, params);
 
     if (db->lag == NULL) {
@@ -806,6 +868,39 @@ void VOF_DIFFUSE_compute_C_S(Cart3d_bag *db)
 #endif
 
     VOF_DIFFUSE_set_boundary_values(vof->C_S, db);
+
+    /*
+     * fresh_cell: a cell the solid has just left (C_S fell below the fluid
+     * cutoff) still holds the MCL extension of the liquid into the solid,
+     * which next to a contact line lies under the gas; behind a moving grain
+     * it appears in the gas as a droplet.  Give it the liquid share of its
+     * planar neighbours that were fluid before and still are.
+     */
+    if (fresh) {
+        const double cut = DIFFUSE_SOLID_MASS_CUTOFF;
+        static const int dij[4][2] = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+        for (int k = grid->G_Ks; k < grid->G_Ke; ++k)
+        for (int j = grid->G_Js; j < grid->G_Je; ++j)
+        for (int i = grid->G_Is; i < grid->G_Ie; ++i) {
+            if (!(CS_PREV(k, j, i) >= cut && vof->C_S[k][j][i] < cut))
+                continue;
+            double sum = 0.0;
+            int cnt = 0;
+            for (int s = 0; s < 4; ++s) {
+                const int ni = i + dij[s][0], nj = j + dij[s][1];
+                if (ni < grid->L_Is || ni >= grid->L_Ie || nj < grid->L_Js || nj >= grid->L_Je)
+                    continue;
+                if (CS_PREV(k, nj, ni) >= cut || vof->C_S[k][nj][ni] >= cut)
+                    continue;
+                sum += diffuse_clamp01(vof->C_L[k][nj][ni] / (1.0 - vof->C_S[k][nj][ni]));
+                cnt++;
+            }
+            if (cnt > 0)
+                vof->C_L[k][j][i] = (sum / cnt) * (1.0 - vof->C_S[k][j][i]);
+        }
+    }
+#undef CS_PREV
+
     diffuse_bound_liquid_fraction(db);
     VOF_DIFFUSE_set_boundary_values(vof->C_L, db);
     VOF_DIFFUSE_update_phase_cache(db);
@@ -1230,8 +1325,91 @@ static double diffuse_redistribute_liquid_mass_delta(Cart3d_bag *db, double delt
     return delta;
 }
 
-static void diffuse_restore_liquid_mass(Cart3d_bag *db, double target_mass,
-                                        const char *where)
+/* C_L integral over every physical cell (skips the out-of-domain half cell). */
+static double diffuse_liquid_integral_all(Cart3d_bag *db)
+{
+    MAC_grid       *grid   = db->grid;
+    Parameters     *params = db->params;
+    VolumeFraction *vof    = db->vof;
+
+    const int i_end = min(grid->G_Ie, grid->NX - 1);
+    const int j_end = min(grid->G_Je, grid->NY - 1);
+    double local = 0.0;
+
+    for (int k = grid->G_Ks; k < grid->G_Ke; ++k)
+    for (int j = grid->G_Js; j < j_end; ++j)
+    for (int i = grid->G_Is; i < i_end; ++i)
+        local += vof->C_L[k][j][i] *
+                 diffuse_physical_cell_measure(grid, params, i, j, k);
+
+    double global = 0.0;
+    MPI_Allreduce(&local, &global, 1, MPI_DOUBLE, MPI_SUM, PCW);
+    return global;
+}
+
+/*
+ * One line of vof_mass.dat: phase integrals over the physical domain (the
+ * out-of-domain half cell at i = NX-1, j = NY-1 is skipped) and the running
+ * liquid budget.  In planar 2D every column is per unit span (areas).
+ * int_CL and int_CG leave out cells with C_S >= DIFFUSE_SOLID_MASS_CUTOFF, as
+ * diffuse_liquid_mass_integral (the restoration target) does; int_CL_all and
+ * the budget columns cover every cell.
+ */
+static void diffuse_write_mass_log(Cart3d_bag *db, double int_all)
+{
+    MAC_grid       *grid   = db->grid;
+    Parameters     *params = db->params;
+    VolumeFraction *vof    = db->vof;
+
+    const int i_end = min(grid->G_Ie, grid->NX - 1);
+    const int j_end = min(grid->G_Je, grid->NY - 1);
+    double local[4] = {0.0, 0.0, 0.0, 0.0};
+
+    for (int k = grid->G_Ks; k < grid->G_Ke; ++k)
+    for (int j = grid->G_Js; j < j_end; ++j)
+    for (int i = grid->G_Is; i < i_end; ++i) {
+        const double m = diffuse_physical_cell_measure(grid, params, i, j, k);
+        const double cl = vof->C_L[k][j][i];
+        const double cg = vof->C_G[k][j][i];
+
+        if (vof->C_S[k][j][i] < DIFFUSE_SOLID_MASS_CUTOFF) {
+            local[0] += cl * m;
+            local[1] += cg * m;
+        }
+        if (cl >= 0.5) local[2] += m;
+        if (cg >= 0.5) local[3] += m;
+    }
+
+    double global[4];
+    MPI_Allreduce(local, global, 4, MPI_DOUBLE, MPI_SUM, PCW);
+
+    if (params->rank != 0)
+        return;
+
+    double scale = 1.0;
+    if (params->twod_cartesian_enabled && grid->dummy_z_slab_thickness > 0.0)
+        scale = 1.0 / grid->dummy_z_slab_thickness;
+
+    const int first = (params->ntime <= params->vof_mass_log);
+    FILE *f = fopen("vof_mass.dat", (first && !params->resume) ? "w" : "a");
+    if (f == NULL)
+        return;
+    if (first && !params->resume)
+        fprintf(f, "# time ntime int_CL int_CG area_CL05 area_CG05 int_CL_all "
+                   "solve_cum clip_cum mcl_cum restore_cum other_cum region_cum\n");
+    fprintf(f, "%.8e %d %.15e %.15e %.15e %.15e %.15e %.8e %.8e %.8e %.8e %.8e %.8e\n",
+            params->time, params->ntime,
+            global[0] * scale, global[1] * scale,
+            global[2] * scale, global[3] * scale, int_all * scale,
+            diffuse_solve_cum * scale, diffuse_clip_cum * scale,
+            diffuse_mcl_cum * scale, diffuse_restore_cum * scale,
+            diffuse_other_cum * scale, diffuse_region_cum * scale);
+    fclose(f);
+}
+
+/* Returns the C_L integral added (> 0) or removed (< 0). */
+static double diffuse_restore_liquid_mass(Cart3d_bag *db, double target_mass,
+                                          const char *where)
 {
     Parameters *params = db->params;
 
@@ -1239,12 +1417,13 @@ static void diffuse_restore_liquid_mass(Cart3d_bag *db, double target_mass,
     double delta = target_mass - current;
 
     if (fabs(delta) < 1.0e-14)
-        return;
+        return 0.0;
 
     double residual = diffuse_redistribute_liquid_mass_delta(db, delta);
-    diffuse_bound_liquid_fraction(db);
+    double clipped = diffuse_bound_liquid_fraction(db);
     VOF_DIFFUSE_set_boundary_values(db->vof->C_L, db);
     VOF_DIFFUSE_update_phase_cache(db);
+    const double applied = delta - residual + clipped;
 
 #ifdef DEBUG_VOF_DIFFUSE_MASS
     char msg[300];
@@ -1257,6 +1436,7 @@ static void diffuse_restore_liquid_mass(Cart3d_bag *db, double target_mass,
     (void)where;
     (void)residual;
 #endif
+    return applied;
 }
 
 void VOF_DIFFUSE_step(Cart3d_bag *db)
@@ -1272,9 +1452,20 @@ void VOF_DIFFUSE_step(Cart3d_bag *db)
     const int which_stage = params->which_stage;
     const double a_dt = 1.0 / (params->dt * BET[which_stage]);
 
-#if VOF_DIFFUSE_RESTORE_MASS_EVERY_STAGE
-    double mass_target = diffuse_liquid_mass_integral(db);
-#endif
+    const int restore = diffuse_restore_mass_active(params, params->time);
+    const int track_mass = (params->vof_mass_log > 0);
+    const int log_mass = (track_mass &&
+                          params->ntime % params->vof_mass_log == 0);
+    double mass_target = 0.0;
+    if (restore)
+        mass_target = diffuse_liquid_mass_integral(db);
+
+    double m_all = 0.0, m_new = 0.0;
+    if (track_mass) {
+        m_all = diffuse_liquid_integral_all(db);
+        if (diffuse_last_all_set)
+            diffuse_other_cum += m_all - diffuse_last_all;
+    }
 
     double ***rhs_cur = vof->ch_aux2;
     double ***rhs_tmp = vof->ch_aux1;
@@ -1320,18 +1511,33 @@ void VOF_DIFFUSE_step(Cart3d_bag *db)
      * Implicit biharmonic part.
      */
     VOF_DIFFUSE_solve_implicit_biharmonic(db, rhs_vec);
+    if (track_mass) {
+        m_new = diffuse_liquid_integral_all(db);
+        diffuse_solve_cum += m_new - m_all;
+        m_all = m_new;
+    }
 
     diffuse_bound_liquid_fraction(db);
     VOF_DIFFUSE_set_boundary_values(vof->C_L, db);
     VOF_DIFFUSE_update_phase_cache(db);
+    if (track_mass) {
+        m_new = diffuse_liquid_integral_all(db);
+        diffuse_clip_cum += m_new - m_all;
+        m_all = m_new;
+    }
 
 
     const int last_stage = (which_stage == 2);   /* LSRK3 has 3 substages, idx 0..2 */
 
 
-#if VOF_DIFFUSE_RESTORE_MASS_EVERY_STAGE
-    diffuse_restore_liquid_mass(db, mass_target, "RK3 soft clamp");
-#endif
+    if (restore) {
+        diffuse_restore_liquid_mass(db, mass_target, "RK3 soft clamp");
+        if (track_mass) {
+            m_new = diffuse_liquid_integral_all(db);
+            diffuse_restore_cum += m_new - m_all;
+            m_all = m_new;
+        }
+    }
 
     if (last_stage) {
 
@@ -1345,11 +1551,44 @@ void VOF_DIFFUSE_step(Cart3d_bag *db)
         diffuse_bound_liquid_fraction(db);
         VOF_DIFFUSE_set_boundary_values(vof->C_L, db);
         VOF_DIFFUSE_update_phase_cache(db);
+
+        if (track_mass) {
+            m_new = diffuse_liquid_integral_all(db);
+            diffuse_mcl_cum += m_new - m_all;
+            m_all = m_new;
+        }
     #endif
 
-    #if VOF_DIFFUSE_RESTORE_MASS_EVERY_STAGE
-        diffuse_restore_liquid_mass(db, mass_target, "RK3 contact-angle projection");
-    #endif
+        if (restore) {
+            diffuse_restore_liquid_mass(db, mass_target, "RK3 contact-angle projection");
+            if (track_mass) {
+                m_new = diffuse_liquid_integral_all(db);
+                diffuse_restore_cum += m_new - m_all;
+                m_all = m_new;
+            }
+        }
+
+        /*
+         * C1-B: keep the area of every closed liquid body and gas pocket.  The
+         * rank-0 labelling is serial, so it can run every region_every steps.
+         */
+        const int region_every = (params->region_every > 0) ? params->region_every : 1;
+        if (params->region_constraint && params->ntime % region_every == 0) {
+            VOF_DIFFUSE_region_constraint(db, NULL);
+            if (track_mass) {
+                m_new = diffuse_liquid_integral_all(db);
+                diffuse_region_cum += m_new - m_all;
+                m_all = m_new;
+            }
+        }
+
+        if (log_mass)
+            diffuse_write_mass_log(db, m_all);
+    }
+
+    if (track_mass) {
+        diffuse_last_all = m_all;
+        diffuse_last_all_set = 1;
     }
 
 
@@ -1370,6 +1609,13 @@ void VOF_DIFFUSE_compute_f_sigma(Cart3d_bag *db)
 
     /* Match the code's -2*grad(p) convention used in the momentum RHS. */
     const double scale = 2.0 * 6.0 * sqrt(2.0) / (params->Cn * params->We + 1e-30);
+
+    /*
+     * Faces with face-averaged C_S above this carry no CSF (article: 0.05).
+     * [vof] csf_solid_cutoff raises it for interfaces that run inside the
+     * diffuse solid rim, as in the wedge between touching grains.
+     */
+    const double cs_cut = params->csf_solid_cutoff;
 
     
 
@@ -1405,7 +1651,7 @@ void VOF_DIFFUSE_compute_f_sigma(Cart3d_bag *db)
         double cl = 0.5 * (vof->C_L[k][j][i] + vof->C_L[k][j][i-1]);
         double cg = 0.5 * (vof->C_G[k][j][i] + vof->C_G[k][j][i-1]);
         double cs = 0.5 * (vof->C_S[k][j][i] + vof->C_S[k][j][i-1]);
-        if (cl < 0.005 || cl > 0.995 || cg < 0.005 || cg > 0.995 || cs > 0.05) {
+        if (cl < 0.005 || cl > 0.995 || cg < 0.005 || cg > 0.995 || cs > cs_cut) {
             continue;
         }
         double psi_f = 0.5 * (vof->psi_LG[k][j][i] + vof->psi_LG[k][j][i-1]);
@@ -1419,7 +1665,7 @@ void VOF_DIFFUSE_compute_f_sigma(Cart3d_bag *db)
         double cl = 0.5 * (vof->C_L[k][j][i] + vof->C_L[k][j-1][i]);
         double cg = 0.5 * (vof->C_G[k][j][i] + vof->C_G[k][j-1][i]);
         double cs = 0.5 * (vof->C_S[k][j][i] + vof->C_S[k][j-1][i]);
-        if (cl < 0.005 || cl > 0.995 || cg < 0.005 || cg > 0.995 || cs > 0.05) {
+        if (cl < 0.005 || cl > 0.995 || cg < 0.005 || cg > 0.995 || cs > cs_cut) {
             continue;
         }
         double psi_f = 0.5 * (vof->psi_LG[k][j][i] + vof->psi_LG[k][j-1][i]);
@@ -1434,7 +1680,7 @@ void VOF_DIFFUSE_compute_f_sigma(Cart3d_bag *db)
             double cl = 0.5 * (vof->C_L[k][j][i] + vof->C_L[k-1][j][i]);
             double cg = 0.5 * (vof->C_G[k][j][i] + vof->C_G[k-1][j][i]);
             double cs = 0.5 * (vof->C_S[k][j][i] + vof->C_S[k-1][j][i]);
-            if (cl < 0.005 || cl > 0.995 || cg < 0.005 || cg > 0.995 || cs > 0.05) {
+            if (cl < 0.005 || cl > 0.995 || cg < 0.005 || cg > 0.995 || cs > cs_cut) {
                 continue;
             }
             double psi_f = 0.5 * (vof->psi_LG[k][j][i] + vof->psi_LG[k-1][j][i]);

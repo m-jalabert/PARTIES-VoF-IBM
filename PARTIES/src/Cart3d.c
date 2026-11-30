@@ -1089,6 +1089,25 @@ void Cart3d_initialize_primitive_data(Cart3d_bag *data_bag, Debug_trace *dtrace)
 			VoF_init_liu17_self_assembly_floating_cylinders_2d(data_bag);
 			break;
 
+			case 27: // wet-aggregate study V1(a): static planar gas pocket
+			if (!params->twod_cartesian_enabled)
+				CART3D_TWOD_ABORT(params,
+					"init_type = 27 requires TWOD_CARTESIAN.");
+			VoF_init_planar_gas_pocket_2d(data_bag);
+			break;
+
+			case 28: // wet-aggregate study C2: pendular bridges at every contact
+			if (!params->twod_cartesian_enabled)
+				CART3D_TWOD_ABORT(params,
+					"init_type = 28 requires TWOD_CARTESIAN.");
+#if defined(VOF_DIFFUSE) && defined(VOF_IBM) && defined(LAG_PARTICLE_RESOLVED)
+			VoF_init_aggregate_pendular_bridges_2d(data_bag);
+#else
+			CART3D_TWOD_ABORT(params,
+				"init_type = 28 requires VOF_DIFFUSE, VOF_IBM and LAG_PARTICLE_RESOLVED.");
+#endif
+			break;
+
 
 		    }
         // update ghost nodes / initialize the active interface representation

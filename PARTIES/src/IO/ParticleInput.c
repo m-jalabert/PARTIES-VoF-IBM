@@ -644,7 +644,16 @@ int ParticleInput_copy_collision_data(Collision **pc_start_ptr, int j,
 		pc -> St = data[j++];
 		pc -> zeta_t[0] = data[j++];
 		pc -> zeta_t[1] = data[j++];
+#ifdef TWOD_CARTESIAN
+		// Planar 2D: the zeta_t[2] slot carries the rolling spring (zero in
+		// checkpoints written without rolling resistance)
+		pc -> zeta_t[2] = 0.0;
+		pc -> zeta_r    = data[j++];
+#else
 		pc -> zeta_t[2] = data[j++];
+		pc -> zeta_r    = 0.0;
+#endif
+		pc -> zeta_r_old = pc -> zeta_r;
 		pc -> other_ID = (int)data[j++];
 		pc -> type     = (int)data[j++];
 		pc -> state    = COLL_STATE_NEUTRAL;

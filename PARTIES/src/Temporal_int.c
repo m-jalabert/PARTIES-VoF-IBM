@@ -54,6 +54,14 @@
  time_max
  */
 /******************************************************************************/
+/*
+ * Resume_N.h5 is as large as Data_N.h5.  [output] resume_every = k keeps one
+ * every k outputs; the stop path (stop.inp) always writes one.
+ */
+static int Temporal_resume_due(const Parameters *params) {
+	return params->resume_every <= 1 || params->noutput % params->resume_every == 0;
+}
+
 int Temporal_int_rk3(Cart3d_bag *data_bag, Debug_trace *dtrace) {
 
 	double time, max_time, dt;
@@ -211,7 +219,8 @@ int Temporal_int_rk3(Cart3d_bag *data_bag, Debug_trace *dtrace) {
 
 	if (!params->resume) {
 		Output_h5_data(data_bag, DTRACE("Output_h5_data"));
-		Output_h5_resume(data_bag, DTRACE("Output_h5_resume"));
+		if (Temporal_resume_due(params))
+			Output_h5_resume(data_bag, DTRACE("Output_h5_resume"));
 		#ifdef LAG_PARTICLE_RESOLVED
 
 			ParticleOutput_h5(data_bag, params->noutput, DTRACE("ParticleOutput_h5"));
@@ -289,6 +298,8 @@ int Temporal_int_rk3(Cart3d_bag *data_bag, Debug_trace *dtrace) {
 			#endif
 
 			ParticleOutput_dat(data_bag->lag->p_mobile_list, grid, params, DTRACE("ParticleOutput_dat"));
+			if (params->grain_log > 0 && ntime % params->grain_log == 0)
+				ParticleOutput_grain_log(data_bag);
 
 		#endif
 
@@ -313,7 +324,8 @@ int Temporal_int_rk3(Cart3d_bag *data_bag, Debug_trace *dtrace) {
 			#endif
 
 			Output_h5_data(data_bag, DTRACE("Output_h5_data"));
-			Output_h5_resume(data_bag, DTRACE("Output_h5_resume"));
+			if (Temporal_resume_due(params))
+				Output_h5_resume(data_bag, DTRACE("Output_h5_resume"));
 
 
 			#ifdef LAG_PARTICLE_RESOLVED
@@ -1100,7 +1112,10 @@ if(which_stage == 0){
 		timer->Wtime_p_divergence += T2 - T1;
 
 		poisson_iters++;
-		if (poisson_iters > 10) {
+		/* Abort only if the last pass also missed the tolerance: the
+		 * limit used to be tested first, so a run whose 11th pass met it
+		 * (S11 four75_h150_b/_c: 3.8e-7, 8.9e-8) was stopped anyway. */
+		if (poisson_iters > 10 && G_div_max > 1e-6) {
 			Display_throw_error("Poisson solver did not converge", params, DTRACE("Display_throw_error"));
 		}
 

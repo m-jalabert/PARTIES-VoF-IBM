@@ -19,6 +19,7 @@
 
 #include "HYPRE_struct_ls.h"
 #include "HYPRE.h"
+#include <string.h>
 
 /* -------------------------------------------------------------------------- *
  *  Module-static HYPRE objects (persist across time steps)
@@ -312,59 +313,107 @@ int Pressure_solve_hypre(Cart3d_bag *data_bag)
     hypre_set_values_time += t1 - t0;
 
     /* ================================================================== *
-     *  4. Create fresh solver + preconditioner (Ensures ZERO memory leak)
+     *  4-5. Solve.  PCG + non-Galerkin PFMG first (unchanged default); if it
+     *  stops above the tolerance, redo the solve from the same initial guess
+     *  with a Galerkin PFMG and then with SMG.
+     *
+     *  Why: on the S11 D/h = 150 grids (1050 x 525, density ratio ~830) 44-54%
+     *  of the PCG + PFMG solves stopped above the tolerance (up to residual 9
+     *  after 3 iterations) and the divergence loop ran out of passes three
+     *  times.  The JCP half-cylinder runs had 33-36% but never needed more
+     *  than 8 passes.
+     *  The Galerkin PFMG was added on the guess that the non-Galerkin coarse
+     *  operators made the V-cycle indefinite; in the first s3r run it stopped
+     *  at the identical residual and iteration count every time, so that is
+     *  not the cause.  SMG met the tolerance in 3 iterations each time.
+     *  On D/h = 100 every solve met the tolerance, so those runs never reach
+     *  the fallback and are bitwise unchanged.
      * ================================================================== */
-    HYPRE_StructSolver solver, precond;
+    const double tol = (double)params->P_CG_ETOL;
+    const char *method_name[3] = {"PFMG", "PFMG-Galerkin", "SMG"};
+    HYPRE_Int num_iters = 0;
+    double final_res = 0.0;
+    int method = 0;
+    int total_iters = 0;
+    char fallback_note[256] = "";
 
-    HYPRE_StructPCGCreate(PCW, &solver);
-    HYPRE_StructPCGSetMaxIter(solver, 2000);
-    HYPRE_StructPCGSetTol(solver, (double)params->P_CG_ETOL);
-    HYPRE_StructPCGSetTwoNorm(solver, 1);
-    HYPRE_StructPCGSetRelChange(solver, 0);
-    HYPRE_StructPCGSetPrintLevel(solver, 0); 
-    HYPRE_StructPCGSetLogging(solver, 1);     
+    for (method = 0; method < 3; method++) {
+        if (method > 0) {
+            /* restart from the original initial guess (hypre_sol still holds it) */
+            HYPRE_ClearAllErrors();
+            HYPRE_StructVectorSetBoxValues(hypre_x, ilower, iupper, hypre_sol);
+            HYPRE_StructVectorAssemble(hypre_x);
+        }
 
-    HYPRE_StructPFMGCreate(PCW, &precond);
-    HYPRE_StructPFMGSetMaxIter(precond, 1);
-    HYPRE_StructPFMGSetTol(precond, 0.0);
-    HYPRE_StructPFMGSetZeroGuess(precond);
-    
-    /* 2 = Symmetric red-black Gauss-Seidel */
-    HYPRE_StructPFMGSetRelaxType(precond, 2);   
-    
-    /* Slightly increased sweeps to properly damp the 1000:1 interface */
-    HYPRE_StructPFMGSetNumPreRelax(precond, 2);  
-    HYPRE_StructPFMGSetNumPostRelax(precond, 2);
-    
-    /* CRITICAL STABILITY FIX: RAPType = 1 enforces strictly non-Galerkin 
-     * 7-point coarse operators. This prevents division-by-zero crashes 
-     * inside PFMG when the bubble interface distorts heavily. */
-    HYPRE_StructPFMGSetRAPType(precond, 1);     
-    
-    HYPRE_StructPFMGSetSkipRelax(precond, 0);
+        HYPRE_StructSolver solver, precond;
+        HYPRE_StructPCGCreate(PCW, &solver);
+        HYPRE_StructPCGSetMaxIter(solver, 2000);
+        HYPRE_StructPCGSetTol(solver, tol);
+        HYPRE_StructPCGSetTwoNorm(solver, 1);
+        HYPRE_StructPCGSetRelChange(solver, 0);
+        HYPRE_StructPCGSetPrintLevel(solver, 0);
+        HYPRE_StructPCGSetLogging(solver, 1);
 
-    HYPRE_StructPCGSetPrecond(solver,
-                              HYPRE_StructPFMGSolve,
-                              HYPRE_StructPFMGSetup,
-                              precond);
+        if (method < 2) {
+            HYPRE_StructPFMGCreate(PCW, &precond);
+            HYPRE_StructPFMGSetMaxIter(precond, 1);
+            HYPRE_StructPFMGSetTol(precond, 0.0);
+            HYPRE_StructPFMGSetZeroGuess(precond);
+            /* 2 = Symmetric red-black Gauss-Seidel */
+            HYPRE_StructPFMGSetRelaxType(precond, 2);
+            /* Slightly increased sweeps to properly damp the 1000:1 interface */
+            HYPRE_StructPFMGSetNumPreRelax(precond, 2);
+            HYPRE_StructPFMGSetNumPostRelax(precond, 2);
+            /* RAPType 1: non-Galerkin 7-point coarse operators (the original
+             * choice, against division-by-zero crashes in PFMG when a bubble
+             * interface distorts heavily).  RAPType 0: Galerkin, whose V-cycle
+             * is SPD for an SPD operator; used only as the fallback. */
+            HYPRE_StructPFMGSetRAPType(precond, method == 0 ? 1 : 0);
+            HYPRE_StructPFMGSetSkipRelax(precond, 0);
+            HYPRE_StructPCGSetPrecond(solver, HYPRE_StructPFMGSolve,
+                                      HYPRE_StructPFMGSetup, precond);
+        } else {
+            HYPRE_StructSMGCreate(PCW, &precond);
+            HYPRE_StructSMGSetMemoryUse(precond, 0);
+            HYPRE_StructSMGSetMaxIter(precond, 1);
+            HYPRE_StructSMGSetTol(precond, 0.0);
+            HYPRE_StructSMGSetZeroGuess(precond);
+            HYPRE_StructSMGSetNumPreRelax(precond, 1);
+            HYPRE_StructSMGSetNumPostRelax(precond, 1);
+            HYPRE_StructPCGSetPrecond(solver, HYPRE_StructSMGSolve,
+                                      HYPRE_StructSMGSetup, precond);
+        }
 
-    /* ================================================================== *
-     *  5. Setup + Solve
-     * ================================================================== */
-    t0 = MPI_Wtime();
-    HYPRE_StructPCGSetup(solver, hypre_A, hypre_b, hypre_x);
-    t1 = MPI_Wtime();
-    hypre_setup_time += t1 - t0;
+        t0 = MPI_Wtime();
+        HYPRE_StructPCGSetup(solver, hypre_A, hypre_b, hypre_x);
+        t1 = MPI_Wtime();
+        hypre_setup_time += t1 - t0;
 
-    t0 = MPI_Wtime();
-    HYPRE_StructPCGSolve(solver, hypre_A, hypre_b, hypre_x);
-    t1 = MPI_Wtime();
-    hypre_solve_time += t1 - t0;
+        t0 = MPI_Wtime();
+        HYPRE_StructPCGSolve(solver, hypre_A, hypre_b, hypre_x);
+        t1 = MPI_Wtime();
+        hypre_solve_time += t1 - t0;
 
-    HYPRE_Int num_iters;
-    double final_res;
-    HYPRE_StructPCGGetNumIterations(solver, &num_iters);
-    HYPRE_StructPCGGetFinalRelativeResidualNorm(solver, &final_res);
+        HYPRE_StructPCGGetNumIterations(solver, &num_iters);
+        HYPRE_StructPCGGetFinalRelativeResidualNorm(solver, &final_res);
+        total_iters += (int)num_iters;
+
+        /* Destroy solver + preconditioner to completely prevent memory leaks */
+        HYPRE_StructPCGDestroy(solver);
+        if (method < 2) HYPRE_StructPFMGDestroy(precond);
+        else            HYPRE_StructSMGDestroy(precond);
+
+        if (final_res <= tol)   /* also false for NaN */
+            break;
+        if (method < 2) {
+            size_t used = strlen(fallback_note);
+            snprintf(fallback_note + used, sizeof(fallback_note) - used,
+                     " [%s stopped at %g after %d iterations]",
+                     method_name[method], final_res, (int)num_iters);
+        }
+    }
+    if (method == 3) method = 2;   /* all three missed: keep the SMG result */
+    HYPRE_ClearAllErrors();
 
     /* ================================================================== *
      *  6. Extract solution 
@@ -373,10 +422,6 @@ int Pressure_solve_hypre(Cart3d_bag *data_bag)
     HYPRE_StructVectorGetBoxValues(hypre_x, ilower, iupper, hypre_sol);
     t1 = MPI_Wtime();
     hypre_get_values_time += t1 - t0;
-
-    /* Destroy solver + preconditioner to completely prevent memory leaks */
-    HYPRE_StructPCGDestroy(solver);
-    HYPRE_StructPFMGDestroy(precond);
 
     t0 = MPI_Wtime();
     n = 0;
@@ -442,6 +487,12 @@ int Pressure_solve_hypre(Cart3d_bag *data_bag)
     t1 = MPI_Wtime();
     postprocess_time += t1 - t0;
 
+    if (method > 0) {
+        snprintf(statement, sizeof(statement),
+                 "[HYPRE-CPU] fallback%s -> PCG+%s converged to %g after %d iterations\n",
+                 fallback_note, method_name[method], final_res, (int)num_iters);
+        Display_progress(params, statement);
+    }
     sprintf(statement,
             "[HYPRE-CPU] PCG+PFMG converged to %g after %d iterations | "
             "wall %.6e s | cpu_assembly %.6e s | h2d_transfer %.6e s | "

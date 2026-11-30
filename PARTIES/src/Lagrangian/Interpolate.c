@@ -709,6 +709,21 @@ static void Interpolate_integrate_momentum_twod(Velocity *vel,
 				double dV = Interpolate_twod_cell_volume(grid, vel->component,
 				                                         xc, i, j);
 				double dP = vf_cell * data[k][j][i] * dV;
+#if defined(VOF_IBM) && defined(TWOD_CARTESIAN)
+                if (params->ibm_weight_interior) {
+                    double ***rho = data_bag->vof->rho;
+                    double other = component == 0 ? rho[k][j][i-1] : rho[k][j-1][i];
+                    double rho_face = 0.5 * (rho[k][j][i] + other);
+                    dP *= rho_face;
+                    /* The fictitious interior mass in the gravity split must
+                     * be the one weighted here.  The diffuse rim carries gas
+                     * (rho < 1), so the exact M/rho_s overstates it and the
+                     * body falls too slowly (0.952 g in air, S10 drops).
+                     * Accumulate it on the v faces, the gravity direction. */
+                    if (component == 1)
+                        p->Int_rho_scalar += vf_cell * rho_face * dV;
+                }
+#endif
 
 				p->Int_U[component] += dP;
 #ifdef TWOD_CARTESIAN

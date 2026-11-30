@@ -545,7 +545,12 @@ void Lagrangian_evaluate_fluid_forces(Cart3d_bag *data_bag, Debug_trace *dtrace)
 		#endif
 
 		#ifdef VOF_IBM
-			Lagrangian_set_exact_solid_body_mass(p);
+			/* With ibm_weight_interior the integration already summed the
+			 * density-weighted interior mass (Interpolate.c); keep it. */
+			#ifdef TWOD_CARTESIAN
+			if (!params->ibm_weight_interior)
+			#endif
+				Lagrangian_set_exact_solid_body_mass(p);
 		#endif
 
 		#ifdef FORCES_DAT_OLD
@@ -839,7 +844,12 @@ void Lagrangian_evaluate_fluid_forces(Cart3d_bag *data_bag, Debug_trace *dtrace)
 		#endif
 
 		#ifdef VOF_IBM
-			Lagrangian_set_exact_solid_body_mass(p);
+			/* With ibm_weight_interior the integration already summed the
+			 * density-weighted interior mass (Interpolate.c); keep it. */
+			#ifdef TWOD_CARTESIAN
+			if (!params->ibm_weight_interior)
+			#endif
+				Lagrangian_set_exact_solid_body_mass(p);
 		#endif
 
 		// Reset forces measured over entire timestep
@@ -1034,11 +1044,13 @@ void Lagrangian_integrate_particle_motion(Cart3d_bag *data_bag, Debug_trace *dtr
 		pc = p -> particle_collision;
 		while (pc != NULL) {
 			FORI3 pc->zeta_t_old[i] = pc->zeta_t[i];
+			pc->zeta_r_old = pc->zeta_r;
 			pc = pc -> next;
 		}
 		pc = p -> wall_collision;
 		while (pc != NULL) {
 			FORI3 pc->zeta_t_old[i] = pc->zeta_t[i];
+			pc->zeta_r_old = pc->zeta_r;
 			pc = pc -> next;
 		}
 
@@ -1204,15 +1216,17 @@ void Lagrangian_integrate_particle_motion(Cart3d_bag *data_bag, Debug_trace *dtr
 					FORI3 p -> Rotn_old[2][i] = p -> Rotn[2][i];
 
 					pc = p -> particle_collision;
-					while (pc != NULL) 
+					while (pc != NULL)
 					{
 						FORI3 pc->zeta_t_old[i] = pc->zeta_t[i];
+						pc->zeta_r_old = pc->zeta_r;
 						pc = pc -> next;
 					}
 					pc = p -> wall_collision;
-					while (pc != NULL) 
+					while (pc != NULL)
 					{
 						FORI3 pc->zeta_t_old[i] = pc->zeta_t[i];
+						pc->zeta_r_old = pc->zeta_r;
 						pc = pc -> next;
 					}
 
@@ -2034,7 +2048,12 @@ void Lagrangian_force_individual(int p_type, Particle *p, int corrector, Cart3d_
 		double r_s_norm_threshold = 0.001 * r_norm;
 	#endif
 
-	#ifdef VOF_IBM
+	#if defined(VOF_IBM) && defined(TWOD_CARTESIAN) && !defined(LEFT_WALL_VELOCITY_FREESLIP)
+    const int use_face_reaction = params->ibm_face_reaction;
+#else
+    const int use_face_reaction = 0;
+#endif
+    #ifdef VOF_IBM
 		/* --- new density interpolation ------------------------------------- */
 		double *Temp_Rho_L = lag->Temp_L_rho;  /* per-marker mixture density    */
 
@@ -2153,7 +2172,7 @@ void Lagrangian_force_individual(int p_type, Particle *p, int corrector, Cart3d_
 		//    counting when we communicate and add these forces later.
 		//----------------------------------------------------------------------
 		#if defined(TWOD_MODE) && defined(LAG_PARTICLE_RESOLVED)
-		if (Lagrangian_local_point_2d(X_L[mv], Y_L[mv], grid)) {
+		if (!use_face_reaction && Lagrangian_local_point_2d(X_L[mv], Y_L[mv], grid)) {
 			double M_L_marker = Lagrangian_marker_volume(p, mv);
 			F[0] -= rho_L * M_L_marker * F_L;
 			#ifdef TWOD_CARTESIAN
@@ -2183,6 +2202,20 @@ void Lagrangian_force_individual(int p_type, Particle *p, int corrector, Cart3d_
 				double rho_face = 0.5 * (data_bag->vof->rho[k][j][i] + data_bag->vof->rho[k][j][i-1]);
 				fx_IBM[k][j][i] = 2.0 * rho_face * temp_f[k][j][i];
 				u_rhs[k][j][i] += fx_IBM[k][j][i];
+#if defined(TWOD_CARTESIAN)
+                if (use_face_reaction && temp_f[k][j][i] != 0.0 &&
+                    k == 0 && i < grid->NX-1 && j < grid->NY-1
+#ifndef XPERIODIC
+                    && i > 0
+#endif
+                ) {
+                    double impulse_rate = rho_face * temp_f[k][j][i] *
+                        TwodOps_cell_measure_c(grid, params, i, j, k);
+                    F[0] -= impulse_rate;
+                    T[2] += (grid->yc[j] - X[1]) * impulse_rate;
+                }
+#endif
+
 				#else
 				u_rhs[k][j][i] += 2.0 * temp_f[k][j][i];
 				#endif
@@ -2314,7 +2347,7 @@ void Lagrangian_force_individual(int p_type, Particle *p, int corrector, Cart3d_
 		//    counting when we communicate and add these forces later.
 		//----------------------------------------------------------------------
 		#if defined(TWOD_MODE) && defined(LAG_PARTICLE_RESOLVED)
-		if (Lagrangian_local_point_2d(X_L[mv], Y_L[mv], grid)) {
+		if (!use_face_reaction && Lagrangian_local_point_2d(X_L[mv], Y_L[mv], grid)) {
 			double M_L_marker = Lagrangian_marker_volume(p, mv);
 			F[1] -= rho_L * M_L_marker * F_L;
 			#ifdef TWOD_CARTESIAN
@@ -2344,6 +2377,20 @@ void Lagrangian_force_individual(int p_type, Particle *p, int corrector, Cart3d_
 				double rho_face = 0.5 * (data_bag->vof->rho[k][j][i] + data_bag->vof->rho[k][j-1][i]);
 				fy_IBM[k][j][i] = 2.0 * rho_face * temp_f[k][j][i];
 				v_rhs[k][j][i] += fy_IBM[k][j][i];
+#if defined(TWOD_CARTESIAN)
+                if (use_face_reaction && temp_f[k][j][i] != 0.0 &&
+                    k == 0 && i < grid->NX-1 && j < grid->NY-1
+#ifndef YPERIODIC
+                    && j > 0
+#endif
+                ) {
+                    double impulse_rate = rho_face * temp_f[k][j][i] *
+                        TwodOps_cell_measure_c(grid, params, i, j, k);
+                    F[1] -= impulse_rate;
+                    T[2] += (X[0] - grid->xc[i]) * impulse_rate;
+                }
+#endif
+
 				#else
 				v_rhs[k][j][i] += 2.0 * temp_f[k][j][i];
 				#endif

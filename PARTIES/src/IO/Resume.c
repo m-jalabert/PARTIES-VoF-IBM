@@ -466,10 +466,17 @@ void Resume_h5_data(Cart3d_bag *data_bag, Debug_trace *dtrace) {
     if (data_bag->vof != NULL) {
         sprintf(groupname, "/VOF");
 
-        // Volume fraction (F)
+        // Light diffuse output omits F. Resume_h5_resume has already
+        // restored the exact F from Resume.h5, so retain it in that case.
         sprintf(fieldname, "%s/F", groupname);
+        #ifdef VOF_DIFFUSE
+        if (Resume_h5_field_exists(file_id, fieldname)) {
+        #endif
         Resume_h5_flow_variable(data_bag->vof->F, file_id, fieldname, grid, params, DTRACE("Resume_h5_flow_variable"));
         Communication_update_ghost_nodes_flow_variable(data_bag->vof->F, VOLUME_FRACTION, pnodes, data_bag);
+        #ifdef VOF_DIFFUSE
+        }
+        #endif
 
         #ifdef VOF_DIFFUSE
         sprintf(fieldname, "%s/C_L", groupname);
@@ -648,6 +655,13 @@ void Resume_h5_data(Cart3d_bag *data_bag, Debug_trace *dtrace) {
 		// Resume_h5_flow_variable(data_bag->vof->vfc_smooth, file_id, fieldname, grid, params, DTRACE("Resume_h5_flow_variable"));
 		// Communication_update_ghost_nodes_flow_variable(data_bag->vof->vfc_smooth, VOLUME_FRACTION, pnodes, data_bag);
 
+        // Diffuse MCL recomputes solid normals before using them each stage.
+        // Light output omits these derived fields; PLIC still requires them.
+        #ifdef VOF_DIFFUSE
+        if (Resume_h5_field_exists(file_id, "/VOF/nx_IBM") &&
+            Resume_h5_field_exists(file_id, "/VOF/ny_IBM") &&
+            Resume_h5_field_exists(file_id, "/VOF/nz_IBM")) {
+        #endif
 		sprintf(fieldname, "%s/nx_IBM", groupname);
 		Resume_h5_flow_variable(data_bag->vof->nx_IBM, file_id, fieldname, grid, params, DTRACE("Resume_h5_flow_variable"));
 		Communication_update_ghost_nodes_flow_variable(data_bag->vof->nx_IBM, VOLUME_FRACTION, pnodes, data_bag);
@@ -659,6 +673,13 @@ void Resume_h5_data(Cart3d_bag *data_bag, Debug_trace *dtrace) {
 		sprintf(fieldname, "%s/nz_IBM", groupname);
 		Resume_h5_flow_variable(data_bag->vof->nz_IBM, file_id, fieldname, grid, params, DTRACE("Resume_h5_flow_variable"));
 		Communication_update_ghost_nodes_flow_variable(data_bag->vof->nz_IBM, VOLUME_FRACTION, pnodes, data_bag);
+        #ifdef VOF_DIFFUSE
+        } else {
+            Memory_reset_flow_variable(grid, params, data_bag->vof->nx_IBM);
+            Memory_reset_flow_variable(grid, params, data_bag->vof->ny_IBM);
+            Memory_reset_flow_variable(grid, params, data_bag->vof->nz_IBM);
+        }
+        #endif
 
 		// sprintf(fieldname, "%s/uE", groupname);
 		// Resume_h5_flow_variable(data_bag->vof->uE, file_id, fieldname, grid, params, DTRACE("Resume_h5_flow_variable"));

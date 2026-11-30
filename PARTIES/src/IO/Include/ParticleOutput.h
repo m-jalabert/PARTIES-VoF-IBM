@@ -6,6 +6,7 @@
 void ParticleOutput_dat(Particle_list *p_list, MAC_grid *grid, Parameters *params,
 		Debug_trace *dtrace);
 void ParticleOutput_h5(Cart3d_bag *data_bag, int counter, Debug_trace *dtrace);
+void ParticleOutput_grain_log(Cart3d_bag *data_bag);
 void ParticleOutput_h5_data(Particle_list *p_list, hid_t file_id,
 		char *groupname, Parameters *params, Debug_trace *dtrace);
 void ParticleOutput_h5_data_element(Particle_list *p_list, int Np_local,

@@ -4,6 +4,7 @@
 #include "Communication.h"
 #include "Grid.h"
 #include "Display.h"
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -380,11 +381,18 @@ int Display_parameters(Parameters *params) {
 	#else
 	printf("Fluid forces during contact: ... yes\n");
 	#endif
-	#ifdef ROUGH_COLLISION
-	printf("Start collision contact: ....... at surface roughness\n");
-	#else
-	printf("Start collision contact: ....... at particle radius\n");
-	#endif
+	if (!isfinite(params->contact_gap) || params->contact_gap < 0.0) {
+		fprintf(stderr, "[particle] contact_gap must be a finite, nonnegative length\n");
+		return -1;
+	}
+	if (params->contact_gap > 0.0)
+		printf("Start collision contact: ....... at surface gap %g\n", params->contact_gap);
+	else
+#ifdef ROUGH_COLLISION
+		printf("Start collision contact: ....... at surface roughness\n");
+#else
+		printf("Start collision contact: ....... at particle radius\n");
+#endif
 	#ifdef LAG_MARKER_FLAG
 	printf("Turn off competing Lag markers: ........ yes\n");
 	#else
@@ -509,6 +517,8 @@ int Display_parameters(Parameters *params) {
 	printf("Wall restitution coefficient: ....... %g\n", params->e_dry_wall);
 	printf("Coefficient of kinetic friction: .... %g\n", params->mu_k);
 	printf("Coefficient of static friction: ..... %g\n", params->mu_s);
+	if (params->mu_r > 0.0)
+		printf("Coefficient of rolling friction: .... %g\n", params->mu_r);
 	printf("Poisson's ratio: .................... %g\n", params->PoissonsRatio);
 	printf("Roughness length: ................... %g * R_p\n", params->roughness);
 	#if defined LUBRICATION_NORMAL || defined LUBRICATION_TANGENTIAL

@@ -1,0 +1,172 @@
+% ACCESS Discover request (upgrade of an Explore project) -- Progress Report
+% Limits: 3 pages (request form), PDF, 1-inch margins, 11 pt or larger (ACCESS).
+% Source of the results: ARTICLE_JCP_2026/article_V2_07212026/mainV2.tex (submitted to J. Comput. Phys.).
+% Build: ./build.sh
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,skip=2pt]{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Wetting fluid-structure interaction with resolved bodies -- ACCESS progress report},
+  pdfauthor={Maxime Jalabert, Eckart Meiburg}}
+
+\definecolor{ink}{HTML}{1F2A33}
+\titleformat{\section}{\normalfont\sffamily\bfseries\color{ink}}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{5pt}{1pt}
+\setlist{nosep,leftmargin=1.1em,topsep=1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+{\sffamily\bfseries\large\color{ink} Progress report: wetting fluid--structure interaction with fully resolved bodies}\\[3pt]
+{\small Maxime Jalabert (PhD candidate) and Eckart Meiburg (Professor), Mechanical Engineering, UC Santa Barbara\\
+ACCESS Explore project, Purdue Anvil CPU}
+\end{center}
+\vspace{-8pt}
+{\color{ink}\rule{\linewidth}{0.8pt}}
+\vspace{-16pt}
+
+\section{Goal of the Explore project and outcome}
+The Explore allocation served to build and validate a capillary fluid--structure interaction capability in PARTIES,
+the grain-resolving immersed-boundary code of our group~\cite{Biegert2017}, so that liquid--gas interfaces, moving
+contact lines and freely moving solid bodies can be simulated together. PARTIES had been used for single-phase
+sediment transport and contained no second fluid phase and no contact line. The goal has been met: the method and
+its validation are described in a manuscript submitted to the \emph{Journal of Computational Physics} in 2026, now
+under review~\cite{Jalabert2026}. The simulations reported there were performed on Anvil under this project, and the
+source code is public (\href{https://github.com/m-jalabert/PARTIES-VoF-IBM}{github.com/m-jalabert/PARTIES-VoF-IBM}).
+
+\section{What was developed}
+Four ingredients were added to PARTIES and advanced together in one staggered-grid, low-storage Runge--Kutta cycle:
+\begin{enumerate}[label=(\roman*)]
+\item a conservative Cahn--Hilliard phase field with variable density and viscosity and a balanced, potential-form
+surface-tension force, robust at liquid--gas density ratios near 1000;
+\item a prescribed contact angle on curved, moving immersed boundaries, imposed by the characteristic extension of
+Liu and Ding~\cite{Liu2015,Liu2017} in planar and axisymmetric configurations;
+\item the continuum capillary force density of Washino et al.~\cite{Washino2013}, whose net force and torque enter the
+rigid-body equations next to the hydrodynamic load, recovered from the immersed-boundary reaction so that no surface
+integral over the body is needed;
+\item a mass-redistribution projection for long static runs, and time-lagged capillary and pressure terms placed on
+compatible locations so that the two stay in balance.
+\end{enumerate}
+
+\section{Validation and results}
+The method was tested in steps of increasing coupling (Table~\ref{tab:validation}): the two-phase solver alone, the
+immersed boundary alone, static wetting on fixed bodies, and finally freely moving bodies crossing an interface.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Test & Reference & Result \\
+\midrule
+Axisymmetric rising bubble & Ding et al.~\cite{Ding2007} & Volume-fraction convergence rate 2.01 (reference 2.02); toroidal transition of Sussman and Smereka~\cite{SussmanSmereka1997} \\
+Rayleigh--Taylor instability & Ding et al.~\cite{Ding2007} & Spike and bubble front trajectories reproduced \\
+Translating cylinder, $\mathrm{Re}=40$ & Liu et al.~\cite{Liu2017} & $C_D=1.64$; recirculation length $L_r/D=2.27$, within 1.5\,\% \\
+Droplet on a cylinder and a sphere & Analytical & Contact angle within 1.5\,\% for $30^\circ\le\theta_s\le120^\circ$; liquid mass to machine precision \\
+Gravity-free droplet on a sphere & Analytical & Capillary and pressure loads cancel: residual from 11\,\% ($D/h=20$) to 0.1\,\% ($D/h=200$), close to second order (Fig.~\ref{fig:results}b) \\
+Cylinder sinking from a water surface & Experiment~\cite{Vella2006} & Contact-line migration and trajectory reproduced (Fig.~\ref{fig:results}a); liquid volume $+0.007\,\%$, gas $-0.03\,\%$, without mass restoration \\
+Superhydrophobic sphere impact & Experiment~\cite{LeeKim2008} & Lowest centre positions $-1.61D$ and $-1.27D$ (measured $1.54D$, $1.30D$); sinking or bouncing with the density ratio, as observed (Fig.~\ref{fig:results}c) \\
+Three sinking cylinders & --- & Several moving contact lines and cavities handled without special treatment (Fig.~\ref{fig:cylinders}) \\
+\bottomrule
+\end{tabularx}
+\caption{Validation sequence of the manuscript~\cite{Jalabert2026}.}
+\label{tab:validation}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}[b]{0.40\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/sinking_cylinder_vs_experiment.pdf}\caption{}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.28\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/sphere_force_residual.pdf}\caption{}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.28\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/sphere_impact_bouncing.pdf}\caption{}\end{subfigure}
+\caption{(a) Cylinder sinking from a water surface at $t=0.88$, 1.76, 2.63 and 4.48: simulation (left half of each
+panel) beside the experiment of Vella et al.~\cite{Vella2006} (right half). (b) Force-balance residual of a droplet on a
+sphere against resolution. (c) Centre height of the bouncing superhydrophobic sphere: simulation (line) and experiment
+of Lee and Kim~\cite{LeeKim2008} (circles).}
+\label{fig:results}
+\end{figure}
+
+The static droplets settle at the prescribed angle on both the cylinder and the sphere. The sphere case also checks
+the force coupling: without gravity, the contact-line capillary force and the immersed-boundary pressure load,
+computed independently, must cancel, and their residual falls at close to second order as the grid is refined. The
+dynamic cases test every ingredient at once. A cylinder denser than water, released on the surface, pulls the
+interface into a deepening well while the contact line climbs toward its top; the meniscus then necks and pinches off,
+as photographed by Vella et al.~\cite{Vella2006}. The run conserves the liquid and gas volumes to better than 0.03\,\%
+over its whole duration with no mass-restoration step. A superhydrophobic sphere launched onto a pool sinks or bounces
+back depending on its density, as in the experiments of Lee and Kim~\cite{LeeKim2008}, on a single axisymmetric mesh.
+Finally, three cylinders released together each dig their own cavity; the central one sinks vertically while the outer
+two are pushed sideways (Fig.~\ref{fig:cylinders}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.32\linewidth]{figures/three_cylinders_t1.5.pdf}\hfill
+\includegraphics[width=0.32\linewidth]{figures/three_cylinders_t3.62.pdf}\hfill
+\includegraphics[width=0.32\linewidth]{figures/three_cylinders_t5.8.pdf}
+\caption{Three cylinders ($\theta_s=110^\circ$) sinking into a pool, at $t=1.5$, 3.62 and 5.8; water blue, cylinders grey.}
+\label{fig:cylinders}
+\end{figure}
+
+\section{Use of the allocation}
+The simulations behind the manuscript ran on Anvil CPU nodes as MPI jobs: grid-convergence series from $D/h=20$ to
+200, contact-angle sweeps from $30^\circ$ to $120^\circ$ on the cylinder and the sphere, and the dynamic cases on
+grids of 0.24 to 0.72\,M cells ($400\times600$ axisymmetric to $1200\times600$ planar) run for $5\times10^4$ to
+$2.4\times10^5$ time steps. Three lessons from this campaign set the plan of the Discover request:
+\begin{itemize}
+\item the solid capillary force is resolved at about 100 cells per particle diameter, which fixes $D/h=100$ and keeps the
+grain-scale study planar;
+\item the cost is close to 1\,\textmu s per cell per time step on 40 cores, so a 1\,M-cell run of $2\times10^5$ steps is
+a few days on one node and a study is best run as many independent single-node jobs;
+\item the time step is set by the capillary limit, $\Delta t\propto h^{3/2}$, so halving the grid spacing costs about
+11 times more in 2D; resolution checks have to be targeted.
+\end{itemize}
+
+\section{From the Explore results to the Discover request}
+The manuscript ends on the multi-body regime it opens: bodies that collide, cavities that merge, and liquid bridges
+between grains. Since the submission we have extended the solver to grains in contact: a bridge initializer that seeds
+water at every contact of an aggregate, a 2D lubrication force consistent with the planar formulation, a per-region
+volume constraint that keeps the water of each bridge fixed, per-step grain diagnostics, and checkpoint restarts verified with active contacts. These were developed and tested on UCSB's
+cluster, together with the first wet-column runs (main document, Fig.~1): wetting columns of 1\,mm grains stand while a
+dry one collapses, and at 3\,mm the cohesion is lost between $\theta=40^\circ$ and $60^\circ$. The Discover allocation
+will complete this stability study across contact angle, Bond number and water content.
+
+\section{Products}
+\begin{itemize}
+\item M.~Jalabert, E.~Meiburg, A diffuse-interface immersed-boundary method with continuum capillary forcing for
+wetting fluid--structure interaction, \emph{J.\ Comput.\ Phys.}, submitted 2026, under review.
+\item Open-source solver: \href{https://github.com/m-jalabert/PARTIES-VoF-IBM}{github.com/m-jalabert/PARTIES-VoF-IBM}.
+\item In preparation: wet granular column study for the \emph{Journal of Fluid Mechanics} (the Discover project).
+\end{itemize}
+
+\vspace{-4pt}
+{\footnotesize
+\renewcommand{\refname}{\vspace{-14pt}}
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Biegert2017} E.~Biegert, B.~Vowinckel, E.~Meiburg, A collision model for grain-resolving simulations of flows over dense, mobile, polydisperse granular sediment beds, \emph{J.\ Comput.\ Phys.}\ 340 (2017) 105--127.
+\bibitem{Jalabert2026} M.~Jalabert, E.~Meiburg, A diffuse-interface immersed-boundary method with continuum capillary forcing for wetting fluid--structure interaction, \emph{J.\ Comput.\ Phys.}, under review (2026).
+\bibitem{Liu2015} H.-R.~Liu, H.~Ding, A diffuse-interface immersed-boundary method for two-dimensional simulation of flows with moving contact lines on curved substrates, \emph{J.\ Comput.\ Phys.}\ 294 (2015) 484--502.
+\bibitem{Liu2017} H.-R.~Liu, P.~Gao, H.~Ding, Fluid--structure interaction involving dynamic wetting: 2D modeling and simulations, \emph{J.\ Comput.\ Phys.}\ 348 (2017) 45--65.
+\bibitem{Washino2013} K.~Washino, H.\,S.~Tan, M.\,J.~Hounslow, A.\,D.~Salman, A new capillary force model implemented in micro-scale CFD--DEM coupling for wet granulation, \emph{Chem.\ Eng.\ Sci.}\ 93 (2013) 197--205.
+\bibitem{Ding2007} H.~Ding, P.\,D.\,M.~Spelt, C.~Shu, Diffuse interface model for incompressible two-phase flows with large density ratios, \emph{J.\ Comput.\ Phys.}\ 226 (2007) 2078--2095.
+\bibitem{SussmanSmereka1997} M.~Sussman, P.~Smereka, Axisymmetric free boundary problems, \emph{J.\ Fluid Mech.}\ 341 (1997) 269--294.
+\bibitem{Vella2006} D.~Vella, D.-G.~Lee, H.-Y.~Kim, Sinking of a horizontal cylinder, \emph{Langmuir} 22 (2006) 2972--2974.
+\bibitem{LeeKim2008} D.-G.~Lee, H.-Y.~Kim, Impact of a superhydrophobic sphere onto water, \emph{Langmuir} 24 (2008) 142--145.
+\end{thebibliography}}
+
+\end{document}

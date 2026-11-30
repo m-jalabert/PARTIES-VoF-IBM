@@ -2,7 +2,7 @@
 
 Working title: **Capillary cohesion and collapse of a 2D wet granular aggregate: effect of the contact angle**
 
-Last updated: 2026-09-28
+Last updated: 2026-11-30
 
 Method: diffuse-interface (Cahn–Hilliard) immersed-boundary method with continuum capillary forcing, as described in
 `ARTICLE_JCP_2026/article_V2_07212026/mainV2.tex` (Jalabert & Meiburg, JCP 2026).
@@ -10,6 +10,156 @@ Method: diffuse-interface (Cahn–Hilliard) immersed-boundary method with contin
 Code state assessed: `PARTIES/PARTIES/src` at commit `999c5c5e` (the article code, tag `jcp2026-v2`), plus commit `dc49c334` (2D contact model, which implements C4). This study is developed on branch `VoF-MaximeJalabert`. The phase-change project lives on branch `PhaseChange-ECCO` and is not part of this code state.
 
 Past article inputs used as templates: `/bigscratch/mjalabert314/2D_TESTS/JCP_Article_Sim_2026`.
+
+Runs, analysis scripts and figures: `/bigscratch/mjalabert314/JFM_WET_AGGREGATE_STUDY` (layout in its `README.md`). Stage reports: `reports/` next to this file.
+
+---
+
+## 0. Status and progress log
+
+**30 November 2026.** The D/h = 100 set is complete: 20°–70° stand to t = 12 and 75° folds (first contact lost at t = 5.29), so the coarse transition lies between 70° and 75°, as in S9. Both D/h = 150 runs stopped on the pressure solver (75° at t = 3.50, 60° at t = 5.68). PCG + PFMG stops above tolerance on 44–54% of fine-grid solves (33–36% in the JCP runs, 0% on D/h = 100), and the projection loop aborted after 11 passes, twice when the last pass had converged. Binary s3r tests convergence first and redoes a failed solve with SMG (384 fallbacks, all converged in 3–4 iterations). Fine runs cancelled at the user's request. Results package for the supervisor: `analysis/figures/S11_results/`. Next: full-column collapses at D/h = 100 with s3r. [S11 status](reports/S11_FOUR_DISK_CORRECTED_REPORT.md#status-on-30-november)
+
+**29 November 2026.** The fine 75° stack stopped at t = 2.88 on a one-step breakdown of the pressure solver (PCG returned with residual 0.98), with no physical trigger. It continues from t = 2.5 on 40 ranks. The fine 60° run was moved to a whole node, and both fine runs now take about 3 days. Before the breakdown, the fine 75° stack was leaving its initial position as on the coarse grid, about 15% more slowly. 60° and 70° remain at rest on both grids. [S11 status](reports/S11_FOUR_DISK_CORRECTED_REPORT.md#status-on-29-november)
+
+**28 November 2026.** The fine-grid 60° pair exceeds equilibrium by 6.4% (15% on the coarse grid), so the pull error shrinks with refinement at every tested angle except 75°. On D/h = 100 the 20° and 40° stacks stood to t = 12 as in S9. The dry stack ends lower and slower than in S9. 60° and 70° are at rest at t = 5.9. 75° folds as in S9, losing its first link at t = 5.29 against 5.48, so the coarse-grid transition lies between 70° and 75°. The D/h = 150 runs have just passed release. [S11 status](reports/S11_FOUR_DISK_CORRECTED_REPORT.md#status-on-28-november)
+
+**27 November 2026.** The s3q dry drop falls at 0.9984 g and rebounds at 0.8974 (prescribed 0.90). The 70° fixed pair with all corrections gives +6.2% over equilibrium on D/h = 100. At 20° and 40° the four-disk stacks are at rest 3.4 gravitational times after release, and the dry stack spreads as in S9. Three runs on node112 lost a day to shared core binding and were rebound in place. A fine-grid 60° fixed pair is queued. [S11 status](reports/S11_FOUR_DISK_CORRECTED_REPORT.md#status-on-27-november)
+
+**26 November 2026.** The two-disk line force is correct at every tested angle. With both corrections, the dry rebound ratio is 0.898 at both time steps. On the fine grid, the recorded reaction plus the nominal-radius line force gives the load implied by the measured bridge at 40° (3.297 against 3.290). The remaining excess over equilibrium is in the pressure load: 0.3–6% at 20°–40° and 14% at 75° on D/h = 150. It shrinks with refinement at 20° and 40°, but not at 75°. At 75° that is 0.04 W′, about 1° of contact angle. The S10 interior-momentum option made every disk fall at 0.952 g. Binary s3q uses the same density-weighted mass in the gravity split, and its drop falls at 0.9989 g. The four-disk study restarts on s3q with all corrections on: dry, 20°, 40°, 60°, 70° and 75° at D/h = 100, plus 60° and 75° at D/h = 150. A gate job cancels the free-disk runs before release if the s3q drop fails its fall or rebound check. [Decision, weight fix and S11 runs](reports/S11_FOUR_DISK_CORRECTED_REPORT.md)
+
+**24 November 2026.** The three dry coupling controls completed. With both face-weighted reaction and density-weighted interior momentum, the equal-height rebound ratio falls from 1.069 to 0.897 at the pilot step (prescribed wall restitution 0.90). Checkpoint interior momenta close the impact impulse budget. The combined half-step repeat is running. On fixed pairs the original single-plane line load is too small and the flat-wall saturation correction overshoots at 40°. The nominal-radius line force restores attraction at 75° in matched replays (0.609 coarse, 0.683 fine, equilibrium 0.600). The coarse 40° total remains 17.3% high. A fine-grid 75° control is testing the effect of interface width on the pressure load. The fine 40° bridge has reached t = 0.5 of 1.5. Its early pressure and curvature agree more closely than on the coarse grid. The four-disk and full-column studies remain on hold. [Forces, rebounds and pending controls](reports/S10_FORCE_BALANCE_REPORT.md)
+
+**23 November 2026.** All five S9 four-disk pilots reached t = 12. The 20°, 40° and 60° stacks held their initial geometry for ten gravitational times after release. At 75° the stack folded and at least one disk was still bouncing at the end. The dry control spread farther. A dry grain's outgoing normal speed exceeded its incoming speed on three floor impacts. Two single-disk runs are testing that observation at different time steps. [Four-disk outcomes and rebound checks](reports/S8_S9_FINITE_GAP_COLLAPSE_REPORT.md#four-disk-outcomes-on-23-november)
+
+**19 November 2026, 17:06 Eastern.** The dry, 20°, 40° and 75° four-disk pilots are running. All four are still in the hold before release at t = 2. The 60° pilot is eligible and queued on priority. All six fixed-pair calibrations finished. Refining from 100 to 150 cells per diameter changed the 20°/75° attraction ratio from 7.69 to 5.93, compared with 6.67 from the bridge model. [S9 calibration and pilot status](reports/S8_S9_FINITE_GAP_COLLAPSE_REPORT.md#completed-calibrations-and-pilot-status-on-19-november)
+
+**18 November 2026, 08:45 Pacific.** The 3 mm fixed pairs at 20°, 40° and 75° completed. Their attractions exceed the bridge model by 19.5%, 22.6% and 3.7%, respectively. The 60° pair is still running. All three contact regressions passed. The dry impact rebounded within the penetration limit and is approaching its requested end time. All five four-disk pilots are waiting on dependencies. [S9 measurements](reports/S8_S9_FINITE_GAP_COLLAPSE_REPORT.md#measurements-on-18-november-at-0845-pacific)
+
+**17 November 2026.** The 20-disk columns at 3 mm and μᵣ = 0.1 stood through t = 12 at 20°, 40° and 60°. The touching-disk solver underestimates the 20° to 60° force contrast. All five pending S7 follow-ups were cancelled before starting. A corrected finite-gap contact model passed the two-disk regression and wet four-disk startup checks. Dry and four-angle comparisons at 3 mm are scheduled. A final collapse runout has yet to be established. [S8 audit and S9 cases](reports/S8_S9_FINITE_GAP_COLLAPSE_REPORT.md)
+
+| Stage | Content | Status | Report |
+|---|---|---|---|
+| S0 | Infrastructure: frozen binaries with provenance, run generator, C2/C5 code, budget log, smoke tests | Done 2026-09-30 | [S1 report §1](reports/S1_VERIFICATION_REPORT.md) |
+| S1 | Verification before the cavity fix: V1(a) pocket, V1(b) pore, V2 bridge force, V4 contact | **Done 2026-10-01.** Contact representation fails at A_w = 0.0035; decisions A/B; water chosen: A_w = 0.021, walls × 0.6 (force 73–100% of model, θ ≤ 60°) | [S1 report](reports/S1_VERIFICATION_REPORT.md) |
+| S2 | C1 cavity/volume fix, V1 after the fix | **Done 2026-10-05.** C1-B holds a static pocket to 1×10⁻⁶ over 20 t_g (44% left without it) and a pocket swept by a moving disk to 2.5×10⁻⁴ (4.8% loss without it). It holds the square pore at θ = 60° exactly and at θ = 20° to 0.2% (29% loss without it). It conserves the sharp contours, not the phase integrals (finding 12). The θ = 20° square-pore run failed at t = 3.52 on a one-step solver breakdown | [S2/S3 report](reports/S2_S3_REGIONS_AND_HOLD_REPORT.md) |
+| S3 | V5 hold stage (column-20, θ = 20°/60°, D/h = 100) | **Done 2026-10-02.** Both to t = 2: pores held to 5×10⁻⁴, liquid targets within 0.08%. Restart regression with active contacts passed. The D/h = 50 pilot is dropped (decision A fixes the geometry; wedges under-resolved at D/h = 50) | [S2/S3 report](reports/S2_S3_REGIONS_AND_HOLD_REPORT.md) |
+| S4 | Production P-A (D = 1 mm; θ = 20°, 40°, 60°, 75°, dry; t = 12) | **Ended 2026-10-07.** θ = 20–60° stand: static for 7–10 t_g (40° ran to t = 12). Dry topples and collapses. θ = 75° is pushed apart. Both moving cases failed on Poisson again after restarts at dt = 2.5×10⁻⁵ (75° at t = 3.25, dry at 5.92, the same events). The dry rerun with s3e (decision E) was submitted 2026-10-20, cancelled on 2026-10-22 at t = 0.28 because it sat on slow nodes (3.9 s/step), and has not been resubmitted. Pair force across 20–85°: code zero at 81.6° (model 71.7°), pull flat between 20° and 40° | [S4 report](reports/S4_PRODUCTION_INTERIM_REPORT.md) §7 |
+| S4 | Production P-B (D = 3 mm, Bo = 1.21; θ = 20°, 40°, 60°) | **Failed, analysed 2026-10-20.** Graded onset: 60° deforms at release, 40° after 1.7 t_g, 20° creeps and accelerates after 5 t_g. Each run then gains liquid (+14 to +36% area at 40°/60°) and crashes 1–2.5 t_g later (Poisson, t = 5.19 / 6.66 / 8.61). No final state. Decision F(i) taken: rerun in S5 | [S4 report](reports/S4_PRODUCTION_INTERIM_REPORT.md) §7.2–7.3 |
+| S5 | C1-B for moving grains: bookkeeping, sources, pulled-pore tests, P-B reruns | **Done 2026-10-28.** When grains separate, a sealed pore's area grows. C1-B held its gas area by raising the liquid share of the whole pocket, which filled the pores of deforming columns with haze (0.44 D² by t = 3.7) and droplets. Fixing the bookkeeping did not save the column (s3h: P-B 60° water +3% against +39% in S4, still failed at t = 4.75), and neither did fixing the rim source (`fresh_cell`, s3i: pulled-pore droplets −75%). `region_gas = 0` (s3j, C1-B on liquid bodies only, bit-identical when off) did. On the pulled pore, haze and droplets fall to the C1-B-off level with the water held (+0.1%, against +63% with C1-B off). The S4 haze burst preceded the motion, so the S4 3 mm onset was an artefact | [S5 report](reports/S5_C1B_MOVING_GRAINS_REPORT.md) §1–8 |
+| S6 | Stand/fail transition, C1-B on liquid only (`runs/S6_stability`, `analyze_S6_stability.py`, `analyze_S6_impacts.py`) | **Done 2026-11-07, when 40° reached t = 20.** At D = 3 mm only 40° stands (finding 22). 60° and 75° fold: the base row rolls out and the square packing folds towards a rhombic one, 75° from release and 60° after rocking for 2.7 t_g (finding 19). 20° first rolls: its base row rolls without slip and the block above rides off it, accelerating. 7.2 t_g after release its contacts open and it folds the same way (finding 21). 40° keeps all 31 contacts to t = 20, 17.5 t_g after release, but swings on its rolling base, ±0.03 D with a 10.3 t_g period, growing slowly (finding 21). Every failure starts with the base grains rolling on the wall without slip, so all four runs depend on the contact model having no rolling resistance (finding 23). The numerics follow the onset and the fall with the water held, past the point where every S4 wet run crashed. They do not reach the deposit: all three folding runs failed on the pressure solve where the heap closed grains in with sub-cell contacts, one of them dry (75° at t = 7.31, 60° at 11.82, 20° at 11.09). A half-dt rerun of 75° failed the same way (finding 20). The 70°/80° continuations were cancelled on 2026-11-04 | [S5 report](reports/S5_C1B_MOVING_GRAINS_REPORT.md) §8–8.10 |
+| S7 | Rolling resistance and 20-disk columns | Three 3 mm columns with μᵣ = 0.1 completed t = 12 and retained every initial neighbour. The five touching-disk follow-ups were cancelled on 17 November before starting. | [S7 final results](reports/S7_ROLLING_RESISTANCE_REPORT.md#43-final-columns-on-17-november) |
+| S8 | Fixed-pair forces at two surface gaps | At 0.05 D, the 20°/60° pull ratio is 2.34 against 2.25 in the model. The absolute force is 14–18% high. The 20° contour fit gives no measurable intersection angle. | [Pair audit](reports/S8_S9_FINITE_GAP_COLLAPSE_REPORT.md#what-the-fixed-disks-establish) |
+| S9 | Free grains at finite separation, binary s3m | All five pilots completed. The stacks stood at 20°, 40° and 60°. At 75° and dry, they rearranged and were still moving at t = 12. Fixed-pair forces depend on resolution. Dry floor rebound is under investigation. | [Four-disk results](reports/S8_S9_FINITE_GAP_COLLAPSE_REPORT.md#four-disk-outcomes-on-23-november) |
+| S10 | Fixed-pair line and pressure loads, isolated floor rebound | **Done 2026-11-25.** Three accounting errors corrected (storage-plane line sum, line weight, planar momentum coupling). Dry rebound 0.898 at both time steps. The fine-grid excess over equilibrium is a pressure-load resolution error (+0.3%, +5.9% and +14% at 20°, 40° and 75°). | [Force balance](reports/S10_FORCE_BALANCE_REPORT.md) |
+| S11 | Four-disk stacks on s3q (interior-mass fix), all corrections on | Running. The dry drop passed (0.9984 g, rebound 0.897). 70° pair +6.2% on D/h = 100. At t ≈ 5.5, 20° and 40° are at rest and dry spreads as in S9. 60°, 70° and 75° are still in the hold after a core-binding stall on node112. Both D/h = 150 runs need one restart past their walltime. Fine 60° pair queued (564474). | [S11 report](reports/S11_FOUR_DISK_CORRECTED_REPORT.md) |
+
+**Findings so far (details in the S1 report):**
+
+1. **Touching grains are separated by a fluid channel in the diffuse representation.** `C_S = 0.5` lies 4.16 Cn (0.031 D at D/h = 100) inside the grain radius, and `C_S = 0.05` at the radius. Between two touching grains `C_S` only reaches ~0.08 at the contact point, so a channel about 6 cells wide at the `C_S = 0.5` level joins the two wedges of a contact and, when gas-filled, joins pores to the open air. §2.2 (point 3) and §6.3 assume sealed pores; that holds only while liquid fills the channels. See §6.6.
+2. **The MCL projection is a non-conservative liquid source/sink of the same order as the clip.** It writes `C_L` in cells with `C_S ≥ 0.05` (the diffuse solid rim), which the article's mass integral leaves out. While seeded wedges relax (first 0.02 t_g, V2), it adds up to +7×10⁻³ D² per contact at θ = 30° and removes up to −4×10⁻³ at θ = 120°, the fluid-side wedge liquid being 7×10⁻³. See §6.6.
+3. **In a resolved-particle 2D run the storage slab must be exactly one cell** (`twod_slab_thickness = h`); `Grid.c` requires dx = dy = dz. §4.2 is consistent at D/h = 100 (slab 0.01), but a D/h = 50 pilot needs slab 0.02.
+4. **Measured cost at the production grid** (16 D × 6 D, D/h = 100, pyramid-15, 40 cores): 1.33 s/step, not ~1.0. A t = 20 run is 4×10⁵ steps ≈ 6.2 days. §4.4 updated.
+5. **(Preliminary, V2 at t = 0.2–0.3) The wedge between touching grains gets the right shape but not the right force.** For pair θ = 30°, the measured meniscus (κ = −17.3, neck height 0.175, apparent θ = 32°) gives σ(1 − κs) within 2% of the equilibrium-wedge model. The code's F_IBM + F_CCF is 8× smaller, and the liquid is at ≈ 0 relative pressure instead of −137. Cause: `VOF_DIFFUSE_compute_f_sigma` puts no CSF on faces with C_S > 0.05, while along a β = 20° wedge the interface lies at C_S = 0.1–0.6 (the nominal gap there is 2–6 cells). CH still gives the equilibrium shape, but the momentum equation sees surface tension only at the meniscus apex. Probes queued: `[vof] csf_solid_cutoff` = 0.5 (new input, default 0.05 = article), D/h = 150 and 200, A_w × 4. See the S1 report §4.3.
+   **Update at t = 4 (S1 report §6.1):** wetting wedges are steady but carry 18–100% of the model force (pair θ = 30°: 18%, pair 60°: 52%, wall 30°: 56%, wall 60°: 101%). **Non-wetting wedges dissolve even with global restoration on:** pair θ = 120° was gone by t ≈ 2.3 and wall θ = 90° by t ≈ 3. The clip removed 250× the liquid volume, and restoration put the water back as a C_L ≈ 10⁻³ haze in the air. At θ = 90° the pair's top wedge drained through the contact channel into the bottom one. With β = 20° wedges at D/h = 100, the θ sweep of §3.4 cannot run.
+6. **Probes (S1 report §6.2–6.3).**
+   - **More water** (A_w = 0.014, β ≈ 33°) raises the θ = 30° force from 18% to 61% of the model.
+   - **Surface tension inside the solid** (`csf_solid_cutoff` = 0.5) is destructive: the wetting wedge disperses and the force flips sign. Dropped.
+   - **A pair at gap 0.05 D gives the right force** (110–114% of model), so the deficit comes from the diffuse contact region of *touching* grains.
+7. **Non-wetting bridges at a contact are not stable, probably physically.** At D/h = 100, 150 and 200 alike, θ = 90° wedges leave the contact point and gas enters the corner. A non-wetting liquid does not fill a cusp (Concus–Finn: a corner of half-angle α fills only if θ < 90° − α). In 2D nothing then holds the plug in the widening gap. The §2.2 table's θ ≥ 90° rows describe equilibria that are not stable, so non-wetting grains should be expected to shed water into drops rather than hold repulsive bridges. This reshapes the θ sweep (§8, decision 6).
+8. **Scheduling on POD (2026-09-30):** `batch` would start in March 2027, `short` is drained, `largemem` starts at once. `largemem` node101 does not mount `/bigscratch`, so every job excludes it, leaving 80 cores (node103, node105). *Update 2026-10-05:* `batch` starts jobs at once on shared nodes (the "March 2027" estimate was a `--test-only` artefact). `gpu` was blocked by another user's head job (no backfill).
+9. **At D = 1 mm the columns stand for θ ≤ 60° and fail at 75° (S4 report §2).**
+   - θ = 20°, 40° and 60°: the grains move ≤ 0.009 D at release and then not at all for 5.5–6.9 t_g.
+   - Dry: the column topples (base 4.0 → 5.4 D in 3 t_g after release) and then collapses.
+   - θ = 75°: the column is pushed apart and rises.
+   The 2D wedge model puts the zero of the pair pull at θ₀ = 90° − β/2 = 71.7° for A_w = 0.021, but the code's zero lies near 80–85° (finding 14), and the 75° failure is a pore-sealing effect (finding 13). Every wetting case keeps ≥ 4 W′ per contact at D = 1 mm, so the outcome there is binary. The graded θ-dependence has to come from D = 3 mm (P-B, 0.5–1.7 W′ per contact in the model).
+10. **dt = 5×10⁻⁵ is too large once grains move fast.** It is ~2× the code's own capillary criterion (2.59×10⁻⁵, `Dtime.c`). The standing columns tolerate it. θ = 75° ran for 0.5 t_g at an effective convective CFL of 0.5–0.9 before failing. The recoveries use dt = 2.5×10⁻⁵ with Ndt_coll = 20: the collision time is Ndt_coll·dt, so the contact stiffness stays the same.
+11. **A dry grain impact in air reaches a sub-cell gap at full speed.** ACTM acts only at zero gap and 2D air lubrication is only 0.1–1 W′ over the last cell, so the IBM stencils of the two grains overlap. The IBM force then does the "collision" (a ~200 W′ spike, F_coll ≈ 0.03) and later blows up as the next gap closes (dry failure at t = 5.914). Wet contacts are protected by water lubrication.
+   *(Corrected 2026-11-16: the stencils do not overlap. `LAG_MARKER_FLAG` is on in every binary of this study, so each grain's markers within 3 h of the other grain's surface are switched off, and the delta function reaches 1.5 h. Next to a contact the fluid is therefore unforced on both grains, over ±14° of arc at D/h = 100, and only the lubrication model acts there, which is weak in air. What drives the blow-up in that unforced gap is not established. The same correction applies to finding 20.)*
+12. **C1-B conserves geometry, not phase integrals.**
+   - It holds sharp contours to 10⁻⁶–10⁻³.
+   - Gas: to keep a static pocket's contour against the clip it adds gas, which dissolves into the liquid (+6% of the fluid ∫C_G over 20 t_g). Past a moving disk it adds 40% of the pocket.
+   - Liquid at θ = 20°: the fluid ∫C_L grows 5.7% over 7 t_g in production (23% in the square pore over 3.5 t_g), into a wider interface band and haze. The sharp liquid area stays within 0.5% (S4 report §2.2).
+13. **The θ = 75° column is split by pore suction, not by pair repulsion** (revised 2026-10-05 after the V2t pairs, S4 report §5.2). After release the θ = 75° pores go into strong suction (−20 to −60 against −2 to −8 at 60°). The bottom two pore rows then open to the outside air through the diffuse contact channels while the pores above stay sealed. Row 3 is pulled up (+26 to +34 W′) and separates from row 2. The failure starts inside a sealed pore next to the opening contacts. Whether the channel opening is physical is open (Concus–Finn says a θ < 90° liquid keeps filling the cusp).
+14. **The code transmits only ~58% of the wedge Laplace pressure; the contact-line part is right** (V2t pairs, S4 report §5.1). With production numerics the CCF carries 2σ within 0–15%, the shapes match the model (κ within 2%, θ within 1°), and the IBM pressure load is 52–59% of −2σκs. The pair pull is therefore too weak where κ < 0 (θ ≲ 52°) and too strong where κ > 0. At 75° it is still attractive (+3.7 against −2.7 in the model), and its zero moves from 72° to ~80–85°. The cohesion contrast across the θ sweep is under-estimated at both ends. The same rule reproduces S1's 73/85/121% at θ = 20/40/60°.
+
+15. **A deforming wet column cannot be followed at fixed water content (S4 report §7.3).** Every wet run in which grains moved crashed on the pressure solve 1–3 t_g after the motion started: θ = 75° twice and all three P-B runs. The sequence:
+   - liquid droplets nucleate in the pores of the deforming rows (P-B 60°: 0 → 127 bodies of < 20 cells in 1.2 t_g);
+   - C1-B adopts them into its targets (summed liquid target +63%, fluid ∫C_L +77%);
+   - the gas in those pores reaches 20–55 √(gD).
+   Halving dt only delays the crash (75°: t = 2.875 → 3.248). Without C1-B no droplets form, but the bridges drain (−19% area in 0.7 t_g). The static columns are unaffected (70 liquid bodies, area within 0.2% to t = 12).
+16. *(Superseded 2026-10-28: an artefact of the gas-pocket constraint. With C1-B on liquid only the 60° column stands for 2.7 t_g after release and then collapses; see finding 19.)* **At D = 3 mm the onset of failure is graded in θ (S4 report §7.2).** 60° spreads from release, 40° holds 1.7 t_g, 20° creeps (0.065 D in 4 t_g) and accelerates after 5 t_g. The code's pair pull at D = 3 mm is 0.96 / 0.98 / 0.75 W′ at 20° / 40° / 60°, so the 20°/40° difference comes from the liquid ring that joins the 20° wedges of each pore, not from the pair force.
+17. **Complete pair curve (S4 report §7.4).** The code's zero of cohesion is at 81.6° (model 71.7°).
+   - θ ≥ 60°: 52–59% of the Laplace load is transmitted, with correct shapes.
+   - Wetting wedges: only 22% (20°) and 34% (40°) is transmitted, with menisci 20–50% too curved and apparent angles 5–15° low.
+   - The code's cohesion falls 1.3× across 20–60°, the model's 3.5×.
+18. **An isolated dry impact is handled by the contact model at either dt (V4i).** The dry failure is the sub-cell approach after it. `PA_dry_r1` repeated it at t = 5.917, against 5.914 at twice the dt.
+19. **At D = 3 mm, with C1-B on liquid only, the column collapses at both 60° and 75° (S5 report §8.2).**
+   - **Same mode at both angles.** The base row moves out, the third row bulges and the upper rows drop: the square packing folds towards a rhombic one. The base grains roll out on the wall without slipping (finding 23).
+   - **Timing.** 75° fails from release. 60° rocks for 2.7 t_g, then fails 2.1–2.6 t_g behind 75° at a similar rate.
+   - **Why.** The code's pull per contact at 3 mm, 0.76 W′ at 60° and 0.20 W′ at 75° (finding 17 ÷ 9), does not hold five rows.
+   - **The transition at 3 mm therefore lies below 60°.** 40° (0.99 W′) does not fold. 20° (0.96 W′, ring-joined wedges) folds the same way, but only after rolling off its base for 7.2 t_g (findings 21–22).
+   - **The numerics follow the onset and the fall,** for 4.8 t_g (75°) and 9.1 t_g (60°) after release: no haze, and the bridges keep their water to within 2%. This is the first wet run to get this far. They do not reach the deposit (finding 20).
+20. **A falling wet heap goes unstable where it boxes a grain in (S5 report §8.3–8.4, 8.7–8.8).**
+   - **What failed.** All three folding runs failed on the pressure solve: 75° 4.8 t_g after release (t = 7.31), 60° 9.3 t_g after (t = 11.82) and 20° 8.6 t_g after (t = 11.09). 60° first survived a burst of CFL warnings at 8.0–8.9 t_g (|u| up to ~82 √(gD)). Its fatal burst warned on every step for 0.2 t_g (up to ~200 √(gD)), then ran away within 0.02 t_g.
+   - **Where.** The 60° and 75° fatal bursts were at grain 6 in the same configuration: four neighbours within 0.015 D, one contact dry, sealed gas between them. The fast flow is in that gas and inside grain 6 (58 √(gD) at 75°, 96 at 60°). At 75° grain 6's IBM force then ran away from 17 to 660 W′ in 0.013 t_g; at 60° the fluid failed first, with the grain force at 15 W′. The burst that recovered was at a grain with two closed contacts.
+   - **20° failed at grains 6 and 7.** Row 1 had settled into the base hollows and squeezed the pores below it shut (0.10 → 0.004–0.03 D²). The fluid forces on the four grains around the next pore up (6, 7, 10, 11) then ran away together to 2–8 W′, each pointing into that pore, and grain 7 was thrown out at 2.7 √(gD). Grains 6 and 7 had three contacts within 0.008 D each, and grain 7's closing contact with grain 2 was dry.
+   - **The same grain because the same fold.** 60° and 75° fold by the same mode from the same row-shift seed (finding 19), so the same low grain gets boxed in. 20° reaches its fold by rolling (finding 21) and still ends with grain 6 closed in.
+   - **Water is not involved**, and wet contacts do not prevent it. The signature resembles the dry failure of finding 11.
+   - **Consequence.** The θ-dependence of the onset and the fall is measurable; the runout at rest is not, without a contact fix for impacting wet grains.
+   - **Not a time-step effect.** 75° rerun from t = 7.0 at dt = 2.5×10⁻⁵ (collision time kept) failed at t = 7.307 against 7.314. The burst started at the same time, and the failure came at grain 6 in the same configuration (four neighbours within 0.0025 D, 6–9 dry). As for the dry failure (finding 18), dt does not move it.
+21. **At D = 3 mm, 40° stands to t = 20 but swings on a rolling base row; 20° rolls off its base, then folds (S5 report §8.5–8.10).**
+   - **The rolling mode.** The base grains roll without slip (u = −ωR), and rows 1–4 ride on them as a block at twice their speed. No loaded contact slips, so friction never acts and only the bridges' viscous resistance opposes the motion. (The base–base contacts do slip, but two of the three stand 2–3×10⁻⁶ D open and carry no contact force.)
+   - **40°: a slowly growing swing.** The block turned at +0.0432 D (t = 7.5), −0.0105 D (t = 12.8) and +0.0450 D (t = 17.8). The run ends at t = 20 with the block at +0.013 D, moving left.
+     - The two full half-swings took 5.3 and 5.0 t_g, a period of 10.3 t_g.
+     - The swing is not damped. It grows by 4% per period at the right-hand turning point and by 13% per period in the speed at a fixed position (0.0172 → 0.0194 √(gD)).
+     - All 31 contacts stay closed (B = 4.016 D, H = 5.000 D). The pull of 0.99 W′ per contact holds the square packing where 0.76 W′ (60°) did not.
+     - Its largest row-1 offset is 0.022 D. 20° opened its first contact at 0.24 D. At this growth that is tens of periods away (3.7 days of run each), so a longer run cannot settle whether 40° eventually rolls off.
+   - **20°: rolling off the base, then folding.** The block moved left and accelerated, with an e-folding time of 1.2–1.4 t_g.
+     - Row 1's offset from the base grains grew from 0.024 D at t = 6.5 to 0.5 D at t ≈ 10.7, where it settled in the base hollows.
+     - Rows 2–3 sheared back by ~0.3 D each, and the contacts opened from t = 9.67 (+7.2 t_g).
+     - By t = 11.0 the column had folded (B = 4.74 D, H = 4.81 D, 2.3 W′D). It failed at t = 11.09 (finding 20).
+   - **Not seen at D = 1 mm,** where 40° and 60° never moved and 20° rolled 0.009 D, then stopped.
+   - **Caveat.** Real grains resist rolling (shape, asperities, pinned contact lines). The code's smooth disks and hysteresis-free contact lines do not, and the contact model has no rolling-resistance term. The 20° collapse carries that caveat.
+22. **At D = 3 mm only 40° stands, so the outcome is not monotonic in θ (S5 report §8.8).**
+   - **75°, 60° and 20° collapse; 40° stands to t = 20.** 75° folds from release, 60° after 2.7 t_g of rocking, and 20° after 7.2 t_g of rolling.
+   - **The fold sets the upper transition, between 40° and 60°.** It tracks the code's pull, which drops from 0.99 to 0.76 W′ per contact there.
+   - **The roll sets the lower one, between 20° and 40°.** The pull does not explain it (0.96 against 0.99 W′). The pore liquid does differ: at 20° the wedges of each pore join into a ring, while at 40° they stay separate. Whether that removes the swing's restoring force is open.
+   - **Both transitions are about the model until rolling is resisted.** The 20° collapse is a rolling instability (finding 21, caveat). The 60° and 75° folds have no rolling phase before their contacts open, but their base rows also move out by rolling on the wall (finding 23). *(Revised 2026-11-09: this item had exempted the upper transition.)*
+   - **At D = 1 mm every wetting column up to 60° stands** (finding 9). The θ-dependence appears at the larger Bond number, as P-B was meant to show.
+23. **Every 3 mm failure starts with the base grains rolling on the wall, which the contact model does not resist (S5 report §8.10, S7 report).**
+   - **The base grains never slip on the wall while the columns start to move.** Their slip stays below 2×10⁻⁴ √(gD). Meanwhile they roll at up to 0.24–0.34 in the failing runs (60° until t = 8, 75° until t = 6, 20° until t = 10.5) and at 0.010 in the 40° swing.
+   - **So the base row of the 60° and 75° folds rolls out.** It does not slide (finding 19 said it did).
+   - **LIN_TAN has no rolling resistance.** Its `ROLLING` state only means that a contact does not slide. Round disks with hysteresis-free contact lines roll freely; sand grains do not.
+   - **All four 3 mm outcomes carry this caveat,** and so do both transitions of finding 22.
+   - **s3k adds the missing term** (`[particle] mu_r`, §5 C8). The columns at 20°, 40° and 60° are rerun with μ_r = 0.1 (S7).
+24. **A dry disk resting on a dry disk in air is unstable in this code, even at rest (S7 report §3.3).**
+   - **What happens.** Two stacked dry disks on the wall, no tilt, D/h = 50: the fluid force on the bottom disk grows from round-off, e-folding in 0.10 t_g, and reaches 2–4% of the weight by t = 1.
+   - **It does not come from the rolling term.** It grows at the same rate with μ_r = 0, where the new code is never called.
+   - **With a tilt it starts larger,** and the stacked test runs fail on the pressure solve at t = 0.80–0.85.
+   - **It is the dry failure of finding 11 without an impact.** At D/h = 100 it is slower but present: the fluid force on the bottom disk reaches 5% of the weight by t = 1, with the disks still in place. Whether it bears on the boxed-in grains of finding 20 (one dry contact each time) is open.
+25. **With a rolling resistance of μ_r = 0.1 the 3 mm columns at 20°, 40° and 60° all stand to t = 12 (S7 report §4.1; final 2026-11-17).** 9.5 t_g after release every grain is within 8.1×10⁻⁴ D of its release position, with all 31 contacts closed and the water held. The values below are those of the interim check on 11-15.
+   - **Nothing moves.** 3.1–3.3 t_g after release every grain is within 10⁻³ D of its release position, with all 31 contacts closed and residual speeds of 10⁻⁵–10⁻⁴ √(gD).
+   - **The S6 runs had all departed by then.** 20° was rolling off at 0.05 √(gD), 40° had drifted 0.027 D, and 60° had started to fold.
+   - **So finding 22 (only 40° stands, non-monotonic in θ) looks like a property of perfectly round disks.** With rolling resisted, θ ≤ 60° gives the same answer at 3 mm as at 1 mm.
+   - **Final.** The runs reached t = 12, past the 7.2 t_g at which S6's 20° opened its first contact, and their positions did not change after t ≈ 5.8.
+   - The unstarted touching-disk extensions were cancelled on 17 November. S9 tests the four wetting angles with a resolved gap.
+
+26. **At gap 0.05 D the fixed-pair force reproduces the 20°/60° contrast with a positive absolute bias (S8, V7).** Two fixed disks, D = 1 mm, 0.042 D² of water per contact, production numerics, t = 1.5; the gapped-bridge model of `wedge_theory.py` with the same water.
+
+   | gap | 20° code / model | 40° | 60° | code 20°/60° | model 20°/60° |
+   |---|---|---|---|---|---|
+   | touching | 18.0 / 31.6 (57%) | 18.5 / 22.4 (82%) | 14.2 / 9.0 (157%) | 1.27 | 3.51 |
+   | 0.02 D (2 cells) | 17.5 / 34.0 (51%) | 18.5 / 25.1 (74%) | 14.3 / 12.0 (119%) | 1.23 | 2.84 |
+   | **0.05 D (5 cells)** | **42.7 / 36.0 (118%)** | **32.5 / 28.0 (116%)** | **18.3 / 16.1 (114%)** | **2.34** | **2.25** |
+
+   - At 0.05 D the absolute bias is +14% to +18%. The measured and model end-to-end ratios differ by 4%. The corrected upper apparent-angle fits give 35.8° and 58.8° at prescribed 40° and 60°. At 20° the fitted circles do not intersect. The older 11° estimate is withdrawn.
+   - The 0.02 D case has nearly the touching-pair force. Its central face passes the solid-fraction cutoff. Changing the gap also changes which markers apply the immersed-boundary force. The contribution of each mechanism remains unresolved.
+   - A finite gap changes both the mechanical contact and liquid bridge. A liquid bridge can still seal a gas pore between separated grains. S9 keeps the gap fixed at 0.05 D and tests its force at both D/h = 100 and 150 at the angular endpoints.
+   - Free-grain S9 inputs use `contact_gap = 0.05`, a separate lubrication floor, corrected contact arms and fresh initial conditions. [Force audit, free-grain checks and queue](reports/S8_S9_FINITE_GAP_COLLAPSE_REPORT.md)
+
+
+27. **The two-disk force error left after S10 is in the pressure load (S10, S11 report).** The storage-plane double count and the flat-wall line weight of ½ cancel to within 1–5% at D/h = 100, so the S9 pilots had nearly the corrected pull. With the corrected line force the totals exceed equilibrium by 15–17% at 20°–60° and 1.5% at 75° on D/h = 100. On D/h = 150 the excess is 0.3%, 5.9% and 14% at 20°, 40° and 75°. At 40° the fine total matches the force implied by the fitted menisci. At 75° grid spacing and interface width each move it by about 0.04. The measured 75° pressure jump stays 10–14% above the curvature value on every grid, so convergence at 75° is not shown. On D/h = 100 the 70° pair gives +6.2%. On D/h = 150 the excess is at most 0.09 W′, about 1° of contact angle near the 60°–75° transition.
+28. **The density-weighted interior momentum (S10) made the disks 5% too light (S11 report).** Inside a disk, the mixture density averages 0.878 over its volume fraction because the diffuse rim holds gas. The gravity split still subtracted the full liquid-density volume, and the disk fell at 0.952 g against 0.999 g. The 0.897 rebound was measured with that error. s3q uses the same weighted mass in both terms, and its free fall is 0.9989 g.
 
 ---
 
@@ -19,18 +169,21 @@ We want to simulate 15–20 sand-like disks resting as an aggregate on a wall, i
 
 **Most of the physics is already in the code.** The planar 2D mode, CH phase field, MCL projection, CCF with torque, gravity, the ACTM + LIN_TAN contact model on the domain walls, and cohesion switched off are all in place. Holding the grains fixed while the bridges form and then releasing them also exists (`STARTUP`).
 
-**Code work needed before production:**
+**Implementation status on 17 November 2026**
 
-| # | Item | Verdict | Effort |
-|---|---|---|---|
-| C1 | Air-cavity / liquid-volume drift in closed pockets | **Required.** It affects every run from t = 0, not only after collapse (§6). | ~1 week incl. tests |
-| C2 | Initial condition that seeds bridges at every contact of an aggregate | **Required.** No existing `init_type` does this. | 1–2 days |
-| C3 | Wall contact angle (bottom wall is currently a 90° wall) | **Decision:** keep a neutral 90° wall (no work) or give the wall the grain `θ` | 3–5 days if needed |
-| C4 | Lubrication force in 2D | **Implemented** in `dc49c334` (2D formula × slab, liquid-fraction viscosity); not yet exercised by a test | V2/V4 check only |
-| C5 | Runtime switch for mass restoration (hold stage only) | Recommended; moot if C1 option B is done | hours |
-| C6 | Diagnostics (per-region volumes, contacts, MCL trace failures) | Recommended | 1 day |
+| Item | Status for the collapse study |
+|---|---|
+| C1, volume drift | C1-B maintains sharp liquid areas. Constraining gas as pores deform created haze in S4. S6–S9 use liquid-only correction for moving grains and track the fluid-side integral separately. |
+| C2, bridge seeds | `init_type = 28` seeds grain and floor contacts. The study uses 0.021 D² per half-bridge and a floor factor of 0.6. S9 includes neighbours through 0.06 D so its 0.05 D gaps are seeded. |
+| C3, floor angle | The floor is neutral at 90°. The sweep changes the grain contact angle. |
+| C4, close approach | The planar lubrication model is active outside mechanical contact within its configured range. Dynamic dry impacts still require verification through arrest. |
+| C5, mass restoration | S9 disables global restoration and uses the per-region liquid constraint for wet runs. |
+| C6, diagnostics | Grain histories, light fields, phase budgets and region logs are available. S9 corrects the finite-gap contact counts. MCL trace-failure counters remain open. |
+| C7, surface-tension mask | Raising the solid cutoff to 0.5 spoiled the S1 pair calibration. The study uses 0.05. The cause of the force jump between the two S8 gaps remains open. |
+| C8, rolling resistance | Implemented and tested in S7. At μᵣ = 0.1 the touching 3 mm columns stand at 20°, 40° and 60° through t = 12. |
+| Finite-gap mechanical contact | s3m applies friction at a common contact point, checks the floor lever arm and reports mechanical overlap. The four-disk pilot tests this numerical change through impact. |
 
-**The key numerical risk is the air-cavity issue.** In 2D, every pore bounded by touching disks is a *closed* air cavity. In hexagonal packing each pore is about 0.03–0.04 D² after bridge seeding. That is exactly the size range where the current scheme removes the higher-pressure phase at a rate of order 25% per 20 gravitational times. The sign of the error flips with `θ`: pores fill artificially with water for wetting grains and bridges drain for non-wetting grains. An uncorrected contact-angle study would therefore be biased in the direction of the trend being measured. §6 gives the mechanism, a quantitative check, and the fix options.
+The remaining uncertainties for a paper comparison are the bridge force at weak and strong wetting, water drift during motion, and the stability of the impact and deposit. The five-cell gap changes the physical bridge geometry. The S9 comparisons use a common gap at both grid resolutions. [S8–S9 audit and tests](reports/S8_S9_FINITE_GAP_COLLAPSE_REPORT.md)
 
 ---
 
@@ -150,8 +303,9 @@ Grains start exactly in contact with each other and the wall (gap 0). `p_fixed.i
 
 | ID | Purpose | Runs |
 |---|---|---|
-| P-A | Contact-angle sweep (main result) | D = 1 mm; θ = 30°, 60°, 90°, 120°, plus a dry reference. Add θ = 75° once the transition is bracketed (2D prediction: ~80°). |
-| P-B | Gravity vs capillarity | D = 3 mm (Bo = 1.21); θ = 30°, 60°, 90° |
+| P-A | Contact-angle sweep (main result) | D = 1 mm; column-20; θ = 20°, 40°, 60°, 75° plus a dry reference (decision B). *Ended: θ ≤ 60° stand (finding 9); 75° and dry failed after deforming (findings 15, 18); the dry rerun with s3e was cancelled on slow nodes and not resubmitted.* |
+| P-B | Gravity vs capillarity | D = 3 mm (Bo = 1.21); θ = 20°, 40°, 60° (75° is repulsive at any D; dry differs only by the air's Re). Seeded from the D = 1 mm hold at t = 2, held to t = 2.5. *The S4 runs failed after a graded onset that was an artefact of the gas-pocket constraint (findings 15, 16). Rerun with C1-B on liquid only (S6): 60° and 75° fold (finding 19). 40° stands to t = 20, swinging on a rolling base row; 20° rolls off its base, then folds (finding 21). Only 40° stands (finding 22), and every folding run fails before the deposit (finding 20). All four start to move by rolling on the wall, which the contact model did not resist (finding 23); they are rerun with rolling resistance in S7.* |
+| V2t | Code's force vs θ | Touching pair, A_w = 0.021, production numerics. θ = 20–85° done (findings 14, 17). |
 | P-C | Water content | θ = 60°, `A_w` × 0.5 and × 2 |
 | P-R | Resolution | θ = 60°, D/h = 150 (Cn = 0.75 h), 0 ≤ t ≤ 5 (hold + first 3 t_g after release) |
 
@@ -180,9 +334,9 @@ Relative to `HEAD`:
 | `LAG_PARTICLE_RESOLVED`, `SUBSTEP`, `LAG_MARKER_FLAG`, `GRID_UNIFORM` | define (already) | |
 | `ACTM`, `LIN_TAN` | define (already) | Normal and tangential contact models; wall collisions active on the x and y walls |
 | `COHESION` | undef (already) | No cohesive force, as requested |
-| `STARTUP` | **define (change)** | Hold-then-release, §3.3 |
+| `STARTUP` | **define (done in S0)** | Hold-then-release, §3.3. Harmless for runs without a hold (`startup_time = 0` releases at t = 0) |
 | `LUBRICATION_NORMAL` | define (already) | 2D form since `dc49c334` (§5, C4) |
-| `VOF_DIFFUSE_RESTORE_MASS_EVERY_STAGE` | 0 for moving grains | Compile-time macro in `VOF_DIFFUSE.c`, not `Boundary.h`; see C5 |
+| `VOF_DIFFUSE_RESTORE_MASS_EVERY_STAGE` | 0 (default) | Compile-time macro in `VOF_DIFFUSE.c`; 1 forces restoration on always. Since S0 the runtime input `[vof] mass_restore_until` controls it (C5) |
 
 ### 4.2 `parties.inp` (baseline: D = 1 mm, θ = 60°, column-20)
 
@@ -231,12 +385,17 @@ rho1 = 1.0
 rho2 = 0.0012
 mu1 = 1.0
 mu2 = 0.0181
-# new aggregate-bridge initializer, see C2
-init_type = <new>
+# aggregate-bridge initializer, see C2
+init_type = 28
+bridge_area_per_wedge = 0.0035
+bridge_contact_tol = 0.02
 contact_angle_deg = 60.0
 weno_order = 5
 ch_iter_max = 300
 ch_tol = 1.0e-9
+# restoration during the hold only (C5); liquid budget log every 20 steps
+mass_restore_until = 2.0
+vof_mass_log = 20
 
 [particle]
 rho_s = 2.655
@@ -265,9 +424,12 @@ output_vfc = 1
 
 Notes:
 
+- `twod_slab_thickness` must equal h (`Grid.c` requires dx = dy = dz with resolved particles): 0.01 at D/h = 100, 0.02 at D/h = 50, 1/150 at D/h = 150. The generator `tools/wa_setup.py` sets it from h.
+- Every run folder also needs `stop.inp` containing `0` (read every step; the run aborts without it).
 - `Cn` and `Pe_CH` are left at their defaults (`Input.c`): `Cn = 0.75 h = 0.0075`, `Pe = 0.9/Cn = 120`, as in all article runs. §6 argues for testing a larger `Pe`.
 - `Δt = 5×10⁻⁵` is half the capillary limit at D = 1 mm. The adaptive step (`constant_dt = 0`) already includes the capillary constraint `cfl·√((ρ1+ρ2)h³We/4π)` (`Dtime.c`) and is an alternative. At D = 3 mm use `Δt = 1×10⁻⁴`, `Re = 513.6`, `We = 1.21`.
 - Since `dc49c334`, `actm_new_pp_collision` uses `e_dry_particles` for grain–grain contacts (it used `e_dry_wall` before). The two are kept equal here anyway.
+- `output_time_interval = 0.02` is too frequent at this size: a `Data_N.h5` of the production grid is ~450 MB (29 fields) and each output also writes a `Resume_N.h5` (~270 MB). 1000 outputs would be ~0.7 TB per run. See C6 (lighter output) before production.
 - `mu_s`/`mu_k` are the code defaults. Whether to use sand-like values (~0.5) is a decision (§8). Hold them fixed across the θ sweep either way.
 - Contact stiffness: the ACTM stiffness floor supports one grain weight at 0.1% R overlap (`GRAV_OVERLAP`). Bottom contacts carry several weights plus the capillary pull (up to ~16 W' per wedge at θ = 30°, §2.2). Overlap grows as `(load/W')^{2/3}`, i.e. ~0.5% D for 30 W'. That is acceptable, but log the maximum overlap.
 
@@ -279,14 +441,18 @@ Notes:
 
 Measured from the article runs on one 40-core node: 0.30 s/step at 307k cells (sinking cylinder), 0.69 s/step at 614k cells (two cylinders), 0.22 s/step at 240k cells (sphere impact). That is **~1.0–1.1 µs per cell per step**.
 
+**Measured in S0 with this study's pyramid-15 input (2026-09-30, `largemem`):** 1.33 s/step at 0.96 M cells on 40 cores (D/h = 100), 0.59 s/step at 0.24 M cells on 20 cores (D/h = 50), 0.18–0.21 s/step at 40–60 k cells on 8 cores (V-test boxes, nodes shared by 5 jobs). The production grid is ~30% slower than the article estimate.
+
 | Run | Cells | s/step | Steps | Wall time (40 cores) |
 |---|---|---|---|---|
-| D = 1 mm, 16 D × 6 D, D/h = 100, t = 20 | 0.96 M | ~1.0 | 4.0×10⁵ | ~110 h ≈ 4.6 days |
-| D = 3 mm, same grid, Δt = 10⁻⁴ | 0.96 M | ~1.0 | 2.0×10⁵ | ~2.3 days |
-| D/h = 150 (P-R), t = 0–5, Δt = 2.8×10⁻⁵ | 2.2 M | ~2.3 | ~1.8×10⁵ | ~4.8 days |
-| D/h = 50 pilot, t = 20 | 0.24 M | ~0.25 | ~1.4×10⁵ | ~10 h |
+| D = 1 mm, 16 D × 6 D, D/h = 100, t = 20 | 0.96 M | 1.33 (measured) | 4.0×10⁵ | ~148 h ≈ 6.2 days |
+| D = 3 mm, same grid, Δt = 10⁻⁴ | 0.96 M | 1.33 | 2.0×10⁵ | ~3.1 days |
+| D/h = 150 (P-R), t = 0–5, Δt = 2.8×10⁻⁵ | 2.2 M | ~3 | ~1.8×10⁵ | ~6 days |
+| D/h = 50 pilot, t = 20 | 0.24 M | 0.59 (20 cores, measured) | ~1.4×10⁵ | ~23 h on 20 cores |
+| **Measured in P-A (2026-10-02–05)**, D = 1 mm, C1-B every 5 steps, t = 2 → 12 at dt = 5×10⁻⁵ | 0.96 M | 1.29–1.58 | 2.0×10⁵ | 72–88 h |
+| Same at dt = 2.5×10⁻⁵ (recoveries; finding 10) | 0.96 M | 1.36–1.55 | 4.0×10⁵ | 6–7 days |
 
-The ~12 production runs (P-A including θ = 75°, P-B, P-C, P-R) total roughly 50 node-days. Runs longer than the 48 h wall limit need `resume`. **Verify that a restart with active contacts reproduces the unrestarted run** (collision history `zeta_t`, contact lists, lagged capillary force); no article run exercised this with grains in contact.
+The ~12 production runs (P-A including θ = 75°, P-B, P-C, P-R) total roughly 65 node-days. With only two usable `largemem` nodes that is about a month of wall time unless `batch` frees up. Runs longer than the 48 h wall limit need `resume`. **Verify that a restart with active contacts reproduces the unrestarted run** (collision history `zeta_t`, contact lists, lagged capillary force); no article run exercised this with grains in contact.
 
 ---
 
@@ -296,15 +462,39 @@ The ~12 production runs (P-A including θ = 75°, P-B, P-C, P-R) total roughly 5
 
 See §6 for the mechanism, evidence and options. Recommended path: implement the per-region volume constraint (option B) and use a larger `Pe` (option C) as a sensitivity check.
 
-### C2 – Aggregate bridge initializer (required)
+**C1-B implemented, under test (S2, 2026-09-30, binary `s2e`):** `src/Eulerian/VOF_DIFFUSE_regions.c`, `VOF_DIFFUSE_region_constraint()`, planar 2D only. Inputs: `[vof] region_constraint` (0/1), `region_band` (3 cells), `region_min_cells` (20), `region_log` (steps between lines of `regions.dat`). It runs once per step after the MCL projection, and once at the end of initialization, which sets the targets from the initial condition. Use it with global restoration off (`mass_restore_until < 0`).
 
-`VoF_Init.c` has initializers for the axisymmetric two-sphere bridge (`VoF_init_axisymmetric_capillary_bridge_two_spheres`), the Nguyen'21 static bridge, and the single- and three-cylinder cases. None of them seeds bridges in an arbitrary packing. Proposed `VoF_init_aggregate_pendular_bridges_2d`:
+1. Rank 0 gathers `C_L` and `C_S` (physical cells) and labels, on fluid cells (`C_S < 0.05`) with 4-connectivity, the liquid bodies (liquid share `C_L/(1 − C_S) ≥ 0.5`) and gas regions. Cutting at `C_S < 0.05` also splits regions at the diffuse channel between touching grains (§6.6).
+2. The gas region(s) touching the top row are the open atmosphere and are unconstrained. Every other region is constrained, including wall pores and liquid bodies touching walls.
+3. Regions are tracked from the previous step by overlap. Old and new regions linked by overlap form a family. The family keeps the sum of its old targets and shares it among its new regions in proportion to their areas (merge = sum, split = proportional). A region without ancestors is born with its current area. A family that touches the atmosphere is released.
+4. Measured quantity: the **sharp area**. The signed distance s is recovered by inverting the equilibrium profile, and A = Σ H(s) h² with H = (1 + tanh(2s/h))/2, over the region and a band of `region_band` fluid cells (each band cell goes to the nearest region of that phase). A bulk shift δ ~ 0.01–0.05 changes H by ~10⁻⁵ per bulk cell, where the plain integral ∫C_L would count it fully. (A first version used width h. That left ~5×10⁻⁴ per bulk cell, i.e. ~0.002 D² over the 40k-cell liquid of V1(a), which is 6% of an r = 0.1 pocket.) Dissolution into the bulk is therefore not mistaken for a volume change, while the contour motion caused by the clip, dissolution or MCL exchange is.
+5. Correction: the liquid share of the band cells gets α φ(1 − φ), with α found by bisection so that A = target. Pockets are corrected first, then liquid bodies, in 3 Gauss-Seidel sweeps, because they share interfaces. Regions below `region_min_cells` are free (target = area), so no stale target enters a merge.
+6. Rank 0 scatters `C_L` back. Cost: two gathers and one scatter of a 2D plane per step, plus serial labelling of NXM × NYM cells.
 
-- Loop over mobile and fixed particles, plus the bottom wall. For every pair with surface distance below a tolerance (e.g. 0.02 D), seed liquid in `{x : max(d_i(x), d_j(x)) < ℓ}`, the points within `ℓ` of both surfaces. For the wall use `d_wall = y − ymin`.
-- Solve `ℓ` per contact by bisection so the seeded area per wedge equals a new input `A_w` (`[vof] bridge_area_per_wedge`). The existing `bridge_volume_over_r3` input is specific to the axisymmetric two-sphere case.
-- Smooth with the equilibrium tanh profile (width `2√2 Cn`) and clip by `C_S`, as the other initializers do (`vof_init_clip_liquid_by_solid`).
-- The seed does not have to be the equilibrium shape: the hold stage (§3.3) relaxes it to the θ-wedge.
+`vof_mass.dat` gains a `region_cum` column (all-cell liquid added by the constraint).
+
+**Smoke tests (t = 0.5, `runs/S2_regions/smoke`).**
+- **Pocket r = 0.1:** area held to 8×10⁻⁷ relative.
+- **Triangle θ = 30°:** pore held to 1.4×10⁻⁵, and the six wedges (split at the contact channels) held exactly. Two 1-cell gas specks form where adjacent wedges meet.
+- **Rate of correction:** the constraint removes ~0.13 D²/t_g, against the MCL projection adding liquid at about the same rate. That is six times the wedge liquid per t_g, which is also why the S1 global numbers drift.
+- **Cost:** 0.38 s/step against 0.18 for the same box. The bisection evaluated every cell of a region's band, including the saturated interior of a big liquid body.
+  - *Done (s2f):* bisection on interface cells only: 0.20 s/step.
+  - *Production grid (V5):* the serial rank-0 gather and labelling of 0.96 M cells still costs ~0.6 s/step (2.0 against 1.33). s3c adds `[vof] region_every` (production uses 5; drift per step is ~10⁻⁵ D²).
+  - s3c also counts only constrained regions in the "lost" total; flickering one-cell fragments had dominated it.
+  - S5 (2026-10-21): `[vof] region_conserve` (default 0) makes the bookkeeping conserve liquid for moving grains. At 1, liquid with no constrained ancestor is erased and small bodies carry no target; at 2, detached droplets are also erased. Binary s3g. See the [S5 report](reports/S5_C1B_MOVING_GRAINS_REPORT.md).
+  - S2/S3 results: [S2/S3 report](reports/S2_S3_REGIONS_AND_HOLD_REPORT.md). The moving-grain bookkeeping passed V1(c) (pocket held to 2.5×10⁻⁴ past a moving disk). It holds contours, not phase integrals (finding 12). Open point: resume does not store the previous labelling (targets restart from the current areas; the restart regression differs by 0.1% in the liquid integral).
+
+### C2 – Aggregate bridge initializer (implemented in S0)
+
+`VoF_init_aggregate_pendular_bridges_2d` (`VoF_Init.c`), `init_type = 28`, inputs `[vof] bridge_area_per_wedge` (A_w, default 0.0035) and `bridge_contact_tol` (default 0.02):
+
+- Every rank collects all grains (mobile and fixed). A contact is a grain pair, or a grain and any of the four domain walls, with surface gap below `bridge_contact_tol`.
+- Each contact gets the fluid part of `{x : (d_a(x) + d_b(x))/2 < ℓ}`: an ellipse with foci at the grain centres (a parabola for a wall contact), i.e. two smooth wedges either side of the contact point. The first version used `max(d_a, d_b) < ℓ`, as proposed here, but that set has sharp "ears" where the two offset circles cross.
+- `ℓ` is found per contact so the region outside all solids has area 2 A_w (two wedges): the region is sampled on a fine square (R/400) and `ℓ` is the matching quantile of `(d_a + d_b)/2`, so no bisection is needed.
+- The seed is the tanh profile of `((d_a + d_b)/2 − ℓ)/|∇|` (an approximate signed distance), clipped by `C_S` as in the other initializers.
+- Rank 0 writes `bridge_seed.dat` (contacts, gaps, ℓ, estimated filling angle). A_w = 0.0035 gives β ≈ 20° at grain–grain contacts and ≈ 26° at grain–wall contacts, as intended in §3.2. Pyramid-15 gets 35 contacts (30 grain–grain, 5 grain–wall) and 16 closed pores of 0.041 D².
 - `A_w = 0` gives the dry reference run.
+- Also added for V1(a): `init_type = 27`, a static gas pocket of radius `[vof] pocket_radius` at the box centre.
 
 ### C3 – Wall contact angle (decision)
 
@@ -315,7 +505,7 @@ Today the bottom wall is a **90° wall**. `VOF_DIFFUSE_set_boundary_values` fill
 
 Recommendation: start with (i), and revisit after the first P-A results.
 
-### C4 – Lubrication in 2D (implemented in `dc49c334`, to be tested)
+### C4 – Lubrication in 2D (implemented in `dc49c334`)
 
 **Problem at the article commit.** `lubrication.c` applied the sphere–sphere formula `−6π μ R_eff² g_n / h`, with `μ = 1/Re` (liquid) whatever phase fills the gap. It was not scaled by the slab thickness, while every other force (IBM, CCF, gravity, ACTM stiffness through `M`) is. For two D = 1 disks at gaps of 0.5–2 cells it exceeded the consistent 2D value by 5–10× (slab = 0.01), and the excess scaled with `1/slab`, so results would have depended on the arbitrary storage thickness. No article case had grains in contact, so this was never exercised.
 
@@ -325,15 +515,28 @@ Recommendation: start with (i), and revisit after the first P-A results.
 - Viscosity: `μ/μ_L = φ + (1 − φ) λ_μ`, where `φ = C_L/(C_L + C_G)` is sampled at the contact point with a 3×3 delta kernel. Solid (`C_S`) tails are excluded from the mix.
 - A 2D tangential (Couette) term also exists; it is inactive while `LUBRICATION_TANGENTIAL` stays undefined.
 
-**Still to do:** no test has run this path yet. Check it in V4 (dry disk dropped on the wall: approach and rebound against `e`) and in V2 (two disks in contact inside a bridge). If it misbehaves, the fallback is to undefine `LUBRICATION_NORMAL`: the resolved flow then provides lubrication beyond `lub_range = 2` cells.
+V4 exercised floor contact and V2 measured the static pair load. Static pairs do not test dynamic squeeze forces. S4 reports the dry impact failures, and S9 includes an oblique impact with fluid forces active. [S1 contact checks](reports/S1_VERIFICATION_REPORT.md#65-v4-contact) · [S9 tests](reports/S8_S9_FINITE_GAP_COLLAPSE_REPORT.md)
 
-### C5 – Runtime switch for mass restoration (recommended)
+### C5 – Runtime switch for mass restoration (implemented in S0)
 
-`VOF_DIFFUSE_RESTORE_MASS_EVERY_STAGE` is a compile-time macro. The two-stage run wants it on during the hold and off after release. Proposed input: `[vof] mass_restore_until = 2.0`. It is not needed if C1-B is implemented, because the per-region constraint then runs throughout.
+`[vof] mass_restore_until` (default −1, off): global restoration runs every RK stage while t < this value. The compile-time macro, if set to 1, still forces it on. It is not needed if C1-B is implemented, because the per-region constraint then runs throughout. (A first version evaluated `params->time` during initialization, before the time loop sets it; ranks could disagree and deadlock in `MPI_Allreduce`. Initialization now uses t = 0.)
 
-### C6 – Diagnostics (recommended)
+### C6 – Diagnostics (partly done in S0)
 
-Log at each output: per-region liquid and pocket volumes (reusing the C1-B labelling), contact count and maximum overlap, and MCL trace-failure counters (they exist under `DEBUG_MCL`). Output per-grain CCF, hydrodynamic and contact forces if `Particle_*.h5` does not already store them.
+Done:
+- `[vof] vof_mass_log = N` writes `vof_mass.dat` every N steps: fluid-side `∫C_L`, `∫C_G`, the areas of `C_L ≥ 0.5` and `C_G ≥ 0.5`, and the **all-cell liquid budget**. The budget is the running change of `∫C_L` over every physical cell, split into the CH solve, the per-stage clip, the MCL projection (with its admissibility clip), global restoration, and changes between stages (the `C_S` rebuild clip when grains move). It closes to ~10⁻¹¹, and the CH solve term stays at ~10⁻¹⁴.
+- Region labelling (liquid bodies, enclosed pockets) in post-processing: `analysis/scripts/wa_fields.py`.
+- `Particle_*.h5` already stores per grain `F_IBM`, `F_CCF_cum`, `F_coll`, `F_rigid`, `Fc`, `T_*`, `U`, `Omega`, `X`. `mobile.dat` gives every step for ≤ 2 mobile grains only.
+
+Later stages implemented `[output] grain_log` for all mobile grains, contact counts and maximum overlap, lightweight fields via `output_vof_light`, and configurable checkpoint frequency. S9 updates overlap for finite-gap contacts. MCL trace-failure counters remain an open diagnostic.
+
+### C8 – Rolling resistance (implemented in S7, binary s3k)
+
+`lin_tan_rolling()` in `Lagrangian/collision_models/lin_tan.c`, called after `lin_tan()` for grain–grain and grain–wall contacts. Input `[particle] mu_r` (default 0: the function returns at once and s3k reproduces s3j byte for byte). Planar 2D only.
+
+- **Model:** the rolling analogue of the LIN_TAN spring. The rolling velocity is v_r = R_r (ω_p − ω_p2), with R_r = R R₂/(R + R₂) (R at a wall). The rolling force −k_t ζ_r − d_t v_r is capped at μ_r F_n and applied as a pure couple ±R_r F_r. It reuses the contact's tangential stiffness and damping.
+- **Checkpoint:** the spring is stored in the `zeta_t[2]` slot of the collision data, which is always zero in planar 2D. The file layout is unchanged, and old checkpoints read a zero spring.
+- **Tests (V6, D/h = 50):** threshold and acceleration of one disk on an incline, one disk on a fixed disk (R_r = R/2), two stacked disks, and a restart. All within 1% of the model or exact. Details in the [S7 report](reports/S7_ROLLING_RESISTANCE_REPORT.md).
 
 ### Not needed
 
@@ -405,6 +608,19 @@ Recommendation: implement **B** (with **A** as a cheap first step that can be te
 
 Target: pocket-volume drift < 1% over t = 20.
 
+As run in S1 (2026-09-30): (a) uses a 2 D × 2 D box. The clip loss is local to the pocket, and the 1D model gives the same numbers in an equal-area disk (R = 2/√π) as at R = 2 (`analysis/scripts/model_ch1d_pocket.py`). (b) runs without restoration. The budget log (C6) splits the change of the all-cell liquid integral into clip, MCL and restoration.
+
+### 6.6 Two further non-conservative paths found in S0 (2026-09-30)
+
+**Diffuse contact channel.** The solid profile `C_S = ½ − ½ tanh((r − R + 4.16 Cn)/(2√2 Cn))` puts `C_S = 0.05` at r = R and `C_S = 0.5` at r = R − 4.16 Cn. Where two grains touch, `C_S = max(C_S,a, C_S,b)` dips to ~0.08 at the contact point, so the phase field sees a channel ~8.3 Cn (6 cells at D/h = 100) wide at the `C_S = 0.5` level. Consequences:
+- the two wedges of a contact are one liquid body (seeded liquid fills the channel), not two;
+- a pore is sealed only while liquid fills the channels of its contacts. A dry contact joins the pore to the open air, so "every pore is a closed pocket from t = 0" (§2.2, §6.3) holds for wetted contacts only;
+- the IBM forces the flow only at the markers (r = R), so advection through the channel is weak, but CH diffusion acts there freely.
+
+With the C1-B labelling cut at `C_S ≥ 0.05` (as proposed in §6.4), the channel cells are excluded and the regions split as in the sharp 2D topology. Exchange through the channel then shows up as a transfer between regions, which the per-region constraint would undo.
+
+**MCL projection into the solid rim.** `VOF_DIFFUSE_apply_contact_angle` overwrites `C_L` in cells with `C_S ≥ 0.05` (the extension that imposes θ). The CH solve then exchanges liquid freely between rim and fluid. The rim holds a lot of liquid next to small wedges: a seeded pair has 0.019 D² of `C_L` in the rim (`0.05 ≤ C_S < 0.5`) against 0.007 in the fluid. The article's mass integral (and the restoration target) covers `C_S < 0.05` only, so the projection acts as a source/sink it cannot see. In the first 0.02 t_g of the V2 pair runs, while the seeded wedges relax, the projection adds 7.1×10⁻³ D² at θ = 30° (as much as the whole fluid-side liquid, 7.1×10⁻³) and removes 3.7×10⁻³ at θ = 120°. The clip removes 1.6×10⁻³ and 6.4×10⁻³, and restoration holds the fluid integral fixed by moving the difference through the interfaces. The sign again follows θ. Whether this persists once the wedges are at equilibrium is what the long S1 runs measure (V1(b) without restoration).
+
 ---
 
 ## 7. Other known limitations to keep in view
@@ -418,12 +634,80 @@ Target: pocket-volume drift < 1% over t = 20.
 
 ## 8. Decisions needed
 
-1. Geometry: pyramid-15 (A), column-20 (B), or both; perfect lattice with row shifts, or polydisperse.
+**17 November 2026.** Stop the five queued touching-disk follow-ups and test free four-disk aggregates at a common finite gap. The S7 conclusion is restricted to its observation window and contact model. [Test conditions and status](reports/S8_S9_FINITE_GAP_COLLAPSE_REPORT.md)
+
+**Taken 2026-09-30 22:35 (user):**
+
+- **A → more water per contact** (option iii): touching grains, no asperity gap, no grid refinement as the main remedy. **Chosen (2026-10-01): A_w = 0.021, grain–wall wedges 0.6 × A_w** (`bridge_area_wall_factor`). Pair force 73% (20°), 85% (40°), ~100% (60°) of the model. θ = 75° bridges decay at D/h = 100 (S1 report §6.7).
+  - *Caveat (2026-10-01, S2 square-pore seed):* at θ = 20° the equilibrium filling angle is β = 41.7° at grain–grain contacts. In square packing that leaves 90° − 2β = 6.6° (≈ 6 cells) between neighbouring contact lines on a grain, and on bottom-row grains 3.8° to the wall wedge. These gaps are below the diffuse resolution, so at θ = 20° the four wedges of a pore join into one liquid ring at t = 0, while at θ = 60° (β = 37.5°) they stay separate. θ = 20° therefore sits at the pendular–funicular boundary. Kept as the default.
+  - Alternative if one regime is wanted across the sweep: A_w ≈ 0.017 with walls × 0.55 keeps ≥ 10 cells between wedges at θ = 20°, at the cost of θ = 60° steadiness (A_w = 0.014 was unsteady at 60°). V5 can be switched before it starts. Consequence: hexagonal packing holds pendular wedges only up to β = 30° (A_w ≲ 0.006). With more water its pores flood, so the aggregate is **column-20** (square packing, pendular to β = 45°; decision 1 below follows from A).
+- **B → wetting angles only**, the range of real sands: **θ = 20°, 40°, 60°, 75° plus dry**. Clean quartz is 0–30°, aged or organically coated sand 40–80°. With A_w = 0.014 the 2D pull between touching grains vanishes near θ = 90° − β/2 ≈ 74°, so 75° marks the loss of cohesion. θ = 90°/120° are dropped (finding 7).
+- Cancelled after the decision: the gap series, the resolution series at the old water content, the CSF-cutoff regression at 0.5, V1(b) at the old water content, and 5 of the 6 V1(a) pocket runs. List in `runs/S1_verification/CANCELLED_after_decision_A_B.txt`.
+
+**2026-11-16 (user): test the finite gap on pairs at 20° and 40°.** Decision A (2026-09-30) took more water instead of a gap, and the gap series at wetting angles was cancelled then. It is reopened as a test only: the capillary pull is too weak at wetting angles, and a gap would also keep contacts from going sub-cell (finding 20) and connect the pores. 60° is added for the 20°/60° contrast, and a second gap (0.02 D). The S7 column jobs are kept (three running, five pending).
+
+**2026-11-15: the user leaves the S7 choices to the analysis ("proceed, I trust your decisions").** μ_r = 0.1 and the 60° run stand as taken on 11-09. Taken on 11-15 (S7 report §4.2):
+- **The three μ_r = 0.1 columns run on to t = 12.** They are at rest, but S6's 20° failed late.
+- **Queued:** 75° at 3 mm with μ_r = 0.1; 20°, 40° and 60° at 3 mm with μ_r = 0.01; 75° at 1 mm with liquid-only C1-B, μ_r = 0.1 and dt = 2.5×10⁻⁵ (the gap flagged on 11-05). Jobs 555272–555276.
+- **Held back:** a D = 5 mm series (Bo = 3.4) with μ_r = 0.1, until 75° at 3 mm has shown whether the transition sits between 60° and 75°. It needs its own hold test.
+- **Still open:** K (50°, now moot unless μ_r = 0.01 restores the fold), and the dry reference.
+
+**2026-11-09: J started, extended to 60° (S7 report).** The user asked to proceed after 40° reached t = 20.
+- **40° stands to t = 20, and its swing still grows.** A longer run cannot settle it (finding 21).
+- **Every 3 mm failure starts with rolling on the wall** (finding 23), so J now concerns the folds at 60° and 75° as well as the 20° roll-off.
+- **Done:** rolling resistance in LIN_TAN (s3k, off by default), tested on one and two disks.
+- **Queued in batch:** 20°, 40° and 60° at D = 3 mm with μ_r = 0.1, from the t = 2 seeds, to t = 12 (jobs 547136–547138).
+- **To confirm (user):**
+  - **μ_r = 0.1.** It is a new physical parameter of the model. The jobs can be cancelled or regenerated with another value before they start (`tools/gen_S7_columns.py s3k <mu_r>`).
+  - **60° in the set.** J as put on 11-04 named 20° and 40° only.
+- **Not started:** K (50°), a second μ_r, 75°, and the two gaps flagged on 11-05 (1 mm 75° with liquid-only C1-B; the dry reference).
+
+**2026-11-04 (user): I and L.**
+- **40° continues in place** from its t = 12 checkpoint to t = 20 (job 541874, largemem, 28 ranks as before). Only time_max changed (12 → 20). The first job's logs are kept as `output_t2-12.log` and `error_t2-12.log`.
+- **The 70°/80° continuations (537503, 537505) are cancelled.** Their folders and the 80° hold checkpoint remain.
+- **J and K are not taken for now.**
+
+**Raised by S6 on 2026-11-04** (S5 report §8.8). The 3 mm runs have ended. Only 40° stands, and 20° fails through the rolling mode.
+- **I. 40° to t = 20.** Continue from its t = 12 checkpoint (~3 days on largemem, no code change) to see whether the undamped swing grows, holds or damps.
+- **J. Rolling resistance.** Add a rolling-resistance torque to LIN_TAN, which has none, and test it on one disk (~1–2 days). Then rerun 20° (and 40°) from the t = 2 seed (~4 days each). This decides whether the lower transition (finding 22) is physics or model.
+- **K. 50° at 3 mm,** to narrow the fold transition: a 1 mm hold to t = 2, then the 3 mm run (~4.5 days).
+- **L. Cancel the 70°/80° continuations** (537503, 537505), which lie on the folding side.
+- **Recommendation:** I and L now. J before the 20° result is used.
+
+**2026-10-31 (user):** **test the late failure for dt.** 75° is rerun from its t = 7.0 checkpoint with dt = 2.5×10⁻⁵ and Ndt_coll = 20, so the collision time is unchanged (job 539358, `PB_D3mm_th075_s3j_liq_r1`; S5 report §8.4). The 60° run is not restarted. *2026-11-03: it failed at t = 7.307 at the same grain, so dt is not the cause (finding 20).*
+
+**2026-10-30 (user):** **bracket the 3 mm transition from below.** 40° and 20° with C1-B on liquid only, from the t = 2 holds that seeded S4 P-B (no new hold). The 70°/80° continuations are put on Slurm hold, and the 80° hold runs on to t = 2 so its checkpoint stays usable (S5 report §8.2).
+
+**2026-10-28 (user):** once the liquid-only 60° column at D = 3 mm stood past t = 4, **bracket the transition in θ at D = 3 mm** (θ = 70°, 75°, 80°, C1-B on liquid only) instead of running the D = 2 mm series. *2026-10-30: 60° and 75° both collapse (finding 19), so the transition lies below 60° and 70°/80° fall on the failing side.*
+
+**2026-10-25 (user):** after (i) fell short, F → **both in parallel**: the stability study F(ii) with a D = 2 mm series (S6), and work on the source of the deforming-column failure (S5).
+
+**Raised by S4 on 2026-10-20:** F → **(i), user 2026-10-20**: fix C1-B so that new droplets cannot add water, test on a pulled pore, rerun P-B (S5 report). G (queue for `PA_dry_s3e`): left pending in `batch`. H (wetting-wedge pull): open. Options and recommendation in the [S4 report §8](reports/S4_PRODUCTION_INTERIM_REPORT.md).
+
+**Raised by S4, taken 2026-10-05 (user):**
+
+- **C. Stop P-A θ = 20–60° at t ≈ 9 → yes.** They have been static for 5–7 t_g. `tools/stop_at_time.sh` writes `stop.inp` once a run passes t = 9.002 with its t = 9.0 checkpoint written, and the code then saves a final Data/Resume/Particle set. Stopping releases P-B θ = 20° (after P-A θ = 20°, batch) and θ = 40° (after P-A θ = 60°, largemem).
+- **D. Time step → stay below the code's capillary criterion.** dt ≤ 2.5×10⁻⁵ at D = 1 mm, with Ndt_coll scaled so Ndt_coll·dt = 5×10⁻⁴ (same contact stiffness). P-B at D = 3 mm keeps dt = 5×10⁻⁵, below its criterion of 7.8×10⁻⁵.
+- **E. Dry impacts in air → approved if `PA_dry_r1` fails at an impact.**
+  - *Fix:* binary **s3e** = s3d + `ROUGH_COLLISION` + `DRY_COLLISION`, with roughness = 0.02. The contact then starts at a surface gap of 0.02 R = 1 h, before the IBM stencils overlap, and the fluid force is switched off while a collision with St = (2/9)ρ_s g_n R Re > 5 is active. St uses the liquid Re, so `DRY_COLLISION` would also remove capillary forces at fast wet contacts. s3e is therefore for the dry reference only.
+  - *No restart:* touching grains would start in overlap, so s3e cannot continue a checkpoint. The dry reference would be rerun from t = 0 with grains spaced by 1 h.
+  - *Checked now:* the dry impact tests `V4i_impact` T1–T3 replay the failing impact under the P-A numerics, the `PA_dry_r1` numerics and s3e.
+
+**Raised by S1 (2026-09-30), for the record:**
+
+- **A. Contact representation.** Touching grains in the diffuse IBM give 18–61% of the wedge force at D/h = 100. Options:
+  - (i) finer grid, if the D/h = 150/200 probes converge (cost ~11× per halving of h);
+  - (ii) a finite asperity gap at contacts (`ROUGH_COLLISION`, contact at surface distance g ≈ 0.02–0.05 D), which turns wedge pairs into single bridges that the code represents within ~10% (probe at gap 0.05);
+  - (iii) more water per contact (β ≈ 30–35°, 61% at θ = 30°).
+  The gap and resolution probes running now decide between (i) and (ii).
+- **B. θ ≥ 90°.** Non-wetting liquid leaves the contacts (finding 7). Either restrict the sweep to wetting angles (e.g. 30°, 45°, 60°, 75°, plus dry) with one non-wetting case showing the shedding, or keep 90°/120° as "water shed into drops" cases.
+
+1. Geometry: pyramid-15 (A), column-20 (B), or both; perfect lattice with row shifts, or polydisperse. **→ column-20, implied by decision A (more water).**
 2. Grain size: D = 1 mm baseline, plus D = 3 mm as the second Bond number?
 3. Wall wettability: neutral 90° (no code) or same θ as the grains (C3-ii).
 4. Friction and restitution: code defaults (`mu_s = 0.8`, `mu_k = 0.15`, `e = 0.9`) or sand-like values.
-5. Water content: single `A_w = 0.0035 D²`, or the P-C sweep.
-6. Contact-angle list: 30, 60, 90, 120° plus dry, with 75° added once the 2D transition is bracketed.
+5. Water content: single `A_w = 0.0035 D²`, or the P-C sweep. **→ A_w = 0.021, walls × 0.6 (decision A, S1 report §6.7).**
+6. Contact-angle list: 30, 60, 90, 120° plus dry, with 75° added once the 2D transition is bracketed. **→ 20, 40, 60, 75° plus dry (decision B).**
 7. Cavity fix path: B (recommended) or A + C.
 
 ---

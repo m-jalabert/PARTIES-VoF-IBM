@@ -181,6 +181,13 @@ static int mcl_nearest_particle_normal(Cart3d_bag *db,
     return 1;
 }
 
+#ifdef TWOD_CARTESIAN
+static double rim_saturation(double liquid, double solid)
+{
+    return fmin(1.0, fmax(0.0, liquid / fmax(1.0 - solid, 1.e-3)));
+}
+#endif
+
 void VOF_reset_solid_capillary_force_density(Cart3d_bag *data_bag)
 {
     MAC_grid       *grid   = data_bag->grid;
@@ -227,9 +234,11 @@ void VOF_accumulate_solid_capillary_force(Particle *p, Cart3d_bag *data_bag)
     const int Is = grid->G_Is;
     const int Js = grid->G_Js;
     const int Ks = grid->G_Ks;
-    const int Ie = grid->G_Ie;
-    const int Je = grid->G_Je;
-    const int Ke = grid->G_Ke;
+    /* Only physical cell centres carry contact-line force.  The last
+     * grid index is a storage plane, including in a one-cell planar slab. */
+    const int Ie = min(grid->G_Ie, grid->NX - 1);
+    const int Je = min(grid->G_Je, grid->NY - 1);
+    const int Ke = min(grid->G_Ke, grid->NZ - 1);
 
     for (int k = Ks; k < Ke; k++) {
         for (int j = Js; j < Je; j++) {
@@ -272,6 +281,30 @@ void VOF_accumulate_solid_capillary_force(Particle *p, Cart3d_bag *data_bag)
                     grad_s[2] = (C_S[k+1][j][i] - C_S[k-1][j][i]) *
                                 grid->i2dz_c[k];
                 }
+
+#ifdef TWOD_CARTESIAN
+                if (params->ccf_disk_rim) {
+                    /* Replace grad(C_S) by an inward normal times a unit
+                     * radial delta, and use grad(q) for the line crossings.
+                     * The common projection below keeps the same angle and
+                     * force convention as the diffuse kernel. */
+                    const double distance = sqrt(dist2);
+                    const double width = 2.0 * h_ref;
+                    const double gap = distance - p->R;
+                    if (fabs(gap) >= width || distance <= epsN)
+                        continue;
+                    const double delta = (1.0 + cos(M_PI * gap / width)) /
+                                         (2.0 * width);
+                    grad_s[0] = -delta * r_vec[0] / distance;
+                    grad_s[1] = -delta * r_vec[1] / distance;
+                    grad_l[0] = grid->i2dx_c[i] *
+                        (rim_saturation(C_L[k][j][i+1], C_S[k][j][i+1]) -
+                         rim_saturation(C_L[k][j][i-1], C_S[k][j][i-1]));
+                    grad_l[1] = grid->i2dy_c[j] *
+                        (rim_saturation(C_L[k][j+1][i], C_S[k][j+1][i]) -
+                         rim_saturation(C_L[k][j-1][i], C_S[k][j-1][i]));
+                }
+#endif
 
                 double mag_grad_l = sqrt(grad_l[0] * grad_l[0] +
                                          grad_l[1] * grad_l[1] +

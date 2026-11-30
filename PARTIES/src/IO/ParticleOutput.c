@@ -15,6 +15,7 @@
 #include "MergeSort.h"
 #include "Output.h"
 #include "Particle.h"
+#include "Collision.h"
 #include "ParticleOutput.h"
 
 
@@ -121,6 +122,112 @@ void ParticleOutput_dat(Particle_list *p_list, MAC_grid *grid, Parameters *param
 }
 
 
+
+
+/******************************************************************************/
+/*
+ * Wet-aggregate study (C6): append every mobile grain to grains.dat, called
+ * every [output] grain_log steps before the step is integrated.  Forces are
+ * the totals of the previous step in code units (per slab): F_coll/T_coll the
+ * contact + lubrication force, F_CCF_cum the capillary contact-line force,
+ * F_IBM the IBM (pressure + viscous) force.  Rank 0 also counts each grain's
+ * overlapping mobile neighbours and planar box walls using the mechanical
+ * contact separation. Fixed grains are excluded from this geometric count.
+ *
+ *   time ntime ID x y u v omega_z Fcoll_x Fcoll_y Tcoll_z Fccf_x Fccf_y
+ *   Fibm_x Fibm_y R n_contacts max_overlap
+ */
+/******************************************************************************/
+#define GRAIN_LOG_NREC 14
+
+void ParticleOutput_grain_log(Cart3d_bag *data_bag) {
+
+	Parameters *params = data_bag->params;
+	MAC_grid   *grid   = data_bag->grid;
+	Particle_list *p_list = data_bag->lag->p_mobile_list;
+	int nproc = params->size;
+
+	int n_local = 0;
+	for (Particle *p = p_list->start; p != NULL; p = p->next)
+		if (Particle_center_is_owned_by_rank(p, grid, params, params->rank))
+			n_local++;
+
+	double *local = (double *)malloc((n_local > 0 ? n_local : 1) * GRAIN_LOG_NREC * sizeof(double));
+	Memory_check_allocation(local);
+	int k = 0;
+	for (Particle *p = p_list->start; p != NULL; p = p->next) {
+		if (!Particle_center_is_owned_by_rank(p, grid, params, params->rank))
+			continue;
+		double *r = local + GRAIN_LOG_NREC * k++;
+		r[0] = p->ID;
+		r[1] = p->X[0];      r[2] = p->X[1];
+		r[3] = p->U[0];      r[4] = p->U[1];      r[5] = p->Omega[2];
+		r[6] = p->F_coll[0]; r[7] = p->F_coll[1]; r[8] = p->T_coll[2];
+#ifdef VOF_IBM
+		r[9]  = p->F_CCF_cum[0]; r[10] = p->F_CCF_cum[1];
+#else
+		r[9]  = 0.0;             r[10] = 0.0;
+#endif
+		r[11] = p->F_IBM[0]; r[12] = p->F_IBM[1];
+		r[13] = p->R;
+	}
+
+	int *counts = (int *)malloc(nproc * sizeof(int));
+	int *displs = (int *)malloc(nproc * sizeof(int));
+	int n_send = GRAIN_LOG_NREC * n_local;
+	MPI_Gather(&n_send, 1, MPI_INT, counts, 1, MPI_INT, 0, PCW);
+	int n_total = 0;
+	if (params->rank == 0)
+		for (int r = 0; r < nproc; r++) {
+			displs[r] = n_total;
+			n_total += counts[r];
+		}
+	double *all = (double *)malloc((n_total > 0 ? n_total : 1) * sizeof(double));
+	Memory_check_allocation(all);
+	MPI_Gatherv(local, n_send, MPI_DOUBLE, all, counts, displs, MPI_DOUBLE, 0, PCW);
+
+	if (params->rank == 0) {
+		const int ng = n_total / GRAIN_LOG_NREC;
+		const int first = (params->ntime <= params->grain_log);
+		FILE *f = fopen("grains.dat", (first && !params->resume) ? "w" : "a");
+		if (f != NULL) {
+			if (first && !params->resume)
+				fprintf(f, "# time ntime ID x y u v omega_z Fcoll_x Fcoll_y Tcoll_z "
+				           "Fccf_x Fccf_y Fibm_x Fibm_y R n_contacts max_overlap\n");
+			for (int a = 0; a < ng; a++) {
+				const double *ra = all + GRAIN_LOG_NREC * a;
+				int nc = 0;
+				double ov = 0.0;
+				for (int b = 0; b < ng; b++) {
+					if (b == a) continue;
+					const double *rb = all + GRAIN_LOG_NREC * b;
+					double gap = sqrt((ra[1] - rb[1]) * (ra[1] - rb[1]) +
+					                  (ra[2] - rb[2]) * (ra[2] - rb[2])) - ra[13] - rb[13];
+					gap -= Collision_contact_offset(params, 0.5 * (ra[13] + rb[13]));
+					if (gap < 0.0) { nc++; if (-gap > ov) ov = -gap; }
+				}
+				const double wall_gap[4] = {ra[1] - params->xmin - ra[13], params->xmax - ra[1] - ra[13],
+				                            ra[2] - params->ymin - ra[13], params->ymax - ra[2] - ra[13]};
+				const double offset = Collision_contact_offset(params, ra[13]);
+				for (int w = 0; w < 4; w++) {
+					double overlap = offset - wall_gap[w];
+					if (overlap > 0.0) { nc++; if (overlap > ov) ov = overlap; }
+				}
+				fprintf(f, "%.8e %d %d %.12e %.12e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.6e %d %.6e\n",
+				        params->time, params->ntime, (int)ra[0], ra[1], ra[2], ra[3], ra[4], ra[5],
+				        ra[6], ra[7], ra[8], ra[9], ra[10], ra[11], ra[12], ra[13], nc, ov);
+			}
+			fclose(f);
+		}
+	}
+
+	free(local);
+	free(counts);
+	free(displs);
+	free(all);
+}
+
+#undef GRAIN_LOG_NREC
 
 
 /******************************************************************************/
@@ -783,7 +890,13 @@ void ParticleOutput_h5_collision(Particle_list *p_list, int Np_local, int Nc_max
 			data[k][j++] = pc -> St;
 			data[k][j++] = pc -> zeta_t[0];
 			data[k][j++] = pc -> zeta_t[1];
+#ifdef TWOD_CARTESIAN
+			// Planar 2D: zeta_t[2] is identically zero, so its slot carries
+			// the rolling spring and the file layout stays the same
+			data[k][j++] = pc -> zeta_r;
+#else
 			data[k][j++] = pc -> zeta_t[2];
+#endif
 			data[k][j++] = (double)(pc -> other_ID);
 			data[k][j++] = (double)(pc -> type);
 

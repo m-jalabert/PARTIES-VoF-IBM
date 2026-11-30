@@ -319,6 +319,86 @@ void lin_tan(Collision *pc, Collision *pc2, Collision_bag *bag, Parameters *para
 
 /******************************************************************************/
 /*
+ * Rolling resistance for LIN_TAN contacts, planar 2D only.  LIN_TAN has none:
+ * its ROLLING state only means that a contact does not slide.
+ *
+ * Elastic-plastic spring-dashpot, the rolling analogue of lin_tan() above
+ * [Iwashita & Oda, J. Eng. Mech. 1998; model C of Ai et al., Powder Technol.
+ * 2011]:
+ *
+ *    v_r    = R_r * (Omega_p - Omega_p2)     relative rolling velocity
+ *    zeta_r = zeta_r_old + v_r * dt_sub      rolling displacement
+ *    F_r    = -kt * zeta_r - dt * v_r,       |F_r| <= mu_r * Fn
+ *
+ * with R_r = R * R2 / (R + R2) (R at a wall).  The contact's tangential
+ * stiffness and damping are reused, so the rolling stiffness is kt * R_r^2.
+ * When the cap is reached the spring is reset to the capped force, as for
+ * sliding.  'p' gets the torque +R_r * F_r and 'p2' the opposite one: a pure
+ * couple, with no net force.  Omega_p - Omega_p2 does not change with the
+ * rotation of the contact normal, so no correction for it is needed.
+ *
+ * mu_r <= 0 (the default) returns at once and leaves every result unchanged.
+ */
+/******************************************************************************/
+void lin_tan_rolling(Collision *pc, Collision *pc2, Collision_bag *bag, Parameters *params) {
+
+	if (params->mu_r <= 0.0) return;
+
+#ifdef TWOD_CARTESIAN
+	Particle *p  = bag -> p;
+	Particle *p2 = bag -> p2;
+
+	double kt = pc -> kt;
+	double dt = pc -> dt;
+	if (kt <= 0.0) {
+		pc->zeta_r = 0.0;
+		if (pc2 != NULL) pc2->zeta_r = 0.0;
+		return;
+	}
+
+	const double BET[] = {BETA};
+	double dt_sub = 2.0 * params -> dt * BET[params -> which_stage];
+#ifdef SUBSTEP_OFF
+	dt_sub = 15.0 * dt_sub;
+#endif
+
+	double R_r = bag->R_cp;
+	double omega_rel = p->Omega[2];
+	if (p2 != NULL) {
+		R_r = bag->R_cp * bag->R2_cp / (bag->R_cp + bag->R2_cp);
+		omega_rel -= p2->Omega[2];
+	}
+	double v_r = R_r * omega_rel;
+
+	double zeta_r = pc->zeta_r_old + dt_sub * v_r;
+	double F_r    = -kt * zeta_r - dt * v_r;
+	double F_max  = params->mu_r * bag->normal_force_norm;
+
+	if (fabs(F_r) > F_max) {
+		F_r    = (F_r > 0.0) ? F_max : -F_max;
+		zeta_r = -(F_r + dt * v_r) / kt;
+	}
+	pc->zeta_r = zeta_r;
+
+	p->Tc[2] += R_r * F_r;
+	if (p2 != NULL) p2->Tc[2] -= R_r * F_r;
+
+	// The partner's copy sees the opposite relative rotation
+	if (pc2 != NULL) {
+		pc2->zeta_r     = -zeta_r;
+		pc2->zeta_r_old = -pc->zeta_r_old;
+	}
+#else
+	printf("Error: [particle] mu_r > 0 (rolling resistance) is only implemented for TWOD_CARTESIAN\n");
+	exit(1);
+#endif
+}
+
+
+
+
+/******************************************************************************/
+/*
  */
 /******************************************************************************/
 void lin_tan_new_collision(double *kt_ptr, double *dt_ptr, Collision_bag *bag,
