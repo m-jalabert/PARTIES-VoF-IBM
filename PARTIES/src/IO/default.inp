@@ -272,6 +272,13 @@ CFG(lsolve, P_CG_ETOL, 1e-7, atof) // Error tolerance for pressure conjugate-gra
 CFG(lsolve, P_CG_MAXIT, 300, atoi)  // Max iterations for pressure conjugate-gradient solver
 CFG(lsolve, CG_ETOL, 1e-9, atof) // Error tolerance for conjugate-gradient solver
 CFG(lsolve, CG_MAXIT, 120, atoi)  // Max iterations for conjugate-gradient solver
+// HYPRE pressure solve (USE_HYPRE, CPU).  The defaults reproduce s3q/s3r exactly.
+CFG(lsolve, hypre_precond, 0, atoi)     // PCG preconditioner: 0 = PFMG, 1 = SMG
+CFG(lsolve, hypre_fallback, 1, atoi)    // 1 = redo a PFMG solve that misses P_CG_ETOL with PCG+SMG
+CFG(lsolve, pfmg_relax_type, 2, atoi)   // PFMG relaxation (hypre: 0 Jacobi, 1 weighted Jacobi, 2/3 red-black GS)
+CFG(lsolve, pfmg_rap_type, 1, atoi)     // PFMG coarse operator: 0 Galerkin, 1 non-Galerkin (forced to 1 by hypre for relax 2/3)
+CFG(lsolve, hypre_print_level, 0, atoi) // PCG print level; 2 prints residuals and the breakdown alpha/gamma (rank 0)
+CFG(lsolve, hypre_pin_cell, 0, atoi)    // Diagnostic: 1 = make the Neumann operator nonsingular at cell (0,0,0)
 
 
 /******************************************************************************/

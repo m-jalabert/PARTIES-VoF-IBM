@@ -396,6 +396,14 @@ struct parameters {
 	double P_CG_ETOL;
 	int P_CG_MAXIT;
 
+	// HYPRE pressure solve (psolve_hypre.c); defaults reproduce s3q/s3r
+	int hypre_precond;      // 0 = PFMG, 1 = SMG
+	int hypre_fallback;     // 1 = redo a missed PFMG solve with PCG+SMG
+	int pfmg_relax_type;    // HYPRE_StructPFMGSetRelaxType
+	int pfmg_rap_type;      // HYPRE_StructPFMGSetRAPType
+	int hypre_print_level;  // HYPRE_StructPCGSetPrintLevel
+	int hypre_pin_cell;     // diagnostic: nonsingular operator at cell (0,0,0)
+
 	//Concentration and Velocity CG solver
 	double CG_ETOL;
 	int CG_MAXIT;
