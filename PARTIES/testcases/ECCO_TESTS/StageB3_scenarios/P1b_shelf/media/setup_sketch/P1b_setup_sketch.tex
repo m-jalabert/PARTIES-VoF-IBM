@@ -1,0 +1,123 @@
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{calc,arrows.meta}
+
+% -----------------------------------------------------------------------------
+% B.3 P1b initial state, central vertical slice z = 4d (as run in cut24/cut32).
+% Box 8d x 22d x 8d (x, y, z), gravity -y, periodic in x and z.
+% Ice from y = 20d to 22d (VOF init 28, vof_slab_x0 = 20/22).
+% Grain: centre (4d, 19.15d), d = 1, top 0.35d below the ice interface, at rest.
+% Meltwater sublayer: erf profiles below the interface, delta_S = 3.23d,
+% delta_T = 12.7d (Conc init 36/37/38). Lengths in grain diameters d.
+% Main panel to scale (1d = 0.34 cm); inset to scale (1d = 1 cm).
+% -----------------------------------------------------------------------------
+
+\definecolor{icec}{RGB}{190,214,232}
+\colorlet{liquidc}{blue!8}
+\colorlet{meltc}{teal!28!white}
+\colorlet{grainc}{black!45}
+
+\tikzset{
+  dimdbl/.style={{Stealth[length=4.5pt]}-{Stealth[length=4.5pt]}, line width=0.7pt},
+  dimsm/.style={{Stealth[length=3.2pt]}-{Stealth[length=3.2pt]}, line width=0.6pt},
+  ext/.style={thin, black!70},
+  wall/.style={black, line width=1.0pt},
+  perio/.style={black, dashed, line width=0.8pt},
+  grav/.style={-{Stealth[length=6pt]}, line width=1.1pt},
+  zoom/.style={black!60, line width=0.5pt},
+  lbl/.style={font=\normalsize},
+  slbl/.style={font=\small},
+  note/.style={font=\scriptsize, black!60},
+}
+
+\begin{document}
+\begin{tikzpicture}
+
+% =============================== main panel ==================================
+\begin{scope}[x=0.34cm, y=0.34cm]
+  % fills: ambient water, meltwater sublayer (fades over ~5d), ice
+  \fill[liquidc] (0,0) rectangle (8,20);
+  \shade[top color=meltc, bottom color=liquidc] (0,15) rectangle (8,20);
+  \fill[icec] (0,20) rectangle (8,22);
+  \fill[grainc] (4,19.15) circle (0.5);
+  \draw[black, line width=0.4pt] (4,19.15) circle (0.5);
+
+  % boundaries: periodic sides (dashed), solid bottom and top
+  \draw[wall] (0,0) -- (8,0);
+  \draw[wall] (0,22) -- (8,22);
+  \draw[perio] (0,0) -- (0,22);
+  \draw[perio] (8,0) -- (8,22);
+  \draw[black, line width=0.8pt] (0,20) -- (8,20);   % ice-water interface
+
+  % phase labels and boundary notes
+  \node[lbl] at (6.6,21) {Ice};
+  \node[lbl] at (4.6,8.5) {Water};
+  \node[note, rotate=90] at (0.6,10.5) {periodic};
+  \node[note, rotate=90] at (7.4,3.2) {periodic};
+  \node[note] at (4,0.75) {no slip};
+
+  % gravity
+  \draw[grav] (1.8,5.6) -- (1.8,2.6);
+  \node[lbl, anchor=west] at (2.0,4.1) {$\boldsymbol{g}$};
+
+  % zoom window around the grain
+  \draw[zoom] (2.5,17.8) rectangle (5.5,20.8);
+
+  % sublayer thicknesses: delta_S left of the zoom window, delta_T near the right wall
+  \draw[dimsm] (1.6,20) -- (1.6,16.774);
+  \node[slbl, anchor=east] at (1.45,18.4) {$\delta_S$};
+  \draw[dimsm] (7.4,20) -- (7.4,7.273);
+  \node[slbl, anchor=east] at (7.25,12.0) {$\delta_T$};
+
+  % ---- left: 20d (bottom to interface), 2d (ice), 22d (box height) ----------
+  \draw[ext] (0,0)  -- (-3.6,0);
+  \draw[ext] (0,20) -- (-1.2,20);
+  \draw[ext] (0,22) -- (-3.6,22);
+  \draw[dimdbl] (-1.0,0)  -- (-1.0,20);
+  \node[slbl, anchor=east] at (-1.15,10) {$20d$};
+  \draw[dimdbl] (-1.0,20) -- (-1.0,22);
+  \node[slbl, anchor=east] at (-1.15,21) {$2d$};
+  \draw[dimdbl] (-3.4,0) -- (-3.4,22);
+  \node[lbl, anchor=east] at (-3.55,11) {$22d$};
+
+  % ---- bottom: 8d (box width) ----------------------------------------------
+  \draw[ext] (0,0) -- (0,-1.5);
+  \draw[ext] (8,0) -- (8,-1.5);
+  \draw[dimdbl] (0,-1.3) -- (8,-1.3);
+  \node[lbl, anchor=north] at (4,-1.45) {$8d$};
+\end{scope}
+
+% zoom connectors: main window (cm) -> inset frame (cm)
+\draw[zoom] (0.34*5.5, 0.34*20.8) -- (4.6,6.4);
+\draw[zoom] (0.34*5.5, 0.34*17.8) -- (4.6,3.4);
+
+% ================================ inset ======================================
+% (X, Y) in d maps to (X + 2.1, Y - 14.4) cm: window [2.5,5.5] x [17.8,20.8]
+\begin{scope}[shift={(2.1cm,-14.4cm)}, x=1cm, y=1cm]
+  \begin{scope}
+    \clip (2.5,17.8) rectangle (5.5,20.8);
+    \shade[top color=meltc, bottom color=meltc!56!liquidc] (2.5,17.8) rectangle (5.5,20);
+    \fill[icec] (2.5,20) rectangle (5.5,20.8);
+    \draw[black, line width=0.8pt] (2.5,20) -- (5.5,20);
+    \fill[grainc] (4,19.15) circle (0.5);
+    \draw[black, line width=0.6pt] (4,19.15) circle (0.5);
+    \fill (4,19.15) circle (1.0pt);
+  \end{scope}
+  \draw[zoom, line width=0.7pt] (2.5,17.8) rectangle (5.5,20.8);
+
+  \node[lbl] at (4,20.42) {Ice};
+  \node[slbl, anchor=east] at (3.48,19.42) {Grain};
+
+  % d : grain diameter (below the grain)
+  \draw[ext] (3.5,19.15) -- (3.5,18.18);
+  \draw[ext] (4.5,19.15) -- (4.5,18.18);
+  \draw[dimdbl] (3.5,18.25) -- (4.5,18.25);
+  \node[slbl, anchor=west] at (4.55,18.25) {$d$};
+
+  % 0.35d : gap between grain top and ice interface
+  \draw[dimsm] (4,19.65) -- (4,20);
+  \node[slbl, anchor=west] at (4.08,19.83) {$0.35d$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}
