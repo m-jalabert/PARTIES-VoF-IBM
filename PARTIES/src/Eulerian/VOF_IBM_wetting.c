@@ -225,6 +225,23 @@ void VOF_accumulate_solid_capillary_force(Particle *p, Cart3d_bag *data_bag)
     const double sin_theta = sin(theta);
     const double epsN = 1.0e-14;
     const int twod = params->twod_mode_enabled;
+    /*
+     * Line weight of the diffuse kernel in the 2D modes.  Across the diffuse
+     * solid C_L can only rise to 1 - C_S, so the kernel integrates to
+     * int (1 - C_S) dC_S = 1/2 of the line force.  Up to jcp2026-v2 the loop
+     * below also visited the z storage plane of the one-cell slab (Ke = 2,
+     * NZM = 1) and counted every cell twice, which cancelled the 1/2: the JCP
+     * planar and axisymmetric results carry the full force.  The storage
+     * plane is now skipped, so the factor is explicit; the R1 rerun of the
+     * JCP sinking cylinder needs it to reproduce the paper.  ccf_disk_rim
+     * (planar disks) saturates C_L and uses a unit radial delta, so it
+     * already carries the full force.
+     */
+    double line_weight = twod ? 2.0 : 1.0;
+#ifdef TWOD_CARTESIAN
+    if (params->ccf_disk_rim)
+        line_weight = 1.0;
+#endif
     const double h_ref = (grid->dy_min > epsN) ? grid->dy_min : epsN;
     const double cn = (params->Cn > 0.0) ? params->Cn : 0.0;
     const double support_width = 8.0 * ((cn > h_ref) ? cn : h_ref);
@@ -371,9 +388,9 @@ void VOF_accumulate_solid_capillary_force(Particle *p, Cart3d_bag *data_bag)
                                 grad_s[1] * n_s[1] +
                                 grad_s[2] * n_s[2];
                 double force_density[3] = {
-                    sigma * term_l * term_s * t_c[0],
-                    sigma * term_l * term_s * t_c[1],
-                    sigma * term_l * term_s * t_c[2]
+                    line_weight * sigma * term_l * term_s * t_c[0],
+                    line_weight * sigma * term_l * term_s * t_c[1],
+                    line_weight * sigma * term_l * term_s * t_c[2]
                 };
 
                 if (twod)

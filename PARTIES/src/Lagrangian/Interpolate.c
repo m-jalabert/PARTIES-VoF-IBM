@@ -678,6 +678,30 @@ static void Interpolate_integrate_momentum_twod(Velocity *vel,
 
 	const double h = grid->dx_u[1];
 	const int k = grid->G_Ks;
+
+#if defined(VOF_IBM) && defined(TWOD_CARTESIAN) && defined(LEFT_WALL_VELOCITY_FREESLIP)
+	/* The weighted interior mass is summed over in-domain faces only.  A body
+	 * cut by the left symmetry plane keeps half of it while the IBM markers
+	 * fold the full ring back (R1 JCP rerun: F_body_solid/H -0.369 instead of
+	 * -pi R^2, the half-cylinder sinks far too fast).  Checked once, on every
+	 * rank (Display_throw_error is collective); a body cannot cross the wall
+	 * later. */
+	static int cut_body_checked = 0;
+	if (params->ibm_weight_interior && !cut_body_checked) {
+		int local_cut = 0, cut = 0;
+		for (Particle *q = p_list->start; q != NULL; q = q->next)
+			if (q->X[0] - q->R < params->xmin)
+				local_cut = 1;
+		MPI_Allreduce(&local_cut, &cut, 1, MPI_INT, MPI_MAX, PCW);
+		cut_body_checked = 1;
+		if (cut)
+			Display_throw_error("ibm_weight_interior = 1 with a body cut by the left "
+			                    "symmetry plane: its interior mass would be halved. "
+			                    "Use ibm_weight_interior = 0 for half-body runs.\n",
+			                    params, DTRACE("Display_throw_error"));
+	}
+#endif
+
 	Particle *p = p_list->start;
 	while (p != NULL) {
 		const double R = p->R;

@@ -20,6 +20,7 @@
 #include "HYPRE_struct_ls.h"
 #include "HYPRE.h"
 #include <string.h>
+#include <math.h>
 
 /* -------------------------------------------------------------------------- *
  *  Module-static HYPRE objects (persist across time steps)
@@ -40,6 +41,7 @@ static int hypre_n_local;
 static double *hypre_vals   = NULL;  
 static double *hypre_rhs    = NULL;  
 static double *hypre_sol    = NULL;  
+static double *hypre_best   = NULL;  /* missed primary result kept against its fallback */
 static int    *hypre_stencil_indices = NULL; 
 
 /* Mapping: stencil entry → (di,dj,dk) offset */
@@ -133,6 +135,7 @@ void Pressure_hypre_setup(Cart3d_bag *data_bag)
     hypre_vals = (double *)calloc((size_t)7 * hypre_n_local, sizeof(double));
     hypre_rhs  = (double *)calloc((size_t)hypre_n_local, sizeof(double));
     hypre_sol  = (double *)calloc((size_t)hypre_n_local, sizeof(double));
+    hypre_best = (double *)calloc((size_t)hypre_n_local, sizeof(double));
 
     hypre_stencil_indices = (int *)malloc(7 * sizeof(int));
     for (int s = 0; s < 7; s++) hypre_stencil_indices[s] = s;
@@ -371,6 +374,16 @@ int Pressure_solve_hypre(Cart3d_bag *data_bag)
     double final_res = 0.0;
     int method = seq[0];
     int last_hypre_err = 0;
+    /* Lowest residual seen and whether hypre_best holds it.  A fallback that
+     * breaks down (SMG at residual 1 after 1 iteration, S12 p75_f_w2 and the
+     * R1 JCP rerun) must not replace a missed primary that still reduced the
+     * residual (2.5e-4): keeping the worse one stalled the 11 divergence
+     * passes and aborted runs the JCP-era code (no fallback) completed.
+     * final_res is a global norm, so every rank takes the same branch. */
+    double best_res = HUGE_VAL;
+    int best_method = -1;
+    HYPRE_Int best_iters = 0;
+    int best_err = 0;
 
     for (int attempt = 0; attempt < nseq; attempt++) {
         method = seq[attempt];
@@ -447,8 +460,32 @@ int Pressure_solve_hypre(Cart3d_bag *data_bag)
         if (method == M_PFMG) HYPRE_StructPFMGDestroy(precond);
         else                  HYPRE_StructSMGDestroy(precond);
 
-        if (final_res <= tol || attempt + 1 == nseq)   /* NaN fails the test */
+        if (final_res <= tol)                           /* NaN fails the test */
             break;
+        if (attempt + 1 == nseq) {
+            if (best_method >= 0 && !(final_res < best_res)) {   /* NaN: keep best */
+                snprintf(statement, sizeof(statement),
+                         "[HYPRE-CPU] PCG+%s missed tolerance %g at residual %g; keeping the "
+                         "PCG+%s result (residual %g)\n",
+                         method_name[method], tol, final_res,
+                         method_name[best_method], best_res);
+                Display_progress(params, statement);
+                HYPRE_StructVectorSetBoxValues(hypre_x, ilower, iupper, hypre_best);
+                HYPRE_StructVectorAssemble(hypre_x);
+                method = best_method;
+                final_res = best_res;
+                num_iters = best_iters;
+                last_hypre_err = best_err;
+            }
+            break;
+        }
+        if (final_res < best_res) {
+            HYPRE_StructVectorGetBoxValues(hypre_x, ilower, iupper, hypre_best);
+            best_res = final_res;
+            best_method = method;
+            best_iters = num_iters;
+            best_err = hypre_err;
+        }
 
         /* A missed attempt that is redone gets its own line in the s3q
          * format, so parsers that count "PCG+PFMG converged to <res>" lines
@@ -581,6 +618,7 @@ void Pressure_hypre_destroy(void)
     free(hypre_vals);            hypre_vals   = NULL;
     free(hypre_rhs);             hypre_rhs    = NULL;
     free(hypre_sol);             hypre_sol    = NULL;
+    free(hypre_best);            hypre_best   = NULL;
     free(hypre_stencil_indices); hypre_stencil_indices = NULL;
 
     HYPRE_Finalize();
