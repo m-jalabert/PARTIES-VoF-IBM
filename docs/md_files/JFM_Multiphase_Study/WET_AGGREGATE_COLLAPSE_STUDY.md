@@ -2,12 +2,12 @@
 
 Working title: **Capillary cohesion and collapse of a 2D wet granular aggregate: effect of the contact angle**
 
-Last updated: 2026-11-30
+Last updated: 2026-12-02
 
 Method: diffuse-interface (Cahn–Hilliard) immersed-boundary method with continuum capillary forcing, as described in
 `ARTICLE_JCP_2026/article_V2_07212026/mainV2.tex` (Jalabert & Meiburg, JCP 2026).
 
-Code state assessed: `PARTIES/PARTIES/src` at commit `999c5c5e` (the article code, tag `jcp2026-v2`), plus commit `dc49c334` (2D contact model, which implements C4). This study is developed on branch `VoF-MaximeJalabert`. The phase-change project lives on branch `PhaseChange-ECCO` and is not part of this code state.
+Code state assessed: `PARTIES/PARTIES/src` at commit `999c5c5e` (the article code, tag `jcp2026-v2`), plus commit `dc49c334` (2D contact model, which implements C4). This study is developed on branch `VoF-MaximeJalabert`. **Current code: commit `c2d2b282` (2026-12-01, study binary s3u, to be frozen in `bin/`)**. It reproduces both JCP moving-contact-line runs ([S12 report](reports/S12_PRESSURE_LOAD_AND_JCP_REGRESSION_REPORT.md)). The phase-change project lives on branch `PhaseChange-ECCO` and is not part of this code state.
 
 Past article inputs used as templates: `/bigscratch/mjalabert314/2D_TESTS/JCP_Article_Sim_2026`.
 
@@ -16,6 +16,19 @@ Runs, analysis scripts and figures: `/bigscratch/mjalabert314/JFM_WET_AGGREGATE_
 ---
 
 ## 0. Status and progress log
+
+**2 December 2026, evening.** S13 re-analysed the fixed-pair pressure load from the saved fields (no new runs). The "wrong pressure load" is not a load error. A control volume around each disk closes on the recorded reaction within 1–4%, and the load at 40–75° is pressure. Through the diffuse meniscus the pressure has a suction lobe on the gas side. The disks feel the band-integrated jump, which matches σκ within 5% at 70–75°, while the bulk-to-bulk jump is 8–13% high. The lobe and the bulk offset come from a ψ dipole across the band: each meniscus sits in a steady circulation that crosses the interface. What sustains it is not identified. The pair force follows the bridge model at the measured apparent angle on D/h = 150. The coarse-grid excess at 40–60° (+8% at θ_app) is the lobe left uncompensated. The 40° "+12%" jump was a curvature-fit artefact. Near the transition the bias is ≤ 1° of contact angle, so the 70–75° bracket stands (finding 31). [S13](reports/S13_PRESSURE_LOAD_REANALYSIS_REPORT.md)
+
+**2 December 2026.** Commit `c2d2b282` reproduces both JCP runs. The axisymmetric half-sphere is bit-identical to t = 0.2. The planar half-cylinder, with the paper inputs and the solver fallback on, reaches t = 5 with no abort. It agrees to round-off up to t = 3.1 and within 3×10⁻⁶ D in position and 2×10⁻⁵ in velocity to t = 5; F_CCF is within 0.34% and the phase integrals match. With the study settings (`ccf_disk_rim = 1`) the fixes leave every S9–S11 result unchanged. Next: freeze s3u and start the D/h = 100 columns on the user's go. [R2](reports/S12_PRESSURE_LOAD_AND_JCP_REGRESSION_REPORT.md#r2-check-of-the-fixes)
+
+**1 December 2026.** S12 rejected the wall-term fix for the 75° pressure bias. With the wall term removed from both potentials, the bias stays at +11%. With it added to the CSF force, the 75° load is 60% high and 40° gets worse. The bias is kept as a stated limitation (finding 29). A regression of the JCP sinking cylinder on the s3s code (`43e49618`) found three problems:
+- the SMG fallback kept a broken result and aborted the run (t = 3.33, and t = 1.57 with the rim);
+- without `ccf_disk_rim` the CCF is halved in both 2D modes;
+- `ibm_weight_interior` halves the mass of a body cut by a symmetry plane.
+
+The user approved fixes for all three, committed as `c2d2b282` (finding 30). [S12 and R1](reports/S12_PRESSURE_LOAD_AND_JCP_REGRESSION_REPORT.md)
+
+**30 November 2026, evening.** The solver clean-up s3s (s3r without the Galerkin retry, plus `[lsolve]` options) is committed as `43e49618`. It is bit-identical to s3r at its defaults. Fine-grid diagnostics show that the PCG misses are null-space breakdowns: a pinned cell removes all of them, and SMG misses only 0.3% of solves. [Solver clean-up](reports/S12_PRESSURE_LOAD_AND_JCP_REGRESSION_REPORT.md#solver-clean-up-s3s)
 
 **30 November 2026.** The D/h = 100 set is complete: 20°–70° stand to t = 12 and 75° folds (first contact lost at t = 5.29), so the coarse transition lies between 70° and 75°, as in S9. Both D/h = 150 runs stopped on the pressure solver (75° at t = 3.50, 60° at t = 5.68). PCG + PFMG stops above tolerance on 44–54% of fine-grid solves (33–36% in the JCP runs, 0% on D/h = 100), and the projection loop aborted after 11 passes, twice when the last pass had converged. Binary s3r tests convergence first and redoes a failed solve with SMG (384 fallbacks, all converged in 3–4 iterations). Fine runs cancelled at the user's request. Results package for the supervisor: `analysis/figures/S11_results/`. Next: full-column collapses at D/h = 100 with s3r. [S11 status](reports/S11_FOUR_DISK_CORRECTED_REPORT.md#status-on-30-november)
 
@@ -51,7 +64,9 @@ Runs, analysis scripts and figures: `/bigscratch/mjalabert314/JFM_WET_AGGREGATE_
 | S8 | Fixed-pair forces at two surface gaps | At 0.05 D, the 20°/60° pull ratio is 2.34 against 2.25 in the model. The absolute force is 14–18% high. The 20° contour fit gives no measurable intersection angle. | [Pair audit](reports/S8_S9_FINITE_GAP_COLLAPSE_REPORT.md#what-the-fixed-disks-establish) |
 | S9 | Free grains at finite separation, binary s3m | All five pilots completed. The stacks stood at 20°, 40° and 60°. At 75° and dry, they rearranged and were still moving at t = 12. Fixed-pair forces depend on resolution. Dry floor rebound is under investigation. | [Four-disk results](reports/S8_S9_FINITE_GAP_COLLAPSE_REPORT.md#four-disk-outcomes-on-23-november) |
 | S10 | Fixed-pair line and pressure loads, isolated floor rebound | **Done 2026-11-25.** Three accounting errors corrected (storage-plane line sum, line weight, planar momentum coupling). Dry rebound 0.898 at both time steps. The fine-grid excess over equilibrium is a pressure-load resolution error (+0.3%, +5.9% and +14% at 20°, 40° and 75°). | [Force balance](reports/S10_FORCE_BALANCE_REPORT.md) |
-| S11 | Four-disk stacks on s3q (interior-mass fix), all corrections on | Running. The dry drop passed (0.9984 g, rebound 0.897). 70° pair +6.2% on D/h = 100. At t ≈ 5.5, 20° and 40° are at rest and dry spreads as in S9. 60°, 70° and 75° are still in the hold after a core-binding stall on node112. Both D/h = 150 runs need one restart past their walltime. Fine 60° pair queued (564474). | [S11 report](reports/S11_FOUR_DISK_CORRECTED_REPORT.md) |
+| S11 | Four-disk stacks on s3q (interior-mass fix), all corrections on | **Done 2026-11-30.** Dry drop 0.9984 g, rebound 0.897. On D/h = 100, 20°–70° stand to t = 12 and 75° folds (first contact lost at t = 5.29), so the coarse transition lies between 70° and 75°. The 70° pair is +6.2%. Both D/h = 150 runs stopped on the pressure solver and were cancelled. | [S11 report](reports/S11_FOUR_DISK_CORRECTED_REPORT.md) |
+| S12 | Solver clean-up (s3s), CH wall term in the CSF potential (`psi_wall`), JCP regression R1/R2 and fixes (`c2d2b282`) | **Done 2026-12-02.** s3s is bit-identical to s3r at its defaults. `psi_wall` does not remove the 75° bias, so it is reverted and the bias stated as a limitation. R1 found three bugs, fixed in `c2d2b282`. R2: both JCP runs reproduced, no abort. | [S12 report](reports/S12_PRESSURE_LOAD_AND_JCP_REGRESSION_REPORT.md) |
+| S13 | Pressure-load re-analysis of the fixed pairs (saved fields only) | **Done 2026-12-02.** The control volume closes on the recorded reaction. The disks feel the band-integrated pressure, which matches σκ within 5% at 70–75°. The bulk +11% is offset by a suction lobe in the band. The force follows the model at θ_app on D/h = 150. The coarse 40–60° excess is the uncompensated lobe. The transition bias is ≤ 1° | [S13 report](reports/S13_PRESSURE_LOAD_REANALYSIS_REPORT.md) |
 
 **Findings so far (details in the S1 report):**
 
@@ -158,8 +173,31 @@ Runs, analysis scripts and figures: `/bigscratch/mjalabert314/JFM_WET_AGGREGATE_
    - Free-grain S9 inputs use `contact_gap = 0.05`, a separate lubrication floor, corrected contact arms and fresh initial conditions. [Force audit, free-grain checks and queue](reports/S8_S9_FINITE_GAP_COLLAPSE_REPORT.md)
 
 
-27. **The two-disk force error left after S10 is in the pressure load (S10, S11 report).** The storage-plane double count and the flat-wall line weight of ½ cancel to within 1–5% at D/h = 100, so the S9 pilots had nearly the corrected pull. With the corrected line force the totals exceed equilibrium by 15–17% at 20°–60° and 1.5% at 75° on D/h = 100. On D/h = 150 the excess is 0.3%, 5.9% and 14% at 20°, 40° and 75°. At 40° the fine total matches the force implied by the fitted menisci. At 75° grid spacing and interface width each move it by about 0.04. The measured 75° pressure jump stays 10–14% above the curvature value on every grid, so convergence at 75° is not shown. On D/h = 100 the 70° pair gives +6.2%. On D/h = 150 the excess is at most 0.09 W′, about 1° of contact angle near the 60°–75° transition.
+27. **The two-disk force error left after S10 is in the pressure load (S10, S11 report).** The storage-plane double count and the flat-wall line weight of ½ cancel to within 1–5% at D/h = 100, so the S9 pilots had nearly the corrected pull. With the corrected line force the totals exceed equilibrium by 15–17% at 20°–60° and 1.5% at 75° on D/h = 100. On D/h = 150 the excess is 0.3%, 5.9% and 14% at 20°, 40° and 75°. At 40° the fine total matches the force implied by the fitted menisci. At 75° grid spacing and interface width each move it by about 0.04. The measured 75° pressure jump stays 10–14% above the curvature value on every grid, so convergence at 75° is not shown. On D/h = 100 the 70° pair gives +6.2%. On D/h = 150 the excess is at most 0.09 W′, about 1° of contact angle near the 60°–75° transition. *(Revised 2026-12-02 by finding 31: the fine-grid excess is the apparent-angle shortfall, and the coarse 40–60° residual is the band suction lobe. The 40° jump bias was a fit artefact.)*
 28. **The density-weighted interior momentum (S10) made the disks 5% too light (S11 report).** Inside a disk, the mixture density averages 0.878 over its volume fraction because the diffuse rim holds gas. The gravity split still subtracted the full liquid-density volume, and the disk fell at 0.952 g against 0.999 g. The 0.897 rebound was measured with that error. s3q uses the same weighted mass in both terms, and its free fall is 0.9989 g.
+29. **The 75° pressure-jump bias is not the CSF/CH wall-term mismatch (S12 report).** On fixed pairs at D/h = 100 the measured jump is 11.2% above the curvature value.
+    - With the wall term removed from both potentials, it stays at +10.9%.
+    - With the wall term added to the CSF force, the meniscus becomes more wetting and the 75° load is 60% high. At 40° the jump bias rises from 12% to 23%.
+    - The bias appears unchanged from D/h = 100 to 150 (+11.2%, +11.3%), so it comes from the contact-line model, not from resolution or from the IBM transfer.
+    - It is a stated limitation and an uncertainty on the 70°–75° transition. The clip/MCL mass cycle remains an untested cause.
+    - *(Revised 2026-12-02 by finding 31: the +11% is a bulk-to-bulk pressure difference that does not reach the grains. It is not a load error.)*
+30. **Three post-JCP code errors, found by rerunning the JCP sinking cylinder and fixed in `c2d2b282` (S12 report).**
+    - **(a) The s3s fallback discarded a usable solve.** When PFMG missed and the SMG redo broke down, it kept the SMG result and the projection aborted. The fix keeps the lowest-residual attempt.
+    - **(b) The 2D CCF was halved without `ccf_disk_rim`.**
+      - The diffuse kernel's line weight of ½ had been compensated by the storage-plane double count of `jcp2026-v2`. s3n removed the double count, which exposed the ½.
+      - The fix applies line weight 2 in both 2D modes. The JCP axisymmetric runs had the same compensation.
+      - The study runs use the rim kernel (weight 1) and are unaffected.
+    - **(c) `ibm_weight_interior` counts only in-domain mass.** A body on a symmetry plane gets half its mass. The code now refuses that setup; full disks are unaffected.
+    - **Verification (R2).** The JCP axisymmetric half-sphere is bit-identical to t = 0.2. The planar half-cylinder agrees to round-off up to t = 3.1 and within 3×10⁻⁶ to t = 5. All D/h = 100 runs of S11–S12 had zero PFMG misses, so (a) does not change them.
+31. **The grains feel the pressure integrated through the meniscus, not the bulk jump, and the force error near the transition is ≤ 1° of contact angle (S13 report).**
+    - **The momentum balance closes.** On fixed pairs, Σ(−∇p + Kψ∇C)h² over a control volume around a disk reproduces the recorded F_IBM within 1–4%. At 40–75° the load is pressure: the CSF inside the volume is ≤ 0.06, and faces using the MCL-extended ψ carry ≤ 0.004 at 60–75°.
+    - **The pressure through the diffuse band is not a step.** It has a suction lobe on the gas side, 0.5–1.1 below p_G at 75° and 2.4–5.3 below the gas at 40–60°. The band-integrated jump ∫(p − p_G)dy / 2s matches σκ (local apex fit) within −5% to +3% at 70–75°, where the bulk jump is 8–13% high. At 40–60° the bulk jump matches σκ, and the uncompensated lobe adds attraction: 0.43 and 0.36 too negative on D/h = 100, 0.28 and 0.16 on D/h = 150.
+    - **The neck force 2σ − ∫(p − p_G)dy tracks the corrected totals within −2.4% to +4.6%.** The bulk-probe estimate misses by 10–25% at 70–75°.
+    - **The force excess over the model has two parts.** The realised apparent angle sits 0.2–1° below θ at 60–75° and 3.4–4.6° below at 40°. Evaluated at θ_app, the model closes the fine 40° and 75° pairs (0.0%, +0.1%). The coarse 40–70° pairs keep +8.6%, +8.0% and +2.5%, which is the lobe.
+    - **Mechanism.** ψ is not uniform across the band: Kψ is +2.6 to +8.9 on the liquid side and −2.2 to −12.5 on the gas side, against σκ at equilibrium. In the band, advection balances CH diffusion (correlation 0.74–0.88), so each meniscus sits in a steady cross-interface circulation. The spurious currents belong to it. A uniform ψ would give an exact gradient force and no current. The source is not identified.
+      - *Ruled out:* a 75°-only clip/C1-B cycle (the clip↔MCL exchange runs at every θ and C1-B is idle at 75°), a clipped gas tail, ghost ψ at 60–75°, and the liquid inventory.
+    - **The 40° "+12%" jump bias (S10–S12) was a global-fit artefact.** With the local apex fit it is 0.9%.
+    - **Consequence.** The equivalent contact-angle offset is 0.1° (D/h 100) and 1.0° (D/h 150) at 75°, and 0.8° at 70°. The 70–75° bracket stands. Coarse absolute cohesion at 40–60° is about 8% high at θ_app. Quote θ_app with the forces. The θ > 85° extension is untested (convex bridges throughout).
 
 ---
 
@@ -430,6 +468,12 @@ Notes:
 - `Δt = 5×10⁻⁵` is half the capillary limit at D = 1 mm. The adaptive step (`constant_dt = 0`) already includes the capillary constraint `cfl·√((ρ1+ρ2)h³We/4π)` (`Dtime.c`) and is an alternative. At D = 3 mm use `Δt = 1×10⁻⁴`, `Re = 513.6`, `We = 1.21`.
 - Since `dc49c334`, `actm_new_pp_collision` uses `e_dry_particles` for grain–grain contacts (it used `e_dry_wall` before). The two are kept equal here anyway.
 - `output_time_interval = 0.02` is too frequent at this size: a `Data_N.h5` of the production grid is ~450 MB (29 fields) and each output also writes a `Resume_N.h5` (~270 MB). 1000 outputs would be ~0.7 TB per run. See C6 (lighter output) before production.
+- **Production options since S11** (not in the block above; the columns keep them):
+  - `[vof]`: `bridge_area_per_wedge = 0.021`, `bridge_area_wall_factor = 0.6`, `bridge_contact_tol = 0.06`, `region_constraint = 1`, `region_gas = 0`, `region_every = 5`, `ccf_disk_rim = 1`;
+  - `[particle]`: `contact_gap = 0.05`, `mu_r = 0.1`, `ibm_face_reaction = 1`, `ibm_weight_interior = 1`;
+  - `[lsolve]`: defaults (PCG + PFMG with the SMG fallback, `hypre_fallback = 1`).
+
+  Without `ccf_disk_rim = 1` a planar run gets half the line force before `c2d2b282` (finding 30). `ibm_weight_interior = 1` is invalid for a body cut by a symmetry plane; `c2d2b282` aborts on it.
 - `mu_s`/`mu_k` are the code defaults. Whether to use sand-like values (~0.5) is a decision (§8). Hold them fixed across the θ sweep either way.
 - Contact stiffness: the ACTM stiffness floor supports one grain weight at 0.1% R overlap (`GRAV_OVERLAP`). Bottom contacts carry several weights plus the capillary pull (up to ~16 W' per wedge at θ = 30°, §2.2). Overlap grows as `(load/W')^{2/3}`, i.e. ~0.5% D for 30 W'. That is acceptable, but log the maximum overlap.
 
@@ -628,11 +672,21 @@ With the C1-B labelling cut at `C_S ≥ 0.05` (as proposed in §6.4), the channe
 - **Static contact angle only**, with no hysteresis (article conclusion). Bridge rupture on separation depends on the receding angle in reality.
 - **Bridge rupture is diffuse.** The neck pinches when it thins to a few `Cn`, so rupture distance depends on resolution. P-R checks this.
 - **Wedge resolution near contacts.** MCL normals are averaged across the `C_S` ridge between touching grains, and near a no-slip wall the MCL samples row 0. Keep β ≥ 15–20° (§3.2) and log trace failures (V2).
+- **Non-equilibrium diffuse menisci** (finding 31). Each bridge carries a steady cross-interface CH flux, so the bulk pressure difference is not σκ and spurious currents persist. The grain load is the band-integrated pressure. Report forces against the measured apparent angle, and treat the coarse-grid cohesion at 40–60° as about 8% high.
 - **2D ≠ 3D capillary cohesion** (§2.2). The paper should frame results as planar (liquid prisms between parallel rods), not as spheres.
 
 ---
 
 ## 8. Decisions needed
+
+**2026-12-02 (user): re-analyse the pressure load from the saved data before going on** (S13, finding 31). Done: the bias does not threaten the transition. Runs proposed in S13 §6 (90–120° pairs, Pe × 4, MCL/clip off, fine 70° and D/h = 200 at 75°) wait for the user's go, as do the columns.
+
+**2026-12-01 (user): step 1, the code fixes, then the columns on the user's go.**
+- Fix the fallback, the 2D CCF line weight and the half-body guard; verify against the JCP runs; commit under the user's name to m-jalabert. *Done: `c2d2b282`, verified in R2 (finding 30).*
+- The JCP paper runs in `2D_TESTS` are read only.
+- **Next, waiting for the user's go:** full columns at D/h = 100 with s3u and the production options of §4.2.
+
+**2026-11-30 (user): keep the solver clean-up s3s and move on with the 75° pressure bias as a limitation,** after S12 ruled out the wall-term mismatch (finding 29). The `psi_wall` code was reverted. The fine S12 runs were cancelled.
 
 **17 November 2026.** Stop the five queued touching-disk follow-ups and test free four-disk aggregates at a common finite gap. The S7 conclusion is restricted to its observation window and contact model. [Test conditions and status](reports/S8_S9_FINITE_GAP_COLLAPSE_REPORT.md)
 

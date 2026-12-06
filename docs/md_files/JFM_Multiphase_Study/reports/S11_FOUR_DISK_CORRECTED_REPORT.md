@@ -198,3 +198,12 @@ The Galerkin PFMG stopped at the identical residual every time, so the non-Galer
 - The fine 75° stack had followed the coarse path to t = 3.50, 11% slower. Its fold is not confirmed on D/h = 150.
 
 **Results package:** `/bigscratch/mjalabert314/JFM_WET_AGGREGATE_STUDY/analysis/figures/S11_results/` (README, five figures, CSV tables). Script: `analysis/scripts/analyze_S11_results.py`.
+
+## Closed on 1 December
+
+S11 is closed. The D/h = 100 set stands as reported on 30 November. None of its runs had a PFMG miss, so neither the s3s solver clean-up nor the fallback fix of `c2d2b282` touches it.
+- **s3r became s3s** (commit `43e49618`) without the Galerkin step. It is bitwise identical to s3r over the fine 60° fallback window.
+- **The 75° pressure-jump bias of ~11% was tested in S12** (CH wall term in the CSF potential) and kept as a limitation.
+- **A JCP regression** then found and fixed an abort in the s3s fallback, which had kept a broken SMG result over a better PFMG one.
+
+Details: [S12 report](S12_PRESSURE_LOAD_AND_JCP_REGRESSION_REPORT.md).
