@@ -137,6 +137,7 @@ CFG(vof, region_min_cells, 20, atoi)     // C1-B: regions smaller than this are 
 CFG(vof, region_log, 0, atoi)            // C1-B: write regions.dat every N steps (0: off)
 CFG(vof, region_conserve, 0, atoi)       // C1-B: 0 off; 1 erases liquid bodies below region_min_cells that touch no rim and liquid born without ancestors; the gas left is credited to the owning gas region
 CFG(vof, region_gas, 1, atoi)            // C1-B: 1 corrects gas pockets too (as before); 0 corrects liquid bodies only, gas pockets take the remaining pore area
+CFG(vof, rim_cycle_off_after, -1.0, atof) // S13 test: for time > this, no per-stage clip and no MCL projection/admissibility clip (properties use a clamped C_L); < 0: never
 CFG(vof, fresh_cell, 0, atoi)            // 1: cells the diffuse solid has just left (C_S below 0.05) take the liquid share of their fluid neighbours instead of the MCL extension
 CFG(vof, ccf_disk_rim, 0, atoi)       // Experimental planar disk contact-line quadrature
 CFG(vof, csf_solid_cutoff, 0.05, atof)   // no CSF on faces whose face-averaged C_S exceeds this (article: 0.05)

@@ -500,6 +500,7 @@ struct parameters {
 	int    region_log;            // C1-B: write regions.dat every N steps (0: off)
 	int    region_conserve;       // C1-B: 1 erases droplets (small, off the rims) and liquid born without ancestors
 	int    region_gas;            // C1-B: 1 corrects gas regions too, 0 liquid bodies only
+	double rim_cycle_off_after;   // S13 test: for time > this, skip the per-stage clip and the MCL projection (< 0: never)
 	int    fresh_cell;            // 1: cells the solid has just left take the liquid share of their fluid neighbours
 	int ccf_disk_rim;             // Use conditional saturation and a delta at the planar disk radius
 	double csf_solid_cutoff;      // no CSF on faces whose C_S exceeds this (article value 0.05)

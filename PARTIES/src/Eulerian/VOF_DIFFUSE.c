@@ -65,6 +65,18 @@ static int diffuse_restore_mass_active(const Parameters *params, double time)
     return time < params->mass_restore_until;
 #endif
 }
+/*
+ * S13 test switch [vof] rim_cycle_off_after: for time > the given value the
+ * per-stage clip to [0, 1 - C_S] and the once-per-step MCL projection (with
+ * its admissibility clip) are skipped, so no step edits C_L except the CH
+ * solve (and C1-B if it is on).  Default -1: never, bitwise as before.
+ */
+static int diffuse_rim_cycle_off(const Parameters *params)
+{
+    return params->rim_cycle_off_after >= 0.0 &&
+           params->time > params->rim_cycle_off_after;
+}
+
 #if defined(VOF_IBM) && defined(LAG_PARTICLE_RESOLVED)
 
 typedef struct {
@@ -901,7 +913,8 @@ void VOF_DIFFUSE_compute_C_S(Cart3d_bag *db)
     }
 #undef CS_PREV
 
-    diffuse_bound_liquid_fraction(db);
+    if (!diffuse_rim_cycle_off(params))
+        diffuse_bound_liquid_fraction(db);
     VOF_DIFFUSE_set_boundary_values(vof->C_L, db);
     VOF_DIFFUSE_update_phase_cache(db);
     VOF_DIFFUSE_set_boundary_values(vof->C_G, db);
@@ -1517,7 +1530,9 @@ void VOF_DIFFUSE_step(Cart3d_bag *db)
         m_all = m_new;
     }
 
-    diffuse_bound_liquid_fraction(db);
+    const int rim_off = diffuse_rim_cycle_off(params);
+    if (!rim_off)
+        diffuse_bound_liquid_fraction(db);
     VOF_DIFFUSE_set_boundary_values(vof->C_L, db);
     VOF_DIFFUSE_update_phase_cache(db);
     if (track_mass) {
@@ -1543,6 +1558,7 @@ void VOF_DIFFUSE_step(Cart3d_bag *db)
 
 
     #ifdef VOF_IBM
+      if (!rim_off) {
         /* Pi_theta: characteristic MCL projection, also once per dt */
         VOF_DIFFUSE_apply_contact_angle(db);
         VOF_DIFFUSE_set_boundary_values(vof->C_L, db);
@@ -1557,6 +1573,7 @@ void VOF_DIFFUSE_step(Cart3d_bag *db)
             diffuse_mcl_cum += m_new - m_all;
             m_all = m_new;
         }
+      }
     #endif
 
         if (restore) {
@@ -1714,6 +1731,7 @@ void VOF_DIFFUSE_update_density_viscosity(Cart3d_bag *db)
     const double mu_g  = params->mu2  / params->mu1;
     const double rho_s = 1.0;
     const double mu_s  = 1.0;
+    const int rim_off  = diffuse_rim_cycle_off(params);
 
     
 
@@ -1723,8 +1741,16 @@ void VOF_DIFFUSE_update_density_viscosity(Cart3d_bag *db)
 
 
 
-                vof->rho[k][j][i] = vof->C_L[k][j][i] + rho_s * vof->C_S[k][j][i] + rho_g * vof->C_G[k][j][i];
-                vof->mu[k][j][i]  = vof->C_L[k][j][i] + mu_s  * vof->C_S[k][j][i] + mu_g  * vof->C_G[k][j][i];
+                double cl = vof->C_L[k][j][i];
+                if (rim_off) {
+                    /* unclipped C_L: keep rho, mu positive without editing C_L */
+                    double cl_max = 1.0 - vof->C_S[k][j][i];
+                    if (cl_max < 0.0) cl_max = 0.0;
+                    if (cl > cl_max) cl = cl_max;
+                    if (cl < 0.0) cl = 0.0;
+                }
+                vof->rho[k][j][i] = cl + rho_s * vof->C_S[k][j][i] + rho_g * vof->C_G[k][j][i];
+                vof->mu[k][j][i]  = cl + mu_s  * vof->C_S[k][j][i] + mu_g  * vof->C_G[k][j][i];
             }
         }
     }
