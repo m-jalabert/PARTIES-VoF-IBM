@@ -2,7 +2,7 @@
 
 **Plan:** `docs/md_files/NASA-JPL/JFM_P1b_CAMPAIGN_PLAN.md` §7 (step 0) and
 §6.2–6.4. **Inputs:** the archived cut24 run (`run_cut24_21795499`) and
-`build_v6`. **State:** P1, the plan is presented and awaits approval.
+`build_v6`. **State:** P4, the smoke run 22581243 is queued (see State at the end).
 
 ## Goal
 
@@ -99,4 +99,22 @@ runs.csv, the check scripts).
 
 ## State
 
-- 2026-12-06: plan written; waiting for the user's approval.
+- 2026-12-06: plan written and approved by the user.
+- 2026-12-06: **C2 PASS.** `build_jfm_v6` was copied to project space;
+  `parties` sha256 = `ea6dd098…5e6b`.
+- 2026-12-06: **C1 PASS** (`scripts/check_decks.py`). The default deck is
+  key-for-key text-identical to cut24's, recomputed physics included. The
+  strip deck equals strip24c's. `p_mobile`, `p_fixed`, `stop` and
+  `Boundary.scenario.h` are byte-identical. **C6 PASS**: H075, C12, D030,
+  FU100 and S140 are within 0.5% of plan §2, and only the expected keys
+  change.
+- 2026-12-06: **C5 PASS** (dry run on the login node). A second start with
+  the same job id is refused by `mkdir`; `flock` refuses a concurrent start;
+  no `rm -rf`.
+- 2026-12-06 21:24 UTC: smoke run `R0smoke_n24` submitted as **22581243**
+  (wholenode, 5 nodes, 640 ranks, 1 h wall). The cap is 640 SU rather than
+  the planned 430: the watchdog stops a run 20 min before the wall limit, so
+  a 40 min limit could have cut it short. Expected use ≈ 140 SU.
+- **Next:** finish `jfm_health.py`, `registry.py` and the templates. When
+  22581243 ends: C3 (`h5diff` against cut24), C4 (health on the smoke run,
+  cut24 and cut32), then REPORT.md.

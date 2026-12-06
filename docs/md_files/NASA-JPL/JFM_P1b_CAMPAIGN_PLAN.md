@@ -776,7 +776,7 @@ Each sub-step edits **only its own row**. States: `planned`, `plan-approved`,
 
 | Sub-step | State | Date | Report | Note |
 |---|---|---|---|---|
-| 0a | planned | | | |
+| 0a | running | 2026-12-06 | | Smoke run 22581243 queued; C1, C2, C5, C6 PASS |
 | 0b | planned | | | |
 | 0c | planned | | | |
 | 0d | planned | | | Waits for the Granite set-up (§6.8) |
