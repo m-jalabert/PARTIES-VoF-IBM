@@ -1,0 +1,80 @@
+{
+  "files": {
+    "Data_0.h5": {
+      "identical": true,
+      "h5diff_exit": 0,
+      "same_dataset_names": true
+    },
+    "Data_1.h5": {
+      "identical": true,
+      "h5diff_exit": 0,
+      "same_dataset_names": true
+    },
+    "Data_2.h5": {
+      "identical": true,
+      "h5diff_exit": 0,
+      "same_dataset_names": true
+    },
+    "Data_3.h5": {
+      "identical": true,
+      "h5diff_exit": 0,
+      "same_dataset_names": true
+    },
+    "Data_4.h5": {
+      "identical": true,
+      "h5diff_exit": 0,
+      "same_dataset_names": true
+    },
+    "Data_5.h5": {
+      "identical": true,
+      "h5diff_exit": 0,
+      "same_dataset_names": true
+    },
+    "Particle_0.h5": {
+      "identical": true,
+      "h5diff_exit": 0,
+      "same_dataset_names": true
+    },
+    "Particle_1.h5": {
+      "identical": true,
+      "h5diff_exit": 0,
+      "same_dataset_names": true
+    },
+    "Particle_2.h5": {
+      "identical": true,
+      "h5diff_exit": 0,
+      "same_dataset_names": true
+    },
+    "Particle_3.h5": {
+      "identical": true,
+      "h5diff_exit": 0,
+      "same_dataset_names": true
+    },
+    "Particle_4.h5": {
+      "identical": true,
+      "h5diff_exit": 0,
+      "same_dataset_names": true
+    },
+    "Particle_5.h5": {
+      "identical": true,
+      "h5diff_exit": 0,
+      "same_dataset_names": true
+    }
+  },
+  "mobile": {
+    "rows": 131,
+    "identical": true,
+    "first_differing_row": null,
+    "last_time": "0.5040126965"
+  },
+  "profiles": {
+    "rows_compared": 7392,
+    "header_equal": true,
+    "identical": true,
+    "first_differing_row": null
+  },
+  "C3": {
+    "passed": true,
+    "only_last_output_differs": false
+  }
+}

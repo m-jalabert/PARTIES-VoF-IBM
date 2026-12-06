@@ -2,7 +2,7 @@
 
 **Plan:** `docs/md_files/NASA-JPL/JFM_P1b_CAMPAIGN_PLAN.md` §7 (step 0) and
 §6.2–6.4. **Inputs:** the archived cut24 run (`run_cut24_21795499`) and
-`build_v6`. **State:** P4, the smoke run 22581243 is queued (see State at the end).
+`build_v6`. **State:** P7, REPORT.md written; awaiting the user's review.
 
 ## Goal
 
@@ -118,3 +118,10 @@ runs.csv, the check scripts).
 - **Next:** finish `jfm_health.py`, `registry.py` and the templates. When
   22581243 ends: C3 (`h5diff` against cut24), C4 (health on the smoke run,
   cut24 and cut32), then REPORT.md.
+- 2026-12-07: smoke run 22581243 COMPLETED (16 min, 171 SU). **C3 PASS**:
+  every Data/Particle file from t* = 0 to 0.5 is bit-identical to cut24, and
+  so are `mobile.dat` and the profiles. **C4 PASS**: smoke run, cut24, cut32
+  and strip24c. All six criteria pass. REPORT.md and ledger.json written.
+- **Next:** the user reviews REPORT.md. Then: commit (P8), status `done`,
+  delete the smoke run's scratch directory (with confirmation). Next
+  sub-step: 0b.

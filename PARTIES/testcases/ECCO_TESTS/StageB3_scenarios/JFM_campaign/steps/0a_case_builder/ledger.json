@@ -1,0 +1,72 @@
+{
+  "infra.build_jfm_v6.sha256": {
+    "value": "ea6dd0980620d7686e44375c4df00f29d5ca960d5eaed51236ee0c523b2e5e6b",
+    "unit": "",
+    "definition": "sha256 of the frozen solver binary used by every campaign run (= cut24's)",
+    "source": "build_jfm_v6/SHA256SUMS",
+    "substep": "0a"
+  },
+  "infra.smoke.su_used": {
+    "value": 171,
+    "unit": "SU",
+    "definition": "R0smoke_n24, 5 wholenode nodes, 16 min, t*=0.5 incl. start-up and 6 outputs",
+    "source": "sacct 22581243",
+    "substep": "0a"
+  },
+  "infra.cost.su_per_mcell_per_tstar.cut24": {
+    "value": 14.2,
+    "unit": "SU/(Mcell t*)",
+    "definition": "cut24 production: 2294 SU / 19.46 Mcells / 8.3 t*; basis of jfm_case.py cost estimates",
+    "source": "sacct 21795499",
+    "substep": "0a"
+  },
+  "infra.cost.su_per_mcell_per_tstar.smoke": {
+    "value": 17.6,
+    "unit": "SU/(Mcell t*)",
+    "definition": "smoke run, includes start-up and output overhead over a short window (not a production rate)",
+    "source": "sacct 22581243",
+    "substep": "0a"
+  },
+  "health.cut24.meltwater_budget_rel": {
+    "value": 1.5e-05,
+    "unit": "",
+    "definition": "max |d(tracer_fluid)/d(ice loss) - 1| once ice loss > 1e-3 d^3",
+    "source": "results/health (cut24)",
+    "substep": "0a"
+  },
+  "health.cut32.meltwater_budget_rel": {
+    "value": 2.57e-05,
+    "unit": "",
+    "definition": "as above, cut32",
+    "source": "results/health (cut32)",
+    "substep": "0a"
+  },
+  "health.cut24.salt_drift_rel": {
+    "value": 2.16e-07,
+    "unit": "",
+    "definition": "max |sum salt_inventory / initial - 1|",
+    "source": "results/health (cut24)",
+    "substep": "0a"
+  },
+  "health.cut32.salt_drift_rel": {
+    "value": 1.22e-07,
+    "unit": "",
+    "definition": "as above, cut32",
+    "source": "results/health (cut32)",
+    "substep": "0a"
+  },
+  "health.cut24.closed_content_gv_last": {
+    "value": 9.6e-16,
+    "unit": "grain volumes",
+    "definition": "tracer in closed cut cells at the last output",
+    "source": "results/health (cut24)",
+    "substep": "0a"
+  },
+  "health.cut32.closed_content_gv_last": {
+    "value": 1.05e-15,
+    "unit": "grain volumes",
+    "definition": "as above, cut32",
+    "source": "results/health (cut32)",
+    "substep": "0a"
+  }
+}

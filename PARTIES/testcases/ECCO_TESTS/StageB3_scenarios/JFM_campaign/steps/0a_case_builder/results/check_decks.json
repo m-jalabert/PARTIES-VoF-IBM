@@ -1,0 +1,104 @@
+{
+  "C1": {
+    "passed": true,
+    "identical_keys": 130,
+    "numerically_equal_keys": {},
+    "differing_keys": {},
+    "strip_identical_keys": 130,
+    "strip_numerically_equal": {},
+    "strip_differing": {},
+    "files_byte_identical": {
+      "p_mobile.inp": true,
+      "p_fixed.inp": true,
+      "stop.inp": true,
+      "Boundary.scenario.h": true
+    },
+    "builder_line": "R0check_n24: N=[192, 528, 192] t_end=8.3 SU~2294 raw~556 GB | Ga=6.17 Re_p=1.73 dS/d=3.23 Pe_S=56.8 Ri_L=0.271",
+    "d16_t_end_default": 9.14
+  },
+  "C6": {
+    "passed": true,
+    "cases": {
+      "H075_n24": {
+        "passed": true,
+        "rel_errors": {
+          "Ga": 0.0005539270571089938,
+          "Re_p": 0.0018734340516799453,
+          "w_s_over_Uref": 0.002017520960381214,
+          "delta_S_over_d": 0.001298312194147666,
+          "Ri_L": 0.0042753438916174336
+        },
+        "changed_keys": [
+          "time_max"
+        ],
+        "unexpected_keys": [],
+        "line": "H075_n24: N=[192, 528, 192] t_end=8.92 SU~2465 raw~596 GB | Ga=6.17 Re_p=1.73 dS/d=3.23 Pe_S=56.8 Ri_L=0.271"
+      },
+      "C12_n24": {
+        "passed": true,
+        "rel_errors": {
+          "Ga": 0.0005539270571089938,
+          "Re_p": 0.0018734340516799453,
+          "delta_S_over_d": 0.001298312194147666,
+          "Ri_L": 0.0042753438916174336
+        },
+        "changed_keys": [
+          "NXM",
+          "NZM",
+          "time_max",
+          "xmax",
+          "zmax"
+        ],
+        "unexpected_keys": [],
+        "line": "C12_n24: N=[288, 528, 288] t_end=9.14 SU~5684 raw~1371 GB | Ga=6.17 Re_p=1.73 dS/d=3.23 Pe_S=56.8 Ri_L=0.271"
+      },
+      "D030_n24": {
+        "passed": true,
+        "rel_errors": {
+          "Ga": 0.002542921584167024,
+          "Re_p": 0.0005638428005760865,
+          "w_s_over_Uref": 0.0005454127179096435,
+          "delta_S_over_d": 0.00025006251562920134,
+          "Ri_L": 0.004861328867765802
+        },
+        "changed_keys": [
+          "Pe",
+          "Re",
+          "sublayer_ell_S",
+          "sublayer_ell_T",
+          "time_max"
+        ],
+        "unexpected_keys": [],
+        "line": "D030_n24: N=[192, 528, 192] t_end=6.15 SU~2065 raw~417 GB | Ga=11.3 Re_p=4.92 dS/d=2.15 Pe_S=104 Ri_L=0.0756"
+      },
+      "FU100_n24": {
+        "passed": true,
+        "rel_errors": {
+          "Ga": 0.0005539270571089938,
+          "delta_S_over_d": 0.0018032458425163433,
+          "Ri_L": 0.0042753438916174336
+        },
+        "changed_keys": [
+          "sublayer_ell_S",
+          "sublayer_ell_T",
+          "time_max"
+        ],
+        "unexpected_keys": [],
+        "line": "FU100_n24: N=[192, 528, 192] t_end=9.14 SU~2526 raw~609 GB | Ga=6.17 Re_p=1.73 dS/d=1.61 Pe_S=56.8 Ri_L=0.136"
+      },
+      "S140_n24": {
+        "passed": true,
+        "rel_errors": {
+          "Ga": 0.0005539270571089938,
+          "Pe_S": 0.00016574979326611228
+        },
+        "changed_keys": [
+          "Pe",
+          "time_max"
+        ],
+        "unexpected_keys": [],
+        "line": "S140_n24: N=[192, 528, 192] t_end=9.14 SU~2526 raw~609 GB | Ga=6.17 Re_p=1.73 dS/d=3.23 Pe_S=114 Ri_L=0.271"
+      }
+    }
+  }
+}

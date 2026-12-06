@@ -776,7 +776,7 @@ Each sub-step edits **only its own row**. States: `planned`, `plan-approved`,
 
 | Sub-step | State | Date | Report | Note |
 |---|---|---|---|---|
-| 0a | running | 2026-12-06 | | Smoke run 22581243 queued; C1, C2, C5, C6 PASS |
+| 0a | review | 2026-12-07 | [REPORT](../../../PARTIES/testcases/ECCO_TESTS/StageB3_scenarios/JFM_campaign/steps/0a_case_builder/REPORT.md) | All 6 criteria PASS; smoke bit-identical to cut24 (171 SU) |
 | 0b | planned | | | |
 | 0c | planned | | | |
 | 0d | planned | | | Waits for the Granite set-up (§6.8) |

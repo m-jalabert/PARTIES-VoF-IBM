@@ -1,0 +1,62 @@
+{
+  "run": "/anvil/projects/x-phy250167/NASA-JPL/ECCO_StageB3/P1_Attempts/P1b_shelf/run_strip24c_21795501",
+  "verdict": "PASS",
+  "checks": {
+    "H1_complete": {
+      "status": "PASS",
+      "t_last": 8.309012696469331,
+      "time_max": 8.3
+    },
+    "H2_finite": {
+      "status": "PASS",
+      "profiles": true,
+      "mobile": true
+    },
+    "H3_liquid_tracer": {
+      "status": "PASS",
+      "min_mean_tracer": -4.909915789619136e-08
+    },
+    "H4_salt_drift": {
+      "status": "PASS",
+      "max_rel_drift": 6.635471427873796e-08
+    },
+    "H5_meltwater_budget": {
+      "status": "PASS",
+      "note": "ice loss below 1e-3 d^3: not scored",
+      "ice_loss_end_d3": 7.842423696565598e-05,
+      "tracer_gain_end_d3": 7.842500519238127e-05
+    },
+    "H6_timestep": {
+      "status": "PASS",
+      "dt_min_after_0p5": 0.005,
+      "max_dt": 0.005,
+      "steps": 1690
+    },
+    "H7_grain": {
+      "status": "PASS",
+      "note": "no grain (control)"
+    },
+    "H8_rigid_ice": {
+      "status": "PASS",
+      "max_ice_row_v": 0.0,
+      "note": "no grain: absolute value reported"
+    },
+    "H9_cutcell_projection": {
+      "status": "PASS",
+      "max_rel": 0.0,
+      "max_iterations": 0,
+      "lines": 1691
+    },
+    "H10_closed_content": {
+      "status": "SKIPPED",
+      "note": "closed=last, frames=5"
+    },
+    "H11_su": {
+      "status": "INFO",
+      "state": "COMPLETED",
+      "elapsed_h": 0.014166666666666666,
+      "su_used": 0.1,
+      "partition": "shared"
+    }
+  }
+}
