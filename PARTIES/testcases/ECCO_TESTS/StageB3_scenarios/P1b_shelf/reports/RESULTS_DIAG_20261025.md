@@ -1196,6 +1196,19 @@ pass.
   net melt 0.1839 / 0.1864 (strips 0.1807 / 0.1833); tracer minimum
   −7.7 × 10⁻⁸.
 
+**User decision (November 3): the cut-cell pair is accepted.** Transport and
+settling are taken as converged at 24/d vs 32/d. The flux miss is recorded as a
+limitation: near-grain salt and tracer fluxes on the trailing side are
+resolution-limited by about 8% at 24/d, so near-grain flux profiles quote the
+32/d run. Wake fluxes are converged. No re-scoring under a new rule was done.
+The study now waits for new allocation; the balance is 10,136 SU.
+
+**Visuals (November 3).** `media/cut_pair_24_32/` holds the 2D and 3D movies of
+the pair (matched by grain depth, each run minus its own strip), a pair summary
+figure and a dev6/dev7 validation figure. They are made by
+`scripts/make_cut_pair_videos.py` and `scripts/make_cut_pair_figures.py`, with
+provenance.
+
 ## 7. What this changes in the study
 
 - **Re-measured at 24/d (October 26).** With an empty, sealed grain, the
@@ -1223,3 +1236,6 @@ pass.
     grain's trailing boundary layer at grain depths 8–12 d. The wake fluxes
     converge to ≤ 2.6%.
   - **Retired.** The rim-capture artifacts and the October deep-trail numbers.
+  - **Accepted by the user (November 3)** with the near-grain flux limitation
+    (quote 32/d for near-grain flux profiles). Visuals are in
+    `media/cut_pair_24_32/`. Next steps wait for new allocation.

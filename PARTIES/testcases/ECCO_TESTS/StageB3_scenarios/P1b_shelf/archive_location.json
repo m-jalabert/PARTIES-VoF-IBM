@@ -1,0 +1,14 @@
+{
+  "project_root": "/anvil/projects/x-phy250167/NASA-JPL/ECCO_StageB3/P1_Attempts/P1b_shelf",
+  "original_scratch_root": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf",
+  "raw_verification_manifest": "/anvil/projects/x-phy250167/NASA-JPL/ECCO_StageB3/P1_Attempts/P1b_shelf/archive_control/verified_manifest.json",
+  "source_files_removed": false,
+  "run_directories": {
+    "24": "/anvil/projects/x-phy250167/NASA-JPL/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499",
+    "32": "/anvil/projects/x-phy250167/NASA-JPL/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500"
+  },
+  "control_directories": {
+    "24": "/anvil/projects/x-phy250167/NASA-JPL/ECCO_StageB3/P1_Attempts/P1b_shelf/run_strip24c_21795501",
+    "32": "/anvil/projects/x-phy250167/NASA-JPL/ECCO_StageB3/P1_Attempts/P1b_shelf/run_strip32c_21795502"
+  }
+}

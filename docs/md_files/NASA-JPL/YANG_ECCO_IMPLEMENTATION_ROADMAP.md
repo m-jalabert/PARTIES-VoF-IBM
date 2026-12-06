@@ -117,7 +117,11 @@
 >   - **Standing numbers:** peak meltwater below 4/8/12 d is 0.97/0.21/0.017
 >     grain volumes.
 >
->   How to treat the flux miss is the user's decision. The pair rerun (about 10.9k SU) is likely after the
+>   **2026-11-03: user decision — results accepted.** Transport and settling
+>   are taken as converged. Near-grain trailing-side salt and tracer fluxes are
+>   recorded as resolution-limited by about 8% at 24/d; quote 32/d for them.
+>   Movies and figures are in `P1b_shelf/media/cut_pair_24_32/`. **The study
+>   now waits for new allocation** (balance 10,136 SU). The pair rerun (about 10.9k SU) is likely after the
 >   downtime. **Anvil is down 2026-11-06 23:59 to 11-13.**
 >
 > [RESULTS_DIAG_20261025.md](../../../PARTIES/testcases/ECCO_TESTS/StageB3_scenarios/P1b_shelf/reports/RESULTS_DIAG_20261025.md) §6.
@@ -4241,6 +4245,12 @@ results are in `StageB3_scenarios/P1b_shelf/reports/RESULTS_20977443.md`.
       salt-inventory drift. The cells centred inside R hold real fluid only
       (0.009 grain volumes). Meltwater below 4/8/12 d: 0.97/0.21/0.017 grain
       volumes.
+  - **2026-11-03: accepted by the user** with the near-grain flux limitation
+    (32/d for near-grain flux profiles; wake fluxes converged).
+    - **Visuals.** 2D/3D movies, a pair summary figure and a dev6/dev7
+      validation figure (`media/cut_pair_24_32/`; scripts
+      `make_cut_pair_videos.py` and `make_cut_pair_figures.py`).
+    - **Next.** Wait for new allocation (balance 10,136 SU).
 
 **Follow-up decision, 2026-10-25 (historical):**
 - On the user's instruction to move forward, the October 5/6 data were

@@ -1,7 +1,10 @@
 # Videos and presentation figures
 
-The [latest paired Yang comparison](yang_refinement_24_32/README.md) contains new dark-background
-2D and 3D movies, graphs, still images, saved Python and validation.
+The [cut-cell 24/32 pair](cut_pair_24_32/README.md) (November 2026, tracer and salt on exact cut cells)
+is the latest: 2D and 3D movies, a pair summary figure, the dev6/dev7 validation figure, stills and provenance.
+
+The [repaired Yang 24/32 comparison](yang_refinement_24_32/README.md) (October 6) contains the earlier
+dark-background 2D and 3D movies, graphs, still images, saved Python and validation.
 
 Earlier material is retained in `archive/`:
 

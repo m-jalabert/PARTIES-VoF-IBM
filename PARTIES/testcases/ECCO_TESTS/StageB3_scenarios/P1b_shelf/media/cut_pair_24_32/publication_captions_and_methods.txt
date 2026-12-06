@@ -1,0 +1,74 @@
+PUBLICATION CURVES: cut24 / cut32 (build_v6)
+
+Reproduce: python plot_publication_curves.py
+Refresh from archived CSVs: python plot_publication_curves.py --refresh
+Only numpy and matplotlib are required. The NPZ cache contains the original
+profile arrays, mobile.dat trajectories, source hashes, and input decks.
+PNG: 400 dpi, white background. PDF: vector curves with embedded TrueType fonts.
+Blue solid: 24 cells/d. Orange dashed: 32 cells/d. Dotted: no-grain control.
+Both resolutions end at exactly t*=8.3 (227.270624 ms), using interpolation.
+
+FIGURE 01. ICE MELTING
+Net ice loss = V_I(0)-V_I(t), with V_I from the solver's ice_volume diagnostic.
+Each control is scaled by grain-box area/control area before subtraction.
+Equivalent retreat = ice-volume loss / horizontal area, converted to length.
+This is a domain-average equivalent thickness, not a local interface displacement.
+Melt speeds are finite differences over ten equal 22.727-ms intervals; no smoothing.
+Enhancement = 100*(grain loss-control loss)/control loss; t*<0.1 omitted to avoid
+division by a near-zero cumulative loss. Ice loss is a net diagnostic of the
+phase-field solution, not an independently integrated melt-source budget.
+
+FIGURE 02. MELTWATER TRANSPORT
+M_D/V_g = sum_{20-y>D}[alpha*c*DV - area_scale*(control c*DV)]/V_g.
+Use tracer_fluid_integral: the solver's cut-cell inventory (with its 1e-10 capacity
+floor), NOT tracer_integral and NOT a C_S-centre mask. V_g=pi/6 in d^3 units.
+Each grain run is first compared with its control at equal time. The two resulting
+curves are compared at equal grain depth, Dp/d from 2 to the common final depth.
+Whole rows are selected by their cell-centre depth, matching the campaign scorer.
+No initial offset is removed: the grain's initial displacement of tracer remains
+part of the diagnostic. These are excess inventories present below a plane, not
+cumulative one-way fluxes. Peaks at different depths occur at different times.
+Panel (f) is the final row excess divided by row thickness, so it is independent
+of the number of vertical grid rows. Negative values denote local depletion.
+
+FIGURE 03. ADVECTIVE MIXING / REDISTRIBUTION
+F_q = <v q>_L - <v>_L<q>_L, for q=s,c_mw. Positive v points upward.
+The saved averages use C_L*DV outside C_S>=0.05, exactly as in ECCO_write_profiles;
+this weighting differs from the exact alpha inventory used in Figure 02.
+The plotted flux is an advective covariance, not total advective-plus-diffusive
+flux, scalar dissipation, or an irreversible mixing efficiency. It includes
+coherent grain-driven transport and must not be called a turbulent flux alone.
+Profiles are interpolated in time to Dp=4,8,12d separately for each resolution.
+Shading marks the grain's vertical extent. The wake lies at positive y-y_p.
+Differences use the campaign y-window (20-y>2 and y>3.5), normalized by the larger
+profile peak after interpolating 24/d to the 32/d vertical grid.
+
+FIGURE 04. STRATIFICATION
+Liquid-weighted mean salinity and temperature, using the same weighting as Figure
+03. Top panels show initial and final 32/d profiles and its final control.
+Bottom panels compare grain minus matched control at common t*=8.3 for both grids.
+The ice band (depth<0.3d) is excluded. Temperature uses T=T_b+DeltaT*theta;
+salinity uses S=34.85*s g/kg. These anomalies quantify redistribution, not an
+independent estimate of irreversible mixing.
+
+FIGURE 05. SETTLING AND VISCOUS DISSIPATION
+Downward speed=-v_p*U0; depth=(20-y_p)*d. Dissipation is the saved liquid-weighted
+integral E=int (2/Re) S_ij*S_ij C_L dV outside sediment support. It is normalized
+by V_g and integrated in nondimensional time using the trapezoidal rule.
+This is a fluid kinetic-energy dissipation diagnostic, not scalar mixing or the
+total coupled fluid/particle/ice energy budget. Control values are exported to CSV.
+
+FIGURE 06. CONSERVATION AND RESOLUTION
+Salt inventory uses alpha*(f+delta)*s with the solver's capacity floor. Drift is
+measured relative to each run's own initial inventory. Refinement is a combined
+grid/timestep/interface-width comparison, not an asymptotic convergence proof.
+The 5% local-flux screen remains failed (~8.1%); better integrated agreement must
+not be used to claim that local fluxes are resolved to 5%. The local-flux score
+includes T, s and c_mw at grain depths 4,8,12,16d, following the campaign scorer.
+
+INTERPRETIVE LIMITS
+The initial tracer includes pre-existing freshwater in the prescribed sublayer;
+transported meltwater is not all newly melted during this simulation. Sc=70 uses
+enhanced salt diffusivity. No imposed shear is present. The domain is periodic
+horizontally, and this pair supplies no box-size study. Simulations end before
+bottom contact. No new simulations or source-code changes were made.

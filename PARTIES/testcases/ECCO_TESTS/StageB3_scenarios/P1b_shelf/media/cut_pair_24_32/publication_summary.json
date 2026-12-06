@@ -1,0 +1,97 @@
+{
+  "end_time_star": 8.3,
+  "end_time_ms": 227.27062415073425,
+  "melting": {
+    "24": {
+      "net_ice_loss_d3": 0.18369686013497244,
+      "control_loss_d3": 0.18048965987095045,
+      "additional_loss_d3": 0.003207200264021992,
+      "additional_loss_grain_volumes": 0.006125301306056783,
+      "enhancement_percent": 1.776944045611882,
+      "equivalent_retreat_um": 0.574052687921789,
+      "additional_retreat_nm": 10.022500825068725,
+      "interval_mean_rate_first_um_s": 2.1617087722363397,
+      "interval_mean_rate_last_um_s": 2.58963567381616
+    },
+    "32": {
+      "net_ice_loss_d3": 0.18632236970333338,
+      "control_loss_d3": 0.18318242109100424,
+      "additional_loss_d3": 0.0031399486123291354,
+      "additional_loss_grain_volumes": 0.005996860112480632,
+      "enhancement_percent": 1.714110226094906,
+      "equivalent_retreat_um": 0.5822574053229168,
+      "additional_retreat_nm": 9.812339413528548,
+      "interval_mean_rate_first_um_s": 2.284346731667237,
+      "interval_mean_rate_last_um_s": 2.6019867875861205
+    }
+  },
+  "transport": {
+    "2": {
+      "peak24_grain_volumes": 0.43076407528870236,
+      "peak32_grain_volumes": 0.42455293447677367,
+      "normalized_difference_percent": 1.4472910872870364
+    },
+    "4": {
+      "peak24_grain_volumes": 0.9700399637362485,
+      "peak32_grain_volumes": 0.9721711721821141,
+      "normalized_difference_percent": 0.36039822039250025
+    },
+    "6": {
+      "peak24_grain_volumes": 0.5733389444744236,
+      "peak32_grain_volumes": 0.5776095880113484,
+      "normalized_difference_percent": 0.7578742371426926
+    },
+    "8": {
+      "peak24_grain_volumes": 0.21222140410275891,
+      "peak32_grain_volumes": 0.21541043141768015,
+      "normalized_difference_percent": 1.5026888208585654
+    },
+    "12": {
+      "peak24_grain_volumes": 0.016546504239153447,
+      "peak32_grain_volumes": 0.017322776844335995,
+      "normalized_difference_percent": 4.691459863441606
+    }
+  },
+  "flux_profiles": {
+    "flux_vS_at_4d": 1.589564610307565,
+    "flux_vtracer_at_4d": 1.5983688070962774,
+    "flux_vS_at_8d": 7.851476962115206,
+    "flux_vtracer_at_8d": 7.8526057164138425,
+    "flux_vS_at_12d": 8.148403535842002,
+    "flux_vtracer_at_12d": 8.148795478115597
+  },
+  "stratification": {
+    "24_mean_S_max_abs_change": 0.14980339957248692,
+    "32_mean_S_max_abs_change": 0.15041005937787447,
+    "24_mean_T_max_abs_change": 0.0058087347458219436,
+    "32_mean_T_max_abs_change": 0.005845380433870281
+  },
+  "dynamics": {
+    "24": {
+      "final_depth_mm": 3.2490079434667742,
+      "final_speed_mm_s": 14.357832564805317,
+      "max_speed_mm_s": 14.38929486862285,
+      "accumulated_viscous_dissipation_per_Vg": 821.901580606442,
+      "control_peak_dissipation_per_Vg": 0.0
+    },
+    "32": {
+      "final_depth_mm": 3.239499520741264,
+      "final_speed_mm_s": 14.342299526459193,
+      "max_speed_mm_s": 14.370950016516929,
+      "accumulated_viscous_dissipation_per_Vg": 825.6063633260011,
+      "control_peak_dissipation_per_Vg": 0.0
+    }
+  },
+  "settling_difference_percent": 0.4333408555158396,
+  "salt": {
+    "24": {
+      "max_relative_drift": 2.1599145816342258e-07,
+      "control_max_relative_drift": 6.627813158830294e-08
+    },
+    "32": {
+      "max_relative_drift": 1.2152504235816234e-07,
+      "control_max_relative_drift": 5.268506057192906e-08
+    }
+  },
+  "worst_flux_difference_percent": 8.148795478115597
+}

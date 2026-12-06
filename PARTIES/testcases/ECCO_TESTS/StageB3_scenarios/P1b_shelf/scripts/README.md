@@ -17,6 +17,8 @@
 | Unit test of the exact cut-cell sphere geometry (C) | [test_scc.c](test_scc.c) |
 | Stage / score dev6 (cut-cell tracer, build_v5c; `--smoke` for the short C24/U24 stage) | [make_dev6.py](make_dev6.py), [compare_dev6.py](compare_dev6.py) |
 | Stage / score dev7 (cut-cell Yang salt, build_v6; no-ice twin NT24 for S + c = 1) | [make_dev7.py](make_dev7.py), [compare_dev7.py](compare_dev7.py) |
+| Cut-cell pair movies (2D/3D) and figures (pair summary, dev6/dev7 validation) | [make_cut_pair_videos.py](make_cut_pair_videos.py), [make_cut_pair_figures.py](make_cut_pair_figures.py) |
+| Full-domain salinity, meltwater and flow/settling movies (combined 2D/3D views) | [make_full_domain_videos.py](make_full_domain_videos.py) |
 | Repaired Yang refinement audit | [compare_yang_p2.py](compare_yang_p2.py) |
 | Repaired Yang 24-cell audit | [analyze_yang.py](analyze_yang.py) |
 | Default baseline / refinement / twins | `analyze_p1b.py`, `compare_p2.py`, `compare_twins.py`, `audit_followup.py` |

@@ -1,0 +1,22 @@
+{
+  "created": "2026-11-03",
+  "source_results": "results/cut_pair_20261030, results/dev6_20261028, results/dev7_20261030",
+  "files": {
+    "Cut_cells_24_vs_32_2D.mp4": "2f36ef16d01e9d45e3d6f1de3b0ebd532e7f6cf53b4f314fa56571375c0afdd0",
+    "Cut_cells_24_vs_32_3D.mp4": "435087d812272868ca301777eafc1974940d44dd576e415fec175cabd93f442a",
+    "Cut_cells_2D_still.png": "51062b4ff37d92f51862c802725aa874cb722b08108ffea7599025fecfff59b3",
+    "Cut_cells_3D_still.png": "630a6ede854aaec0263b019ef85ac99ac2e47360040011160e60b0ba91efb832",
+    "Cut_cells_pair_summary.pdf": "ad7bb56a802398a1109727ad52aed218176fc7bccf57d1ba6302a236bf30a56f",
+    "Cut_cells_pair_summary.png": "72a8b58679bf21a5b30a68b7e1604a0c7c1bafe6fe2febfae0ca77d067cd6c66",
+    "Cut_cells_validation.pdf": "142fd141be62d4ff9a9545a2e9184e6d43c535963367cf2d722236f3f449da36",
+    "Cut_cells_validation.png": "8faff32b49ec8cb03fb4b70531ca9976d048087a03e86f97b7daad0b936731f5",
+    "Cut_cells_full_domain_salinity.mp4": "9b65178fb716638301a6e3761400c6c5034cb2fe415b946fb6d37f2fb5381185",
+    "Cut_cells_full_domain_meltwater.mp4": "689f3f776efc4fcdd75204cf9b2aa750f3b6c47c638d5a9d3d7248b92e737bd2",
+    "Cut_cells_full_domain_flow_settling.mp4": "6059ab85ed46c070abe1c864813d34219f5d9a060d0f33bb99a1ffe17c729928",
+    "Full_domain_salinity_preview.png": "27a56f3efb26b385e2d731e227342981b456462e8bda2d37299da352019dc20c",
+    "Full_domain_meltwater_preview.png": "7089e5159516a86580497a4e90b1c13858d5801f40fb5db4858240180ab2abf4",
+    "Full_domain_flow_preview.png": "d5afa5c9c8f96f1357d6bbe377539a2d1690f39359b6c1222a5e74ef9cddec9a"
+  },
+  "updated": "2026-11-19",
+  "full_domain_manifest": "full_domain_manifest.json"
+}

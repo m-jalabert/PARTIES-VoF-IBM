@@ -65,6 +65,10 @@
     The wake fluxes converge to ≤ 2.6%.
   - **Standing numbers.** Peak meltwater below 4/8/12 d is 0.97/0.21/0.017
     grain volumes. The October transport numbers stay retired.
+  - **Accepted by the user (2026-11-03).** The near-grain flux limitation is
+    recorded: quote 32/d for near-grain flux profiles. Movies and figures are
+    in `P1b_shelf/media/cut_pair_24_32/`. The study waits for new allocation
+    (10,136 SU left).
 
 **Study status (2026-10-25, historical):** a read-only re-analysis traces the open failures
 to the resolved grain (§8.14). The interior starts with 0.29 grain volumes of
@@ -1339,6 +1343,9 @@ the report §6 and the stage `plan.json`. Stage:
     hold only real cut-cell fluid. Penetration below 12 d is smaller than in
     October (0.017 vs 0.023 grain volumes), because the late release of
     captured rim tracer no longer happens.
+  - **User decision (2026-11-03).** Accepted, with the near-grain flux
+    limitation. Visuals are in `media/cut_pair_24_32/`; the study waits for new
+    allocation.
 
 ## 9. Reproduce
 

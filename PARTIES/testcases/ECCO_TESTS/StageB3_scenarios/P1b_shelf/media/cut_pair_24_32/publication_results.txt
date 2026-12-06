@@ -1,0 +1,51 @@
+RESULTS AT t*=8.3 (227.271 ms)
+
+1. MELTING IS WEAKLY ENHANCED BY THE GRAIN.
+The net ice-volume losses are 0.18369686 and 0.18632237 d^3
+for 24/d and 32/d. The equivalent mean retreats are
+0.5741 and 0.5823 micrometres.
+Subtracting the area-scaled, resolution-matched controls gives enhancements of
+1.777% and 1.714%, equivalent to an extra
+10.023 and 9.812 nm over the box area.
+The total ice loss differs by 1.43% between grids;
+the additional ice loss differs by 2.10%.
+These are two-resolution differences, not absolute error bounds.
+
+2. THE LARGER SIGNAL IS REDISTRIBUTION OF THE EXISTING FRESH LAYER.
+Peak excess meltwater below 4d (0.8 mm) is approximately 0.97 grain volumes,
+whereas additional ice melted due to the grain is only about 0.006 grain volumes
+by the endpoint. These are different metrics, but their scales show why the
+transport signal cannot be interpreted as newly produced meltwater alone.
+At 32/d, peaks below 2,4,6,8,12d are
+0.4246, 0.9722, 0.5776, 0.2154, 0.0173 grain volumes.
+Peak times differ. The near-surface deficit and deeper excess in Figure 02f show
+that the grain redistributes freshwater downward relative to the control.
+
+3. SALT AND TRACER COVARIANCES HAVE OPPOSITE SIGNS.
+The salt covariance is predominantly positive and the tracer covariance negative
+in the wake, consistent with downward freshwater transport and the complementary
+initial salt/tracer fields. These covariances measure advective redistribution;
+they do not quantify irreversible mixing. Near the trailing grain surface the
+24/32 discrepancy reaches 8.15%, above the declared 5% screen.
+
+4. THE MEAN STRATIFICATION IS CHANGED LOCALLY.
+At the endpoint, the maximum magnitude of the liquid-weighted horizontal mean
+salinity anomaly is 0.1504 g/kg at 32/d;
+the corresponding maximum temperature-anomaly magnitude is
+0.005845 K. The profile shows saltier water
+near the original fresh layer and fresher water farther down relative to the
+control. The maxima are horizontal means, not pointwise extrema.
+
+5. SETTLING AND INTEGRATED TRANSPORT ARE MORE CONSISTENT THAN LOCAL FLUXES.
+The grain reaches a depth of about 3.24 mm and a speed of about 14.35 mm/s.
+Matched-depth settling differs by 0.433%.
+Transport differences for the scored 2/4/6/8d planes range from
+0.36% to
+1.50%.
+The 12d signal is below the campaign's 0.1-grain-volume scoring floor.
+Accumulated liquid-weighted viscous dissipation differs by
+0.45%.
+Salt inventory drift stays below 2.2e-7 relative to the initial inventory.
+
+All comparisons are for this reduced-Sc, finite-domain post-release problem.
+See publication_captions_and_methods.txt for definitions and limitations.

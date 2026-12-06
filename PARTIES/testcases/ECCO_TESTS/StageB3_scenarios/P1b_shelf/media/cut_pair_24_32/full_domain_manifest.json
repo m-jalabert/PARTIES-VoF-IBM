@@ -1,0 +1,1973 @@
+{
+  "created": "2026-11-18",
+  "movies": [
+    {
+      "file": "Cut_cells_full_domain_salinity.mp4",
+      "sha256": "9b65178fb716638301a6e3761400c6c5034cb2fe415b946fb6d37f2fb5381185",
+      "duration_seconds": 45.40627925580138,
+      "frames": 84,
+      "fps": 30,
+      "resolution": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "file": "Cut_cells_full_domain_meltwater.mp4",
+      "sha256": "689f3f776efc4fcdd75204cf9b2aa750f3b6c47c638d5a9d3d7248b92e737bd2",
+      "duration_seconds": 45.40627925580138,
+      "frames": 84,
+      "fps": 30,
+      "resolution": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "file": "Cut_cells_full_domain_flow_settling.mp4",
+      "sha256": "6059ab85ed46c070abe1c864813d34219f5d9a060d0f33bb99a1ffe17c729928",
+      "duration_seconds": 45.40627925580138,
+      "frames": 84,
+      "fps": 30,
+      "resolution": [
+        2560,
+        1440
+      ]
+    }
+  ],
+  "specs": {
+    "salinity": {
+      "title": "Salinity around the settling grain",
+      "label": "Absolute Salinity [g/kg]",
+      "cmap": "viridis",
+      "limits": [
+        20.0,
+        35.0
+      ],
+      "levels": [
+        24.0,
+        28.0,
+        32.0
+      ],
+      "legend": "3D surfaces: 24, 28 and 32 g/kg",
+      "description": "Liquid salinity; the background stratification is included.",
+      "filename": "Cut_cells_full_domain_salinity.mp4"
+    },
+    "meltwater": {
+      "title": "Meltwater carried by the settling grain",
+      "label": "Meltwater tracer [%]",
+      "cmap": "plasma",
+      "limits": [
+        0.0,
+        40.0
+      ],
+      "levels": [
+        1.0,
+        5.0,
+        20.0
+      ],
+      "legend": "3D surfaces: 1%, 5% and 20% meltwater tracer",
+      "description": "Total meltwater tracer, including the initial sublayer; no control subtraction.",
+      "filename": "Cut_cells_full_domain_meltwater.mp4"
+    },
+    "flow": {
+      "title": "Flow, settling and meltwater transport",
+      "label": "Fluid speed [mm/s]",
+      "cmap": "plasma",
+      "limits": [
+        0.0,
+        20.0
+      ],
+      "levels": [
+        1.0,
+        5.0,
+        10.0
+      ],
+      "legend": "3D surfaces: 1, 5 and 10 mm/s",
+      "description": "Arrows show flow direction where speed exceeds 0.05 mm/s.",
+      "filename": "Cut_cells_full_domain_flow_settling.mp4"
+    }
+  },
+  "pairs": [
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_0.h5",
+        "time": 0.0,
+        "xyz": [
+          4.0,
+          19.15,
+          4.0
+        ],
+        "depth": 0.8500000000000014
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_0.h5",
+        "time": 0.0,
+        "xyz": [
+          4.0,
+          19.15,
+          4.0
+        ],
+        "depth": 0.8500000000000014
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_1.h5",
+        "time": 0.09901269646942126,
+        "xyz": [
+          4.0000000069235835,
+          19.105710574320053,
+          4.00000022138182
+        ],
+        "depth": 0.894289425679947
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_1.h5",
+        "time": 0.09950634823471084,
+        "xyz": [
+          3.999999964799601,
+          19.10528975451482,
+          3.9999999815565013
+        ],
+        "depth": 0.8947102454851787
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_2.h5",
+        "time": 0.19901269646942168,
+        "xyz": [
+          4.000000081557815,
+          19.017295175379864,
+          4.000000639744978
+        ],
+        "depth": 0.9827048246201358
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_2.h5",
+        "time": 0.19950634823471025,
+        "xyz": [
+          3.9999999892224256,
+          19.018135704973588,
+          3.9999999562062896
+        ],
+        "depth": 0.981864295026412
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_3.h5",
+        "time": 0.2990126964694215,
+        "xyz": [
+          4.0000001495038555,
+          18.908777397700643,
+          4.000001110575431
+        ],
+        "depth": 1.0912226022993572
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_3.h5",
+        "time": 0.2995063482347109,
+        "xyz": [
+          4.0000000187031395,
+          18.911405968854144,
+          3.9999999118994727
+        ],
+        "depth": 1.0885940311458562
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_4.h5",
+        "time": 0.3990126964694205,
+        "xyz": [
+          4.000000236757428,
+          18.78697723751576,
+          4.00000161717931
+        ],
+        "depth": 1.2130227624842398
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_4.h5",
+        "time": 0.3995063482347132,
+        "xyz": [
+          4.000000060905017,
+          18.791522064709394,
+          3.999999865597849
+        ],
+        "depth": 1.208477935290606
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_5.h5",
+        "time": 0.4990126964694195,
+        "xyz": [
+          4.00000031821039,
+          18.65486269881685,
+          4.000002127857048
+        ],
+        "depth": 1.3451373011831507
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_5.h5",
+        "time": 0.4995063482347155,
+        "xyz": [
+          4.0000001026555765,
+          18.661294515839707,
+          3.999999818990163
+        ],
+        "depth": 1.3387054841602932
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_6.h5",
+        "time": 0.5990126964694218,
+        "xyz": [
+          4.000000410753577,
+          18.514193174031597,
+          4.000002650537472
+        ],
+        "depth": 1.4858068259684032
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_6.h5",
+        "time": 0.5995063482347134,
+        "xyz": [
+          4.000000150566075,
+          18.52241482065154,
+          3.9999997766657587
+        ],
+        "depth": 1.4775851793484591
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_7.h5",
+        "time": 0.6990126964694241,
+        "xyz": [
+          4.000000484397927,
+          18.36623256346857,
+          4.000003173724373
+        ],
+        "depth": 1.6337674365314285
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_7.h5",
+        "time": 0.6995063482347113,
+        "xyz": [
+          4.000000185248104,
+          18.37612248609449,
+          3.999999726883636
+        ],
+        "depth": 1.6238775139055086
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_8.h5",
+        "time": 0.7990126964694264,
+        "xyz": [
+          4.000000572835488,
+          18.211992596875493,
+          4.000003704849565
+        ],
+        "depth": 1.7880074031245066
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_8.h5",
+        "time": 0.7995063482347091,
+        "xyz": [
+          4.000000223467525,
+          18.223420900337796,
+          3.9999996796213177
+        ],
+        "depth": 1.7765790996622037
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_9.h5",
+        "time": 0.8990126964694287,
+        "xyz": [
+          4.000000650970771,
+          18.052316052331918,
+          4.000004230975311
+        ],
+        "depth": 1.9476839476680823
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_9.h5",
+        "time": 0.899506348234707,
+        "xyz": [
+          4.000000260697556,
+          18.065157635226242,
+          3.9999996352783445
+        ],
+        "depth": 1.9348423647737576
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_10.h5",
+        "time": 0.999012696469431,
+        "xyz": [
+          4.000000726204983,
+          17.887924620440504,
+          4.000004758275498
+        ],
+        "depth": 2.1120753795594958
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_10.h5",
+        "time": 0.9995063482347049,
+        "xyz": [
+          4.000000298123401,
+          17.90206201561702,
+          3.9999995940260265
+        ],
+        "depth": 2.0979379843829804
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_11.h5",
+        "time": 1.099012696469429,
+        "xyz": [
+          4.0000008022134725,
+          17.71944118651928,
+          4.0000052904922985
+        ],
+        "depth": 2.28055881348072
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_11.h5",
+        "time": 1.0995063482347027,
+        "xyz": [
+          4.000000332877688,
+          17.734766003488925,
+          3.9999995506928574
+        ],
+        "depth": 2.265233996511075
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_12.h5",
+        "time": 1.1990126964694268,
+        "xyz": [
+          4.000000875878038,
+          17.54740527541593,
+          4.000005822365024
+        ],
+        "depth": 2.4525947245840705
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_12.h5",
+        "time": 1.1995063482347006,
+        "xyz": [
+          4.0000003609848385,
+          17.56381975399804,
+          3.999999506212822
+        ],
+        "depth": 2.4361802460019604
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_13.h5",
+        "time": 1.2990126964694246,
+        "xyz": [
+          4.000000944668955,
+          17.372285313101795,
+          4.000006353826277
+        ],
+        "depth": 2.627714686898205
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_13.h5",
+        "time": 1.2995063482346985,
+        "xyz": [
+          4.000000395178092,
+          17.389701861337716,
+          3.999999465990106
+        ],
+        "depth": 2.6102981386622837
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_14.h5",
+        "time": 1.3990126964694225,
+        "xyz": [
+          4.000001011034905,
+          17.19448895533939,
+          4.000006883226905
+        ],
+        "depth": 2.8055110446606086
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_14.h5",
+        "time": 1.3995063482346963,
+        "xyz": [
+          4.000000424036427,
+          17.212829111435894,
+          3.9999994250292685
+        ],
+        "depth": 2.7871708885641056
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_15.h5",
+        "time": 1.4990126964694204,
+        "xyz": [
+          4.000001086102528,
+          17.0143709472104,
+          4.000007417726227
+        ],
+        "depth": 2.9856290527896014
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_15.h5",
+        "time": 1.4995063482346942,
+        "xyz": [
+          4.000000449796158,
+          17.033563765104592,
+          3.9999993809680645
+        ],
+        "depth": 2.966436234895408
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_16.h5",
+        "time": 1.5990126964694182,
+        "xyz": [
+          4.000001157120785,
+          16.832237022778397,
+          4.000007954285606
+        ],
+        "depth": 3.167762977221603
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_16.h5",
+        "time": 1.599506348234692,
+        "xyz": [
+          4.000000478732149,
+          16.852221625999398,
+          3.9999993394108797
+        ],
+        "depth": 3.147778374000602
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_17.h5",
+        "time": 1.699012696469416,
+        "xyz": [
+          4.00000121925284,
+          16.648354821466775,
+          4.0000084841597445
+        ],
+        "depth": 3.351645178533225
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_17.h5",
+        "time": 1.69950634823469,
+        "xyz": [
+          4.000000507525354,
+          16.669076684981267,
+          3.9999992994800944
+        ],
+        "depth": 3.330923315018733
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_18.h5",
+        "time": 1.799012696469414,
+        "xyz": [
+          4.000001293227098,
+          16.462956300340117,
+          4.000009023780092
+        ],
+        "depth": 3.5370436996598826
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_18.h5",
+        "time": 1.7995063482346878,
+        "xyz": [
+          4.000000534965535,
+          16.484366613096096,
+          3.9999992587847717
+        ],
+        "depth": 3.515633386903904
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_19.h5",
+        "time": 1.8990126964694118,
+        "xyz": [
+          4.000001352042619,
+          16.2762398526944,
+          4.000009554184043
+        ],
+        "depth": 3.723760147305601
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_19.h5",
+        "time": 1.8995063482346857,
+        "xyz": [
+          4.000000561383929,
+          16.29829739103362,
+          3.99999921688667
+        ],
+        "depth": 3.7017026089663787
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_20.h5",
+        "time": 1.9990126964694097,
+        "xyz": [
+          4.0000014274971925,
+          16.088380664267977,
+          4.000010092661421
+        ],
+        "depth": 3.9116193357320235
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_20.h5",
+        "time": 1.9995063482346835,
+        "xyz": [
+          4.000000587107916,
+          16.11104719190096,
+          3.999999174166094
+        ],
+        "depth": 3.8889528080990416
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_21.h5",
+        "time": 2.0990126964694076,
+        "xyz": [
+          4.000001486967716,
+          15.899525573914222,
+          4.000010621686126
+        ],
+        "depth": 4.100474426085778
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_21.h5",
+        "time": 2.0995063482346814,
+        "xyz": [
+          4.000000612196499,
+          15.92276984377623,
+          3.9999991305758607
+        ],
+        "depth": 4.07723015622377
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_22.h5",
+        "time": 2.1990126964694054,
+        "xyz": [
+          4.000001560428587,
+          15.709805157182284,
+          4.000011159674108
+        ],
+        "depth": 4.290194842817716
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_22.h5",
+        "time": 2.1995063482346793,
+        "xyz": [
+          4.0000006367572585,
+          15.73359794069151,
+          3.9999990859024517
+        ],
+        "depth": 4.26640205930849
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_23.h5",
+        "time": 2.2990126964694033,
+        "xyz": [
+          4.000001622622309,
+          15.519328291537947,
+          4.000011687479496
+        ],
+        "depth": 4.480671708462053
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_23.h5",
+        "time": 2.299506348234677,
+        "xyz": [
+          4.00000066077018,
+          15.543645556039289,
+          3.9999990397376513
+        ],
+        "depth": 4.456354443960711
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_24.h5",
+        "time": 2.399012696469401,
+        "xyz": [
+          4.0000016912196195,
+          15.328190250799066,
+          4.000012222580188
+        ],
+        "depth": 4.671809749200934
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_24.h5",
+        "time": 2.399506348234675,
+        "xyz": [
+          4.000000684017076,
+          15.353010657173023,
+          3.999998992369092
+        ],
+        "depth": 4.646989342826977
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_25.h5",
+        "time": 2.499012696469399,
+        "xyz": [
+          4.0000017595209085,
+          15.136472895559969,
+          4.000012751455887
+        ],
+        "depth": 4.863527104440031
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_25.h5",
+        "time": 2.499506348234673,
+        "xyz": [
+          4.000000706955364,
+          15.161777291467564,
+          3.9999989442160317
+        ],
+        "depth": 4.838222708532436
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_26.h5",
+        "time": 2.599012696469397,
+        "xyz": [
+          4.0000018199233525,
+          14.94424386757033,
+          4.000013278254132
+        ],
+        "depth": 5.05575613242967
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_26.h5",
+        "time": 2.5995063482346707,
+        "xyz": [
+          4.000000730523393,
+          14.970017483401877,
+          3.999998895797117
+        ],
+        "depth": 5.029982516598123
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_27.h5",
+        "time": 2.699012696469395,
+        "xyz": [
+          4.000001891344851,
+          14.75156497340066,
+          4.000013808888181
+        ],
+        "depth": 5.24843502659934
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_27.h5",
+        "time": 2.6995063482346686,
+        "xyz": [
+          4.000000755458549,
+          14.777792839826532,
+          3.9999988470217382
+        ],
+        "depth": 5.222207160173468
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_28.h5",
+        "time": 2.7990126964693927,
+        "xyz": [
+          4.000001954042713,
+          14.558485423332549,
+          4.000014330506657
+        ],
+        "depth": 5.441514576667451
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_28.h5",
+        "time": 2.7995063482346665,
+        "xyz": [
+          4.0000007811132825,
+          14.585156009971996,
+          3.99999879669187
+        ],
+        "depth": 5.414843990028004
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_29.h5",
+        "time": 2.8990126964693905,
+        "xyz": [
+          4.000002018557299,
+          14.365048903816794,
+          4.00001485517238
+        ],
+        "depth": 5.634951096183206
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_29.h5",
+        "time": 2.8995063482346644,
+        "xyz": [
+          4.0000008047596785,
+          14.392152153067242,
+          3.9999987436746443
+        ],
+        "depth": 5.607847846932758
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_30.h5",
+        "time": 2.9990126964693884,
+        "xyz": [
+          4.000002090508135,
+          14.17129423764303,
+          4.000015380352058
+        ],
+        "depth": 5.82870576235697
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_30.h5",
+        "time": 2.9995063482346622,
+        "xyz": [
+          4.000000826512247,
+          14.198820169502472,
+          3.9999986879211353
+        ],
+        "depth": 5.801179830497528
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_31.h5",
+        "time": 3.0990126964693863,
+        "xyz": [
+          4.000002151553445,
+          13.977251688332032,
+          4.000015896094958
+        ],
+        "depth": 6.022748311667968
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_31.h5",
+        "time": 3.09950634823466,
+        "xyz": [
+          4.000000847656629,
+          14.005193480751691,
+          3.999998631153783
+        ],
+        "depth": 5.994806519248309
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_32.h5",
+        "time": 3.199012696469384,
+        "xyz": [
+          4.00000221677606,
+          13.782949768151143,
+          4.000016417090927
+        ],
+        "depth": 6.217050231848857
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_32.h5",
+        "time": 3.199506348234658,
+        "xyz": [
+          4.000000870703682,
+          13.811300905931752,
+          3.99999857543762
+        ],
+        "depth": 6.188699094068248
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_33.h5",
+        "time": 3.299012696469382,
+        "xyz": [
+          4.000002288659242,
+          13.588413409340465,
+          4.000016936640318
+        ],
+        "depth": 6.411586590659535
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_33.h5",
+        "time": 3.299506348234656,
+        "xyz": [
+          4.000000896370461,
+          13.617167139583858,
+          3.999998518977136
+        ],
+        "depth": 6.382832860416142
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_34.h5",
+        "time": 3.39901269646938,
+        "xyz": [
+          4.000002349507011,
+          13.393661785593377,
+          4.000017447572442
+        ],
+        "depth": 6.606338214406623
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_34.h5",
+        "time": 3.3995063482346537,
+        "xyz": [
+          4.0000009194884045,
+          13.422813666919957,
+          3.9999984595966
+        ],
+        "depth": 6.577186333080043
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_35.h5",
+        "time": 3.4990126964693777,
+        "xyz": [
+          4.00000241434524,
+          13.198713938681845,
+          4.000017963397889
+        ],
+        "depth": 6.801286061318155
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_35.h5",
+        "time": 3.4995063482346516,
+        "xyz": [
+          4.000000940256091,
+          13.228259585803828,
+          3.9999983972587274
+        ],
+        "depth": 6.771740414196172
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_36.h5",
+        "time": 3.5990126964693756,
+        "xyz": [
+          4.000002485467143,
+          13.00358694655162,
+          4.000018478962759
+        ],
+        "depth": 6.99641305344838
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_36.h5",
+        "time": 3.5995063482346494,
+        "xyz": [
+          4.0000009613514385,
+          13.03352169316501,
+          3.999998335442481
+        ],
+        "depth": 6.96647830683499
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_37.h5",
+        "time": 3.6990126964693735,
+        "xyz": [
+          4.000002547902032,
+          12.808293625973743,
+          4.000018986988885
+        ],
+        "depth": 7.191706374026257
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_37.h5",
+        "time": 3.6995063482346473,
+        "xyz": [
+          4.000000985473182,
+          12.838614755889553,
+          3.9999982753374326
+        ],
+        "depth": 7.161385244110447
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_38.h5",
+        "time": 3.7990126964693713,
+        "xyz": [
+          4.000002611195221,
+          12.612847038754406,
+          4.000019497478198
+        ],
+        "depth": 7.387152961245594
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_38.h5",
+        "time": 3.799506348234645,
+        "xyz": [
+          4.0000010099284635,
+          12.643551603818683,
+          3.9999982132134004
+        ],
+        "depth": 7.356448396181317
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_39.h5",
+        "time": 3.899012696469369,
+        "xyz": [
+          4.000002682271104,
+          12.417259985344472,
+          4.000020010737113
+        ],
+        "depth": 7.582740014655528
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_39.h5",
+        "time": 3.899506348234643,
+        "xyz": [
+          4.000001030467391,
+          12.448344186349935,
+          3.9999981479825757
+        ],
+        "depth": 7.551655813650065
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_40.h5",
+        "time": 3.999012696469367,
+        "xyz": [
+          4.000002746460626,
+          12.221541700244597,
+          4.000020518086335
+        ],
+        "depth": 7.778458299755403
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_40.h5",
+        "time": 3.999506348234641,
+        "xyz": [
+          4.000001050791918,
+          12.253003439051358,
+          3.9999980831717967
+        ],
+        "depth": 7.7469965609486415
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_41.h5",
+        "time": 4.099012696469365,
+        "xyz": [
+          4.000002807884863,
+          12.025701221106086,
+          4.000021026207558
+        ],
+        "depth": 7.974298778893914
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_41.h5",
+        "time": 4.099506348234657,
+        "xyz": [
+          4.000001074529689,
+          12.057539139617965,
+          3.9999980210933606
+        ],
+        "depth": 7.942460860382035
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_42.h5",
+        "time": 4.199012696469363,
+        "xyz": [
+          4.000002878112856,
+          11.829748844020873,
+          4.000021538817053
+        ],
+        "depth": 8.170251155979127
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_42.h5",
+        "time": 4.199506348234673,
+        "xyz": [
+          4.000001098754874,
+          11.861959838310307,
+          3.9999979575743327
+        ],
+        "depth": 8.138040161689693
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_43.h5",
+        "time": 4.299012696469361,
+        "xyz": [
+          4.000002946371176,
+          11.633692066521604,
+          4.0000220479936734
+        ],
+        "depth": 8.366307933478396
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_43.h5",
+        "time": 4.299506348234688,
+        "xyz": [
+          4.000001118738976,
+          11.66627388856791,
+          3.9999978913571677
+        ],
+        "depth": 8.33372611143209
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_44.h5",
+        "time": 4.3990126964693586,
+        "xyz": [
+          4.000003005873752,
+          11.437537278127232,
+          4.000022555190322
+        ],
+        "depth": 8.562462721872768
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_44.h5",
+        "time": 4.399506348234704,
+        "xyz": [
+          4.000001139088925,
+          11.470489208243942,
+          3.9999978267063145
+        ],
+        "depth": 8.529510791756058
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_45.h5",
+        "time": 4.499012696469356,
+        "xyz": [
+          4.000003072233129,
+          11.241292578250901,
+          4.000023069317843
+        ],
+        "depth": 8.758707421749099
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_45.h5",
+        "time": 4.4995063482347195,
+        "xyz": [
+          4.000001163389295,
+          11.274612810753846,
+          3.9999977652945224
+        ],
+        "depth": 8.725387189246154
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_46.h5",
+        "time": 4.599012696469354,
+        "xyz": [
+          4.000003142881179,
+          11.04496490361678,
+          4.000023584305315
+        ],
+        "depth": 8.95503509638322
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_46.h5",
+        "time": 4.599506348234735,
+        "xyz": [
+          4.000001186104606,
+          11.078650907820302,
+          3.9999977020343493
+        ],
+        "depth": 8.921349092179698
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_47.h5",
+        "time": 4.699012696469352,
+        "xyz": [
+          4.000003206105129,
+          10.848559067307637,
+          4.000024095451734
+        ],
+        "depth": 9.151440932692363
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_47.h5",
+        "time": 4.699506348234751,
+        "xyz": [
+          4.000001205772699,
+          10.882609916970598,
+          3.9999976368360395
+        ],
+        "depth": 9.117390083029402
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_48.h5",
+        "time": 4.79901269646935,
+        "xyz": [
+          4.000003268253513,
+          10.652080785476532,
+          4.000024609852822
+        ],
+        "depth": 9.347919214523468
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_48.h5",
+        "time": 4.799506348234766,
+        "xyz": [
+          4.000001226583036,
+          10.68649585006736,
+          3.9999975756589334
+        ],
+        "depth": 9.31350414993264
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_49.h5",
+        "time": 4.899012696469348,
+        "xyz": [
+          4.000003338481451,
+          10.4555366592297,
+          4.000025129705505
+        ],
+        "depth": 9.5444633407703
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_49.h5",
+        "time": 4.899506348234782,
+        "xyz": [
+          4.0000012514978796,
+          10.49031382128785,
+          3.999997516224093
+        ],
+        "depth": 9.50968617871215
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_50.h5",
+        "time": 4.999012696469346,
+        "xyz": [
+          4.00000340638556,
+          10.258930992063078,
+          4.000025647515816
+        ],
+        "depth": 9.741069007936922
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_50.h5",
+        "time": 4.999506348234798,
+        "xyz": [
+          4.000001272503982,
+          10.294068676464708,
+          3.999997454496034
+        ],
+        "depth": 9.705931323535292
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_51.h5",
+        "time": 5.099012696469344,
+        "xyz": [
+          4.000003466170305,
+          10.062267526580603,
+          4.00002616466304
+        ],
+        "depth": 9.937732473419397
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_51.h5",
+        "time": 5.099506348234813,
+        "xyz": [
+          4.000001291470614,
+          10.097765527384587,
+          3.999997393343466
+        ],
+        "depth": 9.902234472615413
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_52.h5",
+        "time": 5.1990126964693415,
+        "xyz": [
+          4.000003532150091,
+          9.865551680671027,
+          4.000026689386865
+        ],
+        "depth": 10.134448319328973
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_52.h5",
+        "time": 5.199506348234829,
+        "xyz": [
+          4.000001314582324,
+          9.901408908527852,
+          3.99999733678026
+        ],
+        "depth": 10.098591091472148
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_53.h5",
+        "time": 5.299012696469339,
+        "xyz": [
+          4.000003602631667,
+          9.668788034780412,
+          4.000027216325305
+        ],
+        "depth": 10.331211965219588
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_53.h5",
+        "time": 5.299506348234845,
+        "xyz": [
+          4.000001338238754,
+          9.705002496482585,
+          3.9999972799419568
+        ],
+        "depth": 10.294997503517415
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_54.h5",
+        "time": 5.399012696469337,
+        "xyz": [
+          4.000003666676012,
+          9.471979301867313,
+          4.000027740312063
+        ],
+        "depth": 10.528020698132687
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_54.h5",
+        "time": 5.39950634823486,
+        "xyz": [
+          4.000001357468963,
+          9.508550347244828,
+          3.999997221174104
+        ],
+        "depth": 10.491449652755172
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_55.h5",
+        "time": 5.499012696469335,
+        "xyz": [
+          4.000003728280855,
+          9.275128807838799,
+          4.000028267551548
+        ],
+        "depth": 10.724871192161201
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_55.h5",
+        "time": 5.499506348234876,
+        "xyz": [
+          4.000001377631581,
+          9.312056396533123,
+          3.9999971663397007
+        ],
+        "depth": 10.687943603466877
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_56.h5",
+        "time": 5.599012696469333,
+        "xyz": [
+          4.00000379771938,
+          9.078241194987598,
+          4.000028801417457
+        ],
+        "depth": 10.921758805012402
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_56.h5",
+        "time": 5.5995063482348915,
+        "xyz": [
+          4.000001402455185,
+          9.115523780925544,
+          3.9999971141847515
+        ],
+        "depth": 10.884476219074456
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_57.h5",
+        "time": 5.699012696469331,
+        "xyz": [
+          4.000003867033245,
+          8.881319235028881,
+          4.00002933483317
+        ],
+        "depth": 11.118680764971119
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_57.h5",
+        "time": 5.699506348234907,
+        "xyz": [
+          4.000001423238383,
+          8.918955384234742,
+          3.9999970599149757
+        ],
+        "depth": 11.081044615765258
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_58.h5",
+        "time": 5.799012696469329,
+        "xyz": [
+          4.000003928260047,
+          8.684364769230715,
+          4.000029866192103
+        ],
+        "depth": 11.315635230769285
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_58.h5",
+        "time": 5.799506348234923,
+        "xyz": [
+          4.000001442035908,
+          8.722354556233157,
+          3.9999970065019625
+        ],
+        "depth": 11.277645443766843
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_59.h5",
+        "time": 5.899012696469327,
+        "xyz": [
+          4.000003991970498,
+          8.487381047019282,
+          4.000030403634113
+        ],
+        "depth": 11.512618952980718
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_59.h5",
+        "time": 5.899506348234938,
+        "xyz": [
+          4.000001465211981,
+          8.525724111408891,
+          3.9999969580080643
+        ],
+        "depth": 11.474275888591109
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_60.h5",
+        "time": 5.9990126964693244,
+        "xyz": [
+          4.00000406274094,
+          8.290371507315747,
+          4.000030945561004
+        ],
+        "depth": 11.709628492684253
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_60.h5",
+        "time": 5.999506348234954,
+        "xyz": [
+          4.0000014881980475,
+          8.329066097890333,
+          3.999996908777415
+        ],
+        "depth": 11.670933902109667
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_61.h5",
+        "time": 6.099012696469322,
+        "xyz": [
+          4.00000412927402,
+          8.093337655561202,
+          4.000031485363672
+        ],
+        "depth": 11.906662344438798
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_61.h5",
+        "time": 6.09950634823497,
+        "xyz": [
+          4.000001507260905,
+          8.132383119831456,
+          3.999996857830285
+        ],
+        "depth": 11.867616880168544
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_62.h5",
+        "time": 6.19901269646932,
+        "xyz": [
+          4.000004189269554,
+          7.8962808900626715,
+          4.000032025451888
+        ],
+        "depth": 12.103719109937328
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_62.h5",
+        "time": 6.199506348234985,
+        "xyz": [
+          4.000001528040581,
+          7.935677678786124,
+          3.99999681162936
+        ],
+        "depth": 12.064322321213876
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_63.h5",
+        "time": 6.299012696469318,
+        "xyz": [
+          4.000004255871563,
+          7.699204297732088,
+          4.000032572741035
+        ],
+        "depth": 12.300795702267912
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_63.h5",
+        "time": 6.299506348235001,
+        "xyz": [
+          4.000001552379713,
+          7.738951455434576,
+          3.9999967672046997
+        ],
+        "depth": 12.261048544565423
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_64.h5",
+        "time": 6.399012696469316,
+        "xyz": [
+          4.000004326335568,
+          7.502110123951242,
+          4.000033121742592
+        ],
+        "depth": 12.497889876048758
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_64.h5",
+        "time": 6.3995063482350165,
+        "xyz": [
+          4.000001572249719,
+          7.542206236038775,
+          3.9999967200784003
+        ],
+        "depth": 12.457793763961224
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_65.h5",
+        "time": 6.499012696469314,
+        "xyz": [
+          4.000004390506491,
+          7.304999154120084,
+          4.000033667481084
+        ],
+        "depth": 12.695000845879916
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_65.h5",
+        "time": 6.499506348235032,
+        "xyz": [
+          4.000001591620234,
+          7.3454442543817375,
+          3.9999966750017784
+        ],
+        "depth": 12.654555745618262
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_66.h5",
+        "time": 6.599012696469312,
+        "xyz": [
+          4.000004452049137,
+          7.107872779059715,
+          4.000034215792822
+        ],
+        "depth": 12.892127220940285
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_66.h5",
+        "time": 6.599506348235048,
+        "xyz": [
+          4.000001615780272,
+          7.148667137808396,
+          3.999996634220875
+        ],
+        "depth": 12.851332862191605
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_67.h5",
+        "time": 6.6990126964693095,
+        "xyz": [
+          4.00000452106861,
+          6.910733871679819,
+          4.000034770086896
+        ],
+        "depth": 13.089266128320181
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_67.h5",
+        "time": 6.699506348235063,
+        "xyz": [
+          4.000001637133212,
+          6.951876078404857,
+          3.9999965915563838
+        ],
+        "depth": 13.048123921595142
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_68.h5",
+        "time": 6.799012696469307,
+        "xyz": [
+          4.000004591114511,
+          6.713583795660181,
+          4.000035324063541
+        ],
+        "depth": 13.286416204339819
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_68.h5",
+        "time": 6.799506348235079,
+        "xyz": [
+          4.000001655683109,
+          6.755073018162893,
+          3.9999965479682498
+        ],
+        "depth": 13.244926981837107
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_69.h5",
+        "time": 6.899012696469305,
+        "xyz": [
+          4.000004653020134,
+          6.516423040000151,
+          4.000035874906603
+        ],
+        "depth": 13.483576959999848
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_69.h5",
+        "time": 6.899506348235095,
+        "xyz": [
+          4.000001678160554,
+          6.558259717326636,
+          3.9999965093435943
+        ],
+        "depth": 13.441740282673365
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_70.h5",
+        "time": 6.999012696469303,
+        "xyz": [
+          4.00000471608177,
+          6.319253512390605,
+          4.000036429856412
+        ],
+        "depth": 13.680746487609394
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_70.h5",
+        "time": 6.99950634823511,
+        "xyz": [
+          4.000001701734353,
+          6.361437266504656,
+          3.999996470576549
+        ],
+        "depth": 13.638562733495345
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_71.h5",
+        "time": 7.099012696469301,
+        "xyz": [
+          4.000004786300007,
+          6.122077974849084,
+          4.000036989398867
+        ],
+        "depth": 13.877922025150916
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_71.h5",
+        "time": 7.099506348235126,
+        "xyz": [
+          4.0000017206601965,
+          6.164607472322042,
+          3.9999964292868206
+        ],
+        "depth": 13.835392527677957
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_72.h5",
+        "time": 7.199012696469299,
+        "xyz": [
+          4.000004854518824,
+          5.924897738223022,
+          4.000037546607567
+        ],
+        "depth": 14.075102261776978
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_72.h5",
+        "time": 7.199506348235142,
+        "xyz": [
+          4.000001740780983,
+          5.967772548405392,
+          3.9999963918496255
+        ],
+        "depth": 14.032227451594608
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_73.h5",
+        "time": 7.299012696469297,
+        "xyz": [
+          4.000004915125285,
+          5.7277140153171,
+          4.000038102205294
+        ],
+        "depth": 14.272285984682899
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_73.h5",
+        "time": 7.299506348235157,
+        "xyz": [
+          4.000001765264462,
+          5.770934266248482,
+          3.9999963563976833
+        ],
+        "depth": 14.229065733751519
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_74.h5",
+        "time": 7.399012696469295,
+        "xyz": [
+          4.000004980174157,
+          5.530530200933214,
+          4.000038663512829
+        ],
+        "depth": 14.469469799066786
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_74.h5",
+        "time": 7.399506348235173,
+        "xyz": [
+          4.000001785451201,
+          5.57409489273458,
+          3.9999963179022267
+        ],
+        "depth": 14.42590510726542
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_75.h5",
+        "time": 7.4990126964692925,
+        "xyz": [
+          4.000005050923422,
+          5.333350133035875,
+          4.000039226875371
+        ],
+        "depth": 14.666649866964125
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_75.h5",
+        "time": 7.4995063482351885,
+        "xyz": [
+          4.0000018044968115,
+          5.3772578488478056,
+          3.999996280663534
+        ],
+        "depth": 14.622742151152195
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_76.h5",
+        "time": 7.59901269646929,
+        "xyz": [
+          4.000005116477268,
+          5.136176910883613,
+          4.000039786672066
+        ],
+        "depth": 14.863823089116387
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_76.h5",
+        "time": 7.599506348235204,
+        "xyz": [
+          4.0000018282776715,
+          5.180426915033538,
+          3.99999624757853
+        ],
+        "depth": 14.819573084966462
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_77.h5",
+        "time": 7.699012696469288,
+        "xyz": [
+          4.00000517697805,
+          4.939015091114062,
+          4.000040346246063
+        ],
+        "depth": 15.060984908885938
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_77.h5",
+        "time": 7.69950634823522,
+        "xyz": [
+          4.000001849879147,
+          4.98360651330675,
+          3.999996212365439
+        ],
+        "depth": 15.01639348669325
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_78.h5",
+        "time": 7.799012696469286,
+        "xyz": [
+          4.000005244535718,
+          4.7418726966434965,
+          4.000040912220119
+        ],
+        "depth": 15.258127303356503
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_78.h5",
+        "time": 7.799506348235235,
+        "xyz": [
+          4.000001868449329,
+          4.786803378906791,
+          3.9999961755501046
+        ],
+        "depth": 15.213196621093209
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_79.h5",
+        "time": 7.899012696469284,
+        "xyz": [
+          4.00000531506832,
+          4.544759032719572,
+          4.000041477774173
+        ],
+        "depth": 15.455240967280428
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_79.h5",
+        "time": 7.899506348235251,
+        "xyz": [
+          4.000001890540457,
+          4.590026279159451,
+          3.9999961433003097
+        ],
+        "depth": 15.409973720840549
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_80.h5",
+        "time": 7.999012696469282,
+        "xyz": [
+          4.000005378843854,
+          4.347685250164946,
+          4.000042039355446
+        ],
+        "depth": 15.652314749835053
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_80.h5",
+        "time": 7.999506348235267,
+        "xyz": [
+          4.00000191421473,
+          4.39328613868905,
+          3.9999961109668223
+        ],
+        "depth": 15.60671386131095
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_81.h5",
+        "time": 8.099012696469298,
+        "xyz": [
+          4.00000544081985,
+          4.150667771286159,
+          4.0000426026578015
+        ],
+        "depth": 15.849332228713841
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_81.h5",
+        "time": 8.099506348235247,
+        "xyz": [
+          4.000001933109174,
+          4.19659843857066,
+          3.999996075716751
+        ],
+        "depth": 15.80340156142934
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_82.h5",
+        "time": 8.199012696469314,
+        "xyz": [
+          4.000005510697903,
+          3.953730291057492,
+          4.000043170779407
+        ],
+        "depth": 16.046269708942507
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_82.h5",
+        "time": 8.199506348235227,
+        "xyz": [
+          4.000001952729943,
+          3.9999843998222286,
+          3.9999960433012105
+        ],
+        "depth": 16.000015600177772
+      }
+    },
+    {
+      "24": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut24_21795499/Data_83.h5",
+        "time": 8.29901269646933,
+        "xyz": [
+          4.000005579683526,
+          3.7569029431317817,
+          4.000043736423089
+        ],
+        "depth": 16.24309705686822
+      },
+      "32": {
+        "path": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/run_cut32_21795500/Data_83.h5",
+        "time": 8.299506348235207,
+        "xyz": [
+          4.0000019771883,
+          3.803472179704344,
+          3.999996013301629
+        ],
+        "depth": 16.196527820295657
+      }
+    }
+  ],
+  "pairing": "Each saved index in both runs, 0 through 83; no saved output omitted or repeated.",
+  "max_time_offset_ms": 0.013517174092588085,
+  "domain": {
+    "x": [
+      0,
+      8
+    ],
+    "y": [
+      0,
+      22
+    ],
+    "z": [
+      0,
+      8
+    ],
+    "display_depth": [
+      -2,
+      20
+    ]
+  },
+  "representation": "Full native central slices; full-volume stride-2 contours and translucent central sheet.",
+  "three_d_stride": 2,
+  "source_script_sha256": "de358f3e13f91fcaa9d4c4f927538588ae0b782818d04e33d26061534abc4be8",
+  "t_ref_s": 0.02738200290972702,
+  "u_ref_mm_s": 7.304067589918822,
+  "slowdown": 180,
+  "frames_folder": "/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/viz_full_domain_20261118/frames",
+  "warnings": [
+    "3D isosurfaces show selected levels, not all fluid.",
+    "Salinity and meltwater are absolute fields, not control-subtracted.",
+    "The diagnostic transport curve uses the existing scored grain-depth interval (from 2d)."
+  ]
+}

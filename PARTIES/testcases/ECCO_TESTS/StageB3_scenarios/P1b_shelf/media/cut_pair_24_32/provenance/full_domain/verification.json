@@ -1,0 +1,84 @@
+{
+  "status": "pass",
+  "all_84_outputs_present": true,
+  "all_252_pngs_valid": true,
+  "max_time_offset_ms": 0.013517174092588085,
+  "movies": [
+    {
+      "kind": "salinity",
+      "file": "Cut_cells_full_domain_salinity.mp4",
+      "bytes": 1877235,
+      "decoded_frames": 1362,
+      "duration_s": 45.4,
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "fps": 30.0,
+      "full_decode": "pass",
+      "png_frames": 84,
+      "slice_ranges": {
+        "24": [
+          21.390024185180664,
+          34.849998474121094
+        ],
+        "32": [
+          21.368152618408203,
+          34.849998474121094
+        ]
+      },
+      "sha256": "9b65178fb716638301a6e3761400c6c5034cb2fe415b946fb6d37f2fb5381185"
+    },
+    {
+      "kind": "meltwater",
+      "file": "Cut_cells_full_domain_meltwater.mp4",
+      "bytes": 1882014,
+      "decoded_frames": 1362,
+      "duration_s": 45.4,
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "fps": 30.0,
+      "full_decode": "pass",
+      "png_frames": 84,
+      "slice_ranges": {
+        "24": [
+          3.219646771412954e-13,
+          36.949180603027344
+        ],
+        "32": [
+          3.219646771412954e-13,
+          36.65315246582031
+        ]
+      },
+      "sha256": "689f3f776efc4fcdd75204cf9b2aa750f3b6c47c638d5a9d3d7248b92e737bd2"
+    },
+    {
+      "kind": "flow",
+      "file": "Cut_cells_full_domain_flow_settling.mp4",
+      "bytes": 3927739,
+      "decoded_frames": 1362,
+      "duration_s": 45.4,
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "fps": 30.0,
+      "full_decode": "pass",
+      "png_frames": 84,
+      "slice_ranges": {
+        "24": [
+          0.0,
+          14.326026916503906
+        ],
+        "32": [
+          0.0,
+          14.334823608398438
+        ]
+      },
+      "sha256": "6059ab85ed46c070abe1c864813d34219f5d9a060d0f33bb99a1ffe17c729928"
+    }
+  ],
+  "note": "The range checks cover all displayed 2D liquid samples; 3D isosurfaces use fixed levels."
+}
