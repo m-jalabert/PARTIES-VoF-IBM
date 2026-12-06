@@ -10,7 +10,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-COMMON = Path(__file__).resolve().parents[3] / 'common'
+COMMON = Path(__file__).resolve().parents[3] / 'tools'
 BASE = COMMON / 'base_cut24'
 ALLOWED = {'time_max'}                      # C1: may differ (the D16 rule recomputes it)
 NUM_TOL = 1e-12

@@ -1,13 +1,13 @@
 #!/bin/bash -l
-# JFM campaign job, rendered by common/jfm_submit.py from common/job_template.sh.
+# JFM campaign job, rendered by tools/jfm_submit.py from tools/job_template.sh.
 # Case @CASE@ (group @GROUP@, sub-step @SUBSTEP@). Submit from the stage directory.
 # Rules: job-id-unique run directory, plain mkdir (the job never deletes anything), one simulation
 # per directory (flock), stop-file watchdog before the wall limit, no requeue.
 #SBATCH --account=phy250167
 #SBATCH --cpus-per-task=1
 #SBATCH --no-requeue
-#SBATCH --output=@LOG_DIR@/jfm_%x_%j.out
-#SBATCH --error=@LOG_DIR@/jfm_%x_%j.err
+#SBATCH --output=@LOG_DIR@/@CASE@_%j.out
+#SBATCH --error=@LOG_DIR@/@CASE@_%j.err
 set -euo pipefail
 module purge
 module load gcc/11.2.0 openmpi/4.1.6 hdf5/1.10.7 fftw/3.3.8

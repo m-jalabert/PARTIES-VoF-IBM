@@ -1,0 +1,65 @@
+# JFM campaign: a sediment grain released beneath a melting ice-shelf base
+
+DNS campaign (PARTIES, `build_jfm_v6`, cut-cell scalars) for a JFM paper on
+**meltwater drag-down** and **melt enhancement** by sediment grains settling
+from a melting ice–ocean interface. It extends the accepted cut-cell P1b pair
+(cut24/cut32).
+
+| Read | For |
+|---|---|
+| [PLAN.md](PLAN.md) | The science plan (§1–5), workflow and storage (§6), steps and sub-steps (§7), open decisions (§9) |
+| `steps/<id>_<slug>/README.md` | A sub-step's approved plan and its live State |
+| `steps/<id>_<slug>/REPORT.md` | A sub-step's results, figures and decision |
+| `tools/registry.py` | All runs (`--refresh` for live Slurm state, `--find <case>` for paths) |
+
+**Working with it.** One conversation per sub-step: *"let's move with
+sub-step 0b of PhaseChange-ECCO"*. Claude boots from this page, presents the
+sub-step plan and waits for approval, then runs it to its report (PLAN §6.3).
+
+**Where data lives** (same relative path on every tier, PLAN §6.1):
+
+| Tier | Root | Holds |
+|---|---|---|
+| git (here) | `~/PARTIES/PARTIES/JFM_campaign/` | plans, tools, decks, scripts, reports, ledgers, figure data, figures, article |
+| scratch | `/anvil/scratch/x-mjalabert/JFM_campaign/steps/<id>_<slug>/` | `stage/`, `runs/`, `logs/`, `work/` (temporary, 30-day purge) |
+| project | `/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/` | `builds/`, `steps/<id>_<slug>/reduced/` |
+| Granite | `/granite/nsf/access/<project-code>/JFM_campaign/steps/<id>_<slug>/raw/` | full raw output as tar parts (Globus only) |
+
+## Status
+
+Each sub-step edits **only its own row**. States: `planned`,
+`plan-approved`, `running`, `analysing`, `review`, `done`, `skipped`.
+
+| Sub-step | State | Date | Report | Note |
+|---|---|---|---|---|
+| 0a | **done** | 2026-12-07 | [REPORT](steps/0a_case_builder/REPORT.md) | Tools ready; smoke bit-identical to cut24 (171 SU); accepted |
+| 0b | planned | | | |
+| 0c | planned | | | |
+| 0d | planned | | | Waits for the Granite set-up (§6.8) |
+| 0e | planned | | | |
+| 1a | planned | | | |
+| 1b | planned | | | |
+| 1c | planned | | | |
+| 2a | planned | | | |
+| 2b | planned | | | Go/no-go from 2a |
+| 2c | planned | | | |
+| 3a | planned | | | |
+| 3b | planned | | | |
+| 4a | planned | | | |
+| 4b | planned | | | |
+| 4c | planned | | | |
+| 5a | planned | | | |
+| 5b | planned | | | |
+| 6a | planned | | | |
+| 6b | planned | | | |
+| 7a | planned | | | |
+| 7b | planned | | | |
+| 8a | planned | | | Stretch goal |
+| 8b | planned | | | Stretch goal |
+| 9a | planned | | | |
+| 9b | planned | | | |
+| 9c | planned | | | |
+| 10a | planned | | | |
+| 10b | planned | | | |
+| 10c | planned | | | |
+| 10d | planned | | | |

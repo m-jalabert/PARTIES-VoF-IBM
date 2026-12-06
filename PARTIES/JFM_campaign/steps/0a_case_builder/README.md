@@ -1,8 +1,8 @@
 # Sub-step 0a: case builder, frozen build, submission and health tools
 
-**Plan:** `docs/md_files/NASA-JPL/JFM_P1b_CAMPAIGN_PLAN.md` §7 (step 0) and
+**Plan:** `JFM_campaign/PLAN.md` §7 (step 0) and
 §6.2–6.4. **Inputs:** the archived cut24 run (`run_cut24_21795499`) and
-`build_v6`. **State:** P7, REPORT.md written; awaiting the user's review.
+`build_v6`. **State:** **done** (report accepted 2026-12-07).
 
 ## Goal
 
@@ -13,10 +13,10 @@ reproduce the reference run exactly. No science and no new physics.
 
 1. **Frozen build `build_jfm_v6`.** Copy `P1b_shelf/build_v6` (binary
    `ea6dd098…5e6b`, identical to cut24's) to
-   `/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/build_jfm_v6/`, with
+   `/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/builds/build_jfm_v6/`, with
    a source tarball, `Boundary.scenario.h`, `make.def.generic` and a
    `SHA256SUMS` file. No recompilation.
-2. **`common/jfm_case.py`, the case builder.**
+2. **`tools/jfm_case.py`, the case builder.**
    - Base template = cut24's archived `parties.inp`, `p_mobile.inp`,
      `p_fixed.inp`, `stop.inp`, `Boundary.scenario.h` and `case.json`. The
      deck descends from edited snapshots, so `prepare.py`'s output is not
@@ -33,15 +33,15 @@ reproduce the reference run exactly. No science and no new physics.
    - Also writes the matched strip control (4×4 cells, buoyancy off, as for
      strip24c) and a `case.json` holding every nondimensional group of plan
      §2 (Ga, Re_p, w_s, δ_S/d, δ_T/d, Pe_S, Ri_L, St, the cost estimate).
-3. **`common/jfm_submit.py` and `common/job_template.sh`.**
+3. **`tools/jfm_submit.py` and `tools/job_template.sh`.**
    - The template is cut24's job script, generalised: job-id-unique run
-     directory under `/anvil/scratch/x-mjalabert/JFM_campaign/<group>/`,
+     directory under `/anvil/scratch/x-mjalabert/JFM_campaign/steps/<id>_<slug>/runs/`,
      plain `mkdir` with no `rm -rf`, the `flock` guard, the stop-file
      watchdog, `run.sha256`.
    - `jfm_submit.py` stages, submits and appends a row to the sub-step's
      `runs.csv`. It refuses to start a case again until the earlier run of
      that case is reduced, unless given `--force-new "<reason>"`.
-4. **`common/jfm_health.py`** (the D9 checks), from `ecco_profiles.csv`,
+4. **`tools/jfm_health.py`** (the D9 checks), from `ecco_profiles.csv`,
    `mobile.dat`, `run.log` and `sacct`:
    - finite fields;
    - liquid tracer ≥ −10⁻⁶;
@@ -52,8 +52,8 @@ reproduce the reference run exactly. No science and no new physics.
    - SU used.
 
    It prints PASS/WARN/FAIL with the numbers.
-5. **`common/registry.py`** (merged read-only view of all `runs.csv`) and
-   **`common/templates/`** (`SUBSTEP_README.md`, `REPORT.md`).
+5. **`tools/registry.py`** (merged read-only view of all `runs.csv`) and
+   **`tools/templates/`** (`SUBSTEP_README.md`, `REPORT.md`).
 6. **Smoke run `R0smoke_n24`:** the default case to t* = 0.5, submitted with
    `jfm_submit.py` on the same 640 ranks as cut24, so that bit-identity can be
    tested.
@@ -87,14 +87,14 @@ that ends at t* = 0.55.
 
 ## Deliverables
 
-- `common/`: the tools above.
+- `tools/`: the tools above.
 - `steps/0a_case_builder/`: this README, `REPORT.md`, `runs.csv`,
   `inputs/` (the smoke deck), `scripts/` (the regression and C6 checks),
   `ledger.json` (build sha256, the measured cost of the smoke run per
   M cells per t*).
 - No figures: this is an infrastructure sub-step.
 
-**Commits:** P3 (README + `common/` + smoke inputs), P8 (REPORT, ledger,
+**Commits:** P3 (README + `tools/` + smoke inputs), P8 (REPORT, ledger,
 runs.csv, the check scripts).
 
 ## State
@@ -125,3 +125,5 @@ runs.csv, the check scripts).
 - **Next:** the user reviews REPORT.md. Then: commit (P8), status `done`,
   delete the smoke run's scratch directory (with confirmation). Next
   sub-step: 0b.
+- 2026-12-07: report **accepted** by the user. Smoke run scratch deleted (user OK).
+  Campaign tree reorganised (see the note in REPORT.md); C1/C6 re-run: PASS.

@@ -1,6 +1,6 @@
 # Sub-step <id>: <title>
 
-**Plan:** `docs/md_files/NASA-JPL/JFM_P1b_CAMPAIGN_PLAN.md` §7 (step <N>),
+**Plan:** `JFM_campaign/PLAN.md` §7 (step <N>),
 §4.<x> (group). **Inputs:** <sub-steps whose REPORT.md this one uses; runs
 reused>. **State:** <P1 … P8, one line>; details in State at the end.
 
@@ -15,7 +15,7 @@ lines.>
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
-Built with `common/jfm_case.py <arguments>`; the decks are in `inputs/`.
+Built with `tools/jfm_case.py <arguments>`; the decks are in `inputs/`.
 
 ## Declared criteria (before any result)
 

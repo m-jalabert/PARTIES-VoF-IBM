@@ -37,7 +37,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-BUILD = Path('/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/build_jfm_v6')
+BUILD = Path('/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/builds/build_jfm_v6')
 VG = math.pi / 6
 
 

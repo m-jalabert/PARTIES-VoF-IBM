@@ -5,6 +5,12 @@
     python registry.py --status queued running
     python registry.py --refresh       # also show live Slurm state (does not edit any file)
     python registry.py --csv out.csv   # write the merged view
+    python registry.py --find cut24    # every tier's path for a case (latest run first)
+
+In Python: `from registry import find; find('H075_n24')` returns the rows,
+each with `paths` = {scratch, project, granite}. Analysis scripts locate runs
+this way and never hard-code a path. Every tier uses the same relative path
+(plan §6.1): steps/<id>_<slug>/{runs|reduced|raw}/<case>_<jobid>/.
 
 Each sub-step owns its runs.csv and is the only writer of its rows (plan §6.3).
 """
@@ -25,6 +31,27 @@ def rows():
     return out
 
 
+SCRATCH = '/anvil/scratch/x-mjalabert/JFM_campaign'
+PROJECT = '/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign'
+GRANITE = '/granite/nsf/access/<project-code>/JFM_campaign'   # set once the allocation exists
+
+
+def find(case):
+    """All registered runs of a case, latest first, with their path on each tier."""
+    out = []
+    for r in rows():
+        if r['case'] != case:
+            continue
+        sub = next(STEPS.glob(f"{r['substep']}_*")).name
+        rel = f"steps/{sub}"
+        name = f"{r['case']}_{r['jobid']}"
+        r['paths'] = dict(scratch=r.get('run_dir') or f'{SCRATCH}/{rel}/runs/{name}',
+                          project=r.get('project_dir') or f'{PROJECT}/{rel}/reduced/{name}',
+                          granite=r.get('granite_path') or f'{GRANITE}/{rel}/raw/{name}')
+        out.append(r)
+    return sorted(out, key=lambda r: r['submitted_utc'], reverse=True)
+
+
 def slurm_states(ids):
     if not ids:
         return {}
@@ -38,7 +65,14 @@ def main():
     p.add_argument('--status', nargs='*')
     p.add_argument('--refresh', action='store_true')
     p.add_argument('--csv')
+    p.add_argument('--find')
     a = p.parse_args()
+    if a.find:
+        for r in find(a.find):
+            print(f"{r['case']} job {r['jobid']} ({r['substep']}, {r['status']})")
+            for tier, path in r['paths'].items():
+                print(f'  {tier:8s} {path}')
+        return
     rs = rows()
     if a.status:
         rs = [r for r in rs if r['status'] in a.status]

@@ -5,9 +5,11 @@
         --nodes 5 --hours 0.67 [--partition wholenode] [--dry-run] [--control]
 
 * Copies the decks and the frozen build (sha256-checked against
-  build_jfm_v6/SHA256SUMS) into a new stage directory
-  /anvil/scratch/x-mjalabert/JFM_campaign/_stage/<case>_<UTC time>.
-* Renders common/job_template.sh, submits with sbatch from the stage.
+  builds/build_jfm_v6/SHA256SUMS) into a new stage directory.
+* Renders tools/job_template.sh, submits with sbatch from the stage.
+* Scratch layout (same relative path on every tier, plan §6.1):
+  /anvil/scratch/x-mjalabert/JFM_campaign/steps/<id>_<slug>/
+      stage/<case>_<UTC stamp>/   runs/<case>_<jobid>/   logs/<case>_<jobid>.out|.err
 * Appends a row to steps/<substep>_*/runs.csv.
 * Refuses a case whose earlier run is not reduced (status != reduced/archived/
   raw-deleted/failed), unless --force-new "<reason>".
@@ -26,7 +28,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 STEPS = HERE.parent / 'steps'
 SCRATCH = Path('/anvil/scratch/x-mjalabert/JFM_campaign')
-BUILD = Path('/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/build_jfm_v6')
+BUILD = Path('/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/builds/build_jfm_v6')
 COLUMNS = ['case', 'group', 'substep', 'jobid', 'status', 'submitted_utc', 'partition', 'nodes', 'ranks',
            'wall_hours', 'su_estimate', 'su_used', 'build_sha256', 'stage_dir', 'run_dir', 'project_dir',
            'granite_path', 'globus_task', 'tar_parts', 'archived_bytes', 'health', 'params_json', 'notes']
@@ -85,7 +87,8 @@ def main():
     if sha256(BUILD / 'parties') != sums['parties']:
         raise SystemExit('build_jfm_v6/parties does not match its SHA256SUMS')
     stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
-    stage = SCRATCH / '_stage' / f'{case}_{stamp}'
+    sdir = SCRATCH / 'steps' / substep_dir(a.substep).name
+    stage = sdir / 'stage' / f'{case}_{stamp}'
     stage.mkdir(parents=True)
     for f in ('parties.inp', 'p_mobile.inp', 'p_fixed.inp', 'stop.inp', 'Boundary.scenario.h'):
         shutil.copy2(src / f, stage / f)
@@ -97,9 +100,9 @@ def main():
                 su_cap=round(nodes * 128 * a.hours, 1) if a.partition in ('wholenode', 'wide') else round(ranks * a.hours, 1),
                 su_estimate=su_est, staged_utc=stamp, force_new=a.force_new)
     (stage / 'plan.json').write_text(json.dumps(plan, indent=2) + '\n')
-    log_dir = SCRATCH / 'logs'
+    log_dir = sdir / 'logs'
     log_dir.mkdir(parents=True, exist_ok=True)
-    run_root = SCRATCH / group
+    run_root = sdir / 'runs'
     job = (HERE / 'job_template.sh').read_text()
     for k, v in dict(CASE=case, GROUP=group, SUBSTEP=a.substep, LOG_DIR=log_dir, RUN_ROOT=run_root).items():
         job = job.replace(f'@{k}@', str(v))

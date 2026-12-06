@@ -1,6 +1,14 @@
 # Sub-step 0a: case builder, frozen build, submission and health tools — report
 
-**Date:** 2026-12-07. **Status:** review (awaiting the user).
+> **Paths updated 2026-12-07 (after acceptance).** The campaign moved to
+> `PARTIES/JFM_campaign/` and `common/` became `tools/`. The build moved to
+> `…/JFM_campaign/builds/build_jfm_v6/` with its checksums re-verified, and
+> scratch now follows `steps/<id>_<slug>/{stage,runs,logs}`. Results and
+> verdicts are unchanged: C1 and C6 were re-run after the move and still
+> PASS (`results/check_decks.json`).
+
+**Date:** 2026-12-07. **Status:** **accepted by the user on 2026-12-07.**
+Smoke run scratch deleted with the user's OK.
 **Commits:** `22879ef7`, `eea38b93`, `78f759a9`, `a5e85da8`, + this report.
 
 ## 1. Goal
@@ -15,21 +23,19 @@ science, no new physics, no figures.
 |---|---|---|---|---|---|---|---|
 | `R0smoke_n24` (cut24 physics, t* = 0.5) | 22581243 | 192×528×192, 640 ranks | 171 | 16 min | PASS | no (validation run) | no (validation run) |
 
-Its raw output (38 GB) is at
-`/anvil/scratch/x-mjalabert/JFM_campaign/R/R0smoke_n24_22581243`; it will
-be deleted after the user confirms.
+Its raw output (38 GB) was deleted on 2026-12-07 with the user's OK.
 
 ## 3. What was built
 
 | Tool | Location | Role |
 |---|---|---|
-| Frozen build | `/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/build_jfm_v6/` | cut24's binary, Makefile, `make.def.generic`, `Boundary.scenario.h`, source tarball, `SHA256SUMS` |
-| Base deck | `common/base_cut24/` | cut24's archived `parties.inp`, `p_mobile.inp`, `p_fixed.inp`, `stop.inp`, `Boundary.scenario.h`, `case.json`, strip24c's deck; sha256 equal to the run's own `run.sha256` |
-| `jfm_case.py` | `common/` | Case builder. It recomputes only the keys that depend on the physics, the geometry, the resolution or the run length; every other key is copied from the base. The physics is `prepare.py`'s, parametrised. It writes a `case.json` with every nondimensional group, the cost and storage estimates, and the matched strip control |
-| `jfm_submit.py` + `job_template.sh` | `common/` | Stage → sbatch → a `runs.csv` row. Job-id-unique run directories, no deletion, `flock`, stop-file watchdog. It refuses to start an unreduced case again without `--force-new` |
-| `jfm_health.py` | `common/` | Checks H1–H11 (plan D9) from the profiles, `mobile.dat`, `dthistory.dat`, `run.log`, `sacct`, and the closed-cell content (cut-cell geometry compiled from the frozen source) |
-| `registry.py` | `common/` | Read-only merged view of every `runs.csv`, with live Slurm state |
-| Templates | `common/templates/` | `SUBSTEP_README.md`, `REPORT.md` |
+| Frozen build | `/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/builds/build_jfm_v6/` | cut24's binary, Makefile, `make.def.generic`, `Boundary.scenario.h`, source tarball, `SHA256SUMS` |
+| Base deck | `tools/base_cut24/` | cut24's archived `parties.inp`, `p_mobile.inp`, `p_fixed.inp`, `stop.inp`, `Boundary.scenario.h`, `case.json`, strip24c's deck; sha256 equal to the run's own `run.sha256` |
+| `jfm_case.py` | `tools/` | Case builder. It recomputes only the keys that depend on the physics, the geometry, the resolution or the run length; every other key is copied from the base. The physics is `prepare.py`'s, parametrised. It writes a `case.json` with every nondimensional group, the cost and storage estimates, and the matched strip control |
+| `jfm_submit.py` + `job_template.sh` | `tools/` | Stage → sbatch → a `runs.csv` row. Job-id-unique run directories, no deletion, `flock`, stop-file watchdog. It refuses to start an unreduced case again without `--force-new` |
+| `jfm_health.py` | `tools/` | Checks H1–H11 (plan D9) from the profiles, `mobile.dat`, `dthistory.dat`, `run.log`, `sacct`, and the closed-cell content (cut-cell geometry compiled from the frozen source) |
+| `registry.py` | `tools/` | Read-only merged view of every `runs.csv`, with live Slurm state |
+| Templates | `tools/templates/` | `SUBSTEP_README.md`, `REPORT.md` |
 | Checks | `steps/0a_case_builder/scripts/` | `check_decks.py` (C1, C6), `check_smoke.py` (C3) |
 
 ## 4. Declared criteria
@@ -96,5 +102,5 @@ The tools are ready.
   build and deck conventions exactly.
 - Every later sub-step builds decks with `jfm_case.py`, submits with
   `jfm_submit.py` and checks with `jfm_health.py`.
-- **Proposed:** delete the smoke run's scratch directory (38 GB) once the
-  user accepts this report.
+- The smoke run's scratch directory (38 GB) was deleted on 2026-12-07 with
+  the user's OK.

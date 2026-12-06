@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """JFM campaign case builder (sub-step 0a).
 
-Base = the archived cut24 deck (common/base_cut24/, sha256-checked against the
+Base = the archived cut24 deck (tools/base_cut24/, sha256-checked against the
 run's own run.sha256).  Only keys that depend on the physical parameters, the
 geometry, the resolution or the run length are rewritten; every other key is
 copied verbatim.  The physics is a parametrised port of
@@ -227,7 +227,7 @@ def build(a):
     base = (BASE / 'parties.inp').read_text()
     body = '\n'.join(base.splitlines()[1:]) + '\n'          # drop the cut24 header line
     deck = apply(body, {**phys_keys, **geo_keys, **num_keys, **run_keys})
-    header = f'# {a.case}: JFM campaign, group {a.group}, built by common/jfm_case.py. See case.json.\n'
+    header = f'# {a.case}: JFM campaign, group {a.group}, built by tools/jfm_case.py. See case.json.\n'
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=False)
     (out / 'parties.inp').write_text(header + deck)
@@ -235,8 +235,8 @@ def build(a):
     for f in ('p_fixed.inp', 'stop.inp', 'Boundary.scenario.h'):
         shutil.copy2(BASE / f, out / f)
     record = dict(
-        case=a.case, group=a.group, builder='common/jfm_case.py',
-        base='common/base_cut24 (cut24, job 21795499)',
+        case=a.case, group=a.group, builder='tools/jfm_case.py',
+        base='tools/base_cut24 (cut24, job 21795499)',
         parameters=dict(d_mm=a.d, gap_d=a.gap, L_d=L, H_d=H, n_per_d=n, cn_from=n_cn, Sc=a.sc,
                         CT_M_C=a.ct_m, ustar_cm_s=a.ustar, t_end=t_end, output_dt=out_dt,
                         max_dt=max_dt),
