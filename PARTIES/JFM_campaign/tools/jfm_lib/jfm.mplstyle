@@ -1,0 +1,54 @@
+# JFM figure style (sub-step 0c). Sources and reasons: steps/0c_analysis_lib/results/jfm_guidelines.md
+# Figures are drawn at final print size: full width = JFM \textwidth = 32 pc = 5.31 in.
+# Font: STIX (Times-compatible, matches the newtx text/math of jfm.cls); 9 pt (Cambridge artwork guide).
+font.family        : serif
+font.serif         : STIXGeneral, Times New Roman, Times, DejaVu Serif
+mathtext.fontset   : stix
+font.size          : 9
+axes.labelsize     : 9
+axes.titlesize     : 9
+xtick.labelsize    : 9
+ytick.labelsize    : 9
+legend.fontsize    : 8
+legend.frameon     : False
+legend.handlelength: 2.2
+# Lines: nothing thinner than 0.5 pt (JFM minimum); data lines ~1 pt (artwork guide)
+axes.linewidth     : 0.6
+lines.linewidth    : 1.0
+lines.markersize   : 3.5
+patch.linewidth    : 0.6
+hatch.linewidth    : 0.5
+grid.linewidth     : 0.5
+xtick.major.width  : 0.6
+ytick.major.width  : 0.6
+xtick.minor.width  : 0.5
+ytick.minor.width  : 0.5
+xtick.major.size   : 3
+ytick.major.size   : 3
+xtick.minor.size   : 1.6
+ytick.minor.size   : 1.6
+xtick.direction    : in
+ytick.direction    : in
+xtick.top          : True
+ytick.right        : True
+axes.spines.top    : True
+axes.spines.right  : True
+axes.grid          : False
+axes.formatter.use_mathtext : True
+axes.formatter.limits : -3, 4
+# Colour-blind-safe cycle (Okabe-Ito); every figure also varies line style or marker
+axes.prop_cycle    : cycler('color', ['0072B2', 'D55E00', '009E73', 'CC79A7', 'E69F00', '56B4E9', '000000'])
+image.cmap         : cividis
+# Output: vector PDF, embedded TrueType (no Type 3), RGB, white background
+pdf.fonttype       : 42
+ps.fonttype        : 42
+svg.fonttype       : none
+savefig.dpi        : 600
+savefig.format     : pdf
+savefig.bbox       : standard
+savefig.facecolor  : white
+figure.facecolor   : white
+figure.dpi         : 150
+figure.constrained_layout.use : True
+figure.constrained_layout.h_pad : 0.02
+figure.constrained_layout.w_pad : 0.02

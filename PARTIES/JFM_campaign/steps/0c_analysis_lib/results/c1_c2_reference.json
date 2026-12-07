@@ -1,0 +1,456 @@
+{
+ "criterion": "C1+C2",
+ "scalars": 61,
+ "matched": 61,
+ "worst_relative": 0.0,
+ "failures": [],
+ "extra_keys": [],
+ "raw_files_opened": [],
+ "files_opened": [
+  "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n24_21795499/provenance/case.json",
+  "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n24_21795499/provenance/parties.inp",
+  "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n24_21795499/timeseries/ecco_profiles.csv",
+  "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n24_21795499/timeseries/mobile.dat",
+  "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n24_ctrl_21795501/run/ecco_profiles.csv",
+  "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n24_ctrl_21795501/run/parties.inp",
+  "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n32_21795500/provenance/case.json",
+  "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n32_21795500/provenance/parties.inp",
+  "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n32_21795500/timeseries/ecco_profiles.csv",
+  "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n32_21795500/timeseries/mobile.dat",
+  "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n32_ctrl_21795502/run/ecco_profiles.csv",
+  "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n32_ctrl_21795502/run/parties.inp",
+  "/home/x-mjalabert/PARTIES/PARTIES/JFM_campaign/steps/0a_case_builder/runs.csv",
+  "/home/x-mjalabert/PARTIES/PARTIES/JFM_campaign/steps/0b_reduction/runs.csv"
+ ],
+ "rows": [
+  {
+   "key": "end_time_star",
+   "publication": 8.3,
+   "jfm_lib": 8.3,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "end_time_ms",
+   "publication": 227.27062415073425,
+   "jfm_lib": 227.27062415073425,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.24.net_ice_loss_d3",
+   "publication": 0.18369686013497244,
+   "jfm_lib": 0.18369686013497244,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.24.control_loss_d3",
+   "publication": 0.18048965987095045,
+   "jfm_lib": 0.18048965987095045,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.24.additional_loss_d3",
+   "publication": 0.003207200264021992,
+   "jfm_lib": 0.003207200264021992,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.24.additional_loss_grain_volumes",
+   "publication": 0.006125301306056783,
+   "jfm_lib": 0.006125301306056783,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.24.enhancement_percent",
+   "publication": 1.776944045611882,
+   "jfm_lib": 1.776944045611882,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.24.equivalent_retreat_um",
+   "publication": 0.574052687921789,
+   "jfm_lib": 0.574052687921789,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.24.additional_retreat_nm",
+   "publication": 10.022500825068725,
+   "jfm_lib": 10.022500825068725,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.24.interval_mean_rate_first_um_s",
+   "publication": 2.1617087722363397,
+   "jfm_lib": 2.1617087722363397,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.24.interval_mean_rate_last_um_s",
+   "publication": 2.58963567381616,
+   "jfm_lib": 2.58963567381616,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.32.net_ice_loss_d3",
+   "publication": 0.18632236970333338,
+   "jfm_lib": 0.18632236970333338,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.32.control_loss_d3",
+   "publication": 0.18318242109100424,
+   "jfm_lib": 0.18318242109100424,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.32.additional_loss_d3",
+   "publication": 0.0031399486123291354,
+   "jfm_lib": 0.0031399486123291354,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.32.additional_loss_grain_volumes",
+   "publication": 0.005996860112480632,
+   "jfm_lib": 0.005996860112480632,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.32.enhancement_percent",
+   "publication": 1.714110226094906,
+   "jfm_lib": 1.714110226094906,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.32.equivalent_retreat_um",
+   "publication": 0.5822574053229168,
+   "jfm_lib": 0.5822574053229168,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.32.additional_retreat_nm",
+   "publication": 9.812339413528548,
+   "jfm_lib": 9.812339413528548,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.32.interval_mean_rate_first_um_s",
+   "publication": 2.284346731667237,
+   "jfm_lib": 2.284346731667237,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "melting.32.interval_mean_rate_last_um_s",
+   "publication": 2.6019867875861205,
+   "jfm_lib": 2.6019867875861205,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "transport.2.peak24_grain_volumes",
+   "publication": 0.43076407528870236,
+   "jfm_lib": 0.43076407528870236,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "transport.2.peak32_grain_volumes",
+   "publication": 0.42455293447677367,
+   "jfm_lib": 0.42455293447677367,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "transport.2.normalized_difference_percent",
+   "publication": 1.4472910872870364,
+   "jfm_lib": 1.4472910872870364,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "transport.4.peak24_grain_volumes",
+   "publication": 0.9700399637362485,
+   "jfm_lib": 0.9700399637362485,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "transport.4.peak32_grain_volumes",
+   "publication": 0.9721711721821141,
+   "jfm_lib": 0.9721711721821141,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "transport.4.normalized_difference_percent",
+   "publication": 0.36039822039250025,
+   "jfm_lib": 0.36039822039250025,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "transport.6.peak24_grain_volumes",
+   "publication": 0.5733389444744236,
+   "jfm_lib": 0.5733389444744236,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "transport.6.peak32_grain_volumes",
+   "publication": 0.5776095880113484,
+   "jfm_lib": 0.5776095880113484,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "transport.6.normalized_difference_percent",
+   "publication": 0.7578742371426926,
+   "jfm_lib": 0.7578742371426926,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "transport.8.peak24_grain_volumes",
+   "publication": 0.21222140410275891,
+   "jfm_lib": 0.21222140410275891,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "transport.8.peak32_grain_volumes",
+   "publication": 0.21541043141768015,
+   "jfm_lib": 0.21541043141768015,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "transport.8.normalized_difference_percent",
+   "publication": 1.5026888208585654,
+   "jfm_lib": 1.5026888208585654,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "transport.12.peak24_grain_volumes",
+   "publication": 0.016546504239153447,
+   "jfm_lib": 0.016546504239153447,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "transport.12.peak32_grain_volumes",
+   "publication": 0.017322776844335995,
+   "jfm_lib": 0.017322776844335995,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "transport.12.normalized_difference_percent",
+   "publication": 4.691459863441606,
+   "jfm_lib": 4.691459863441606,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "flux_profiles.flux_vS_at_4d",
+   "publication": 1.589564610307565,
+   "jfm_lib": 1.589564610307565,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "flux_profiles.flux_vtracer_at_4d",
+   "publication": 1.5983688070962774,
+   "jfm_lib": 1.5983688070962774,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "flux_profiles.flux_vS_at_8d",
+   "publication": 7.851476962115206,
+   "jfm_lib": 7.851476962115206,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "flux_profiles.flux_vtracer_at_8d",
+   "publication": 7.8526057164138425,
+   "jfm_lib": 7.8526057164138425,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "flux_profiles.flux_vS_at_12d",
+   "publication": 8.148403535842002,
+   "jfm_lib": 8.148403535842002,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "flux_profiles.flux_vtracer_at_12d",
+   "publication": 8.148795478115597,
+   "jfm_lib": 8.148795478115597,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "stratification.24_mean_S_max_abs_change",
+   "publication": 0.14980339957248692,
+   "jfm_lib": 0.14980339957248692,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "stratification.32_mean_S_max_abs_change",
+   "publication": 0.15041005937787447,
+   "jfm_lib": 0.15041005937787447,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "stratification.24_mean_T_max_abs_change",
+   "publication": 0.0058087347458219436,
+   "jfm_lib": 0.0058087347458219436,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "stratification.32_mean_T_max_abs_change",
+   "publication": 0.005845380433870281,
+   "jfm_lib": 0.005845380433870281,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "dynamics.24.final_depth_mm",
+   "publication": 3.2490079434667742,
+   "jfm_lib": 3.2490079434667742,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "dynamics.24.final_speed_mm_s",
+   "publication": 14.357832564805317,
+   "jfm_lib": 14.357832564805317,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "dynamics.24.max_speed_mm_s",
+   "publication": 14.38929486862285,
+   "jfm_lib": 14.38929486862285,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "dynamics.24.accumulated_viscous_dissipation_per_Vg",
+   "publication": 821.901580606442,
+   "jfm_lib": 821.901580606442,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "dynamics.24.control_peak_dissipation_per_Vg",
+   "publication": 0.0,
+   "jfm_lib": 0.0,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "dynamics.32.final_depth_mm",
+   "publication": 3.239499520741264,
+   "jfm_lib": 3.239499520741264,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "dynamics.32.final_speed_mm_s",
+   "publication": 14.342299526459193,
+   "jfm_lib": 14.342299526459193,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "dynamics.32.max_speed_mm_s",
+   "publication": 14.370950016516929,
+   "jfm_lib": 14.370950016516929,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "dynamics.32.accumulated_viscous_dissipation_per_Vg",
+   "publication": 825.6063633260011,
+   "jfm_lib": 825.6063633260011,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "dynamics.32.control_peak_dissipation_per_Vg",
+   "publication": 0.0,
+   "jfm_lib": 0.0,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "settling_difference_percent",
+   "publication": 0.4333408555158396,
+   "jfm_lib": 0.4333408555158396,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "salt.24.max_relative_drift",
+   "publication": 2.1599145816342258e-07,
+   "jfm_lib": 2.1599145816342258e-07,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "salt.24.control_max_relative_drift",
+   "publication": 6.627813158830294e-08,
+   "jfm_lib": 6.627813158830294e-08,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "salt.32.max_relative_drift",
+   "publication": 1.2152504235816234e-07,
+   "jfm_lib": 1.2152504235816234e-07,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "salt.32.control_max_relative_drift",
+   "publication": 5.268506057192906e-08,
+   "jfm_lib": 5.268506057192906e-08,
+   "rel": 0.0,
+   "status": "ok"
+  },
+  {
+   "key": "worst_flux_difference_percent",
+   "publication": 8.148795478115597,
+   "jfm_lib": 8.148795478115597,
+   "rel": 0.0,
+   "status": "ok"
+  }
+ ],
+ "C1_pass": true,
+ "C2_pass": true
+}
