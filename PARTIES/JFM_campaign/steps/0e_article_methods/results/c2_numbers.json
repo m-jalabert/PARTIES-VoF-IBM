@@ -1,0 +1,57 @@
+{
+ "files": [
+  "main.tex",
+  "sections/01_introduction.tex",
+  "sections/02_formulation.tex",
+  "sections/03_numerics.tex",
+  "sections/04_reference.tex",
+  "sections/05_standoff.tex",
+  "sections/06_concentration.tex",
+  "sections/07_size_forcing_schmidt.tex",
+  "sections/08_upscaling.tex",
+  "sections/09_conclusions.tex",
+  "sections/appA_cutcells.tex",
+  "sections/appB_credibility.tex",
+  "tables/tab01_setup.tex"
+ ],
+ "ledger_calls": 182,
+ "offending": 0,
+ "items": [],
+ "allowlist": [
+  {
+   "pattern": "0\\.15\\\\,\\\\Rey_p\\^\\{0\\.687\\}|\\\\Ga\\^2/18",
+   "why": "Schiller-Naumann correlation constants (Clift et al. 1978)",
+   "matches": 2
+  },
+  {
+   "pattern": "\\\\pi d\\^3/6|d\\^2/10",
+   "why": "sphere volume and moment of inertia",
+   "matches": 2
+  },
+  {
+   "pattern": "\\\\t?frac\\{[0-9]\\}\\{[0-9]+\\}",
+   "why": "small rational constant of a formula (3/2 and 1/2 in the Cahn-Hilliard potential)",
+   "matches": 3
+  },
+  {
+   "pattern": "\\^\\{-?[1-4](/[0-9])?\\}|\\^[1-4]",
+   "why": "integer or half-integer exponent of a unit or formula",
+   "matches": 52
+  },
+  {
+   "pattern": "(?<![\\w.{])[1-9](?=\\\\(?:sqrt|delta|pi|nu|kappa|,))",
+   "why": "single-digit coefficient of a symbol in a formula (2\\delta, 2\\sqrt2)",
+   "matches": 2
+  },
+  {
+   "pattern": "TEOS-10",
+   "why": "name of the seawater standard",
+   "matches": 2
+  },
+  {
+   "pattern": "<math integers 0-2>",
+   "why": "structural integers inside mathematics",
+   "matches": 40
+  }
+ ]
+}

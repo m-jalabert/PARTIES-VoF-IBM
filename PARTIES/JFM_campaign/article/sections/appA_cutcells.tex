@@ -1,0 +1,63 @@
+% Plan sub-step 0e. Sources: P1b record section 8.14 (dev6, dev7), dev6_full.json, dev7_full.json;
+% figure A1: steps/0e_article_methods/scripts/figA1_cutcell_validation.py.
+\section{Validation of the moving cut cells}\label{app:cutcells}
+
+The cut-cell scheme of \S\,\ref{sec:cutcells} was tested in a reduced box before the production
+runs. The box is $\LG{valid.box.Lx}\times\LG{valid.box.Ly}\times\LG{valid.box.Lx}\,d$, with an ice
+block \LG{valid.box.ice}\,$d$ thick and the grain starting \LG{valid.box.gap}\,$d$ below it; the
+physical parameters, the band and the timestep are those of the reference case (table~\ref{tab:setup}).
+Each test runs to $t=\LG{valid.box.t_end}$, the early stage in which the grain accelerates out of
+the sublayer, at $\LG{valid.box.cells_per_d.n24}$ and $\LG{valid.box.cells_per_d.n32}$ cells per $d$. The criteria below were fixed before the tests were run; figure~\ref{fig:cutcells}
+shows the time series.
+
+\para{Non-interference.} With the cut cells switched off, the code reproduces the earlier
+version bit for bit in \LG{valid.dev6.regressions} regression cases, and the version that adds the
+salt cut cells reproduces its predecessors in \LG{valid.dev7.regressions} cases. With the cut cells on for the tracer
+only, every other field and the path of the grain are bit-identical to the run without them in
+\LG{valid.dev6.passive_arms} cases: the tracer is passive.
+
+\para{Uniform field.} A tracer that starts uniform, $c=1$, with its melting source switched off, must stay
+uniform as the grain moves through it, which tests the volume balance~\eqref{eq:gcl}. Over cells with
+$\alpha\geqslant\LG{valid.crit.alpha_min}$ the largest departure is
+$\max|c-1|=\LG{valid.dev6.uniform_max_dev}$ (criterion $\LG{valid.crit.uniform}$; figure~\ref{fig:cutcells}\textit{a}),
+and the inventory $\sum\alpha c\,\Delta V$ changes by a relative \LG{valid.dev6.uniform_content_drift}.
+
+\para{Salt and tracer equivalence.} In a twin without ice, where the sublayer is prescribed
+below the lid and there is no melting, \eqref{eq:salt} and \eqref{eq:tracer} are the same discrete
+equation (\S\,\ref{sec:cutcells}), and $s+c=1$ must hold to solver precision. The largest departure
+is $\max|s+c-1|=\LG{valid.dev7.S_plus_c_max}$ (criterion $\LG{valid.crit.twin}$;
+figure~\ref{fig:cutcells}\textit{b}), and the salt inventory of the twin drifts by a relative
+\LG{valid.dev7.salt_drift.twin}.
+
+\para{No storage in the grain.} Cells closed by the grain
+($\alpha\leqslant\LG{valid.crit.alpha_closed}$) must hold no scalar. The tracer they hold never exceeds
+\LG{valid.dev6.closed_tracer_max.n24}\,$\Vg$ and \LG{valid.dev6.closed_tracer_max.n32}\,$\Vg$ at the two
+resolutions, and the salt \LG{valid.dev7.closed_salt_max.n24} and \LG{valid.dev7.closed_salt_max.n32}
+(in grain volumes of mixed-layer water; criterion $\LG{valid.crit.closed_tracer}\,\Vg$;
+figure~\ref{fig:cutcells}\textit{c}). The diffuse support used before held
+\LG{valid.dev6.v4_support_content.n24}\,$\Vg$ of tracer at the same time.
+
+\para{Transport.} The quantity of interest, the excess meltwater $M_D$ below a plane
+\LG{valid.depth}\,$d$ under the initial interface, reaches \LG{valid.dev6.excess_below_2d.n24}\,$\Vg$
+and \LG{valid.dev6.excess_below_2d.n32}\,$\Vg$ at the two resolutions: they differ by
+\LG{valid.dev6.transport_diff_pct}\,\%, against \LG{valid.dev6.v4_transport_diff_pct}\,\% with the
+diffuse support (figure~\ref{fig:cutcells}\textit{d}). The cut cells also carry more meltwater down,
+because the support had held part of the dragged layer inside the grain. The corresponding
+resolution difference of the salt deficit below the same plane falls from
+\LG{valid.dev7.salt_24_32_pct.v4}\,\% to \LG{valid.dev7.salt_24_32_pct.cut}\,\%. Moving the salt onto
+cut cells changes the position of the grain at the end of the test by \LG{valid.dev7.settling_change}\,$d$.
+
+\para{Solver health.} Every implicit scalar solve converged in at most \LG{valid.dev6.cg_max_it}
+iterations, and every projection reached a relative residual of at most \LG{valid.dev6.proj_tol_max}.
+
+\begin{figure}
+  \centerline{\includegraphics{figA1_cutcell_validation}}
+  \caption{Tests of the moving cut cells in the reduced box. (\textit{a}) Largest departure of an
+  initially uniform tracer from $c=1$ over open cells. (\textit{b}) Largest departure from
+  $s+c=1$ in the twin without ice. (\textit{c}) Tracer (lines) and salt (lines with squares) held by
+  closed cells, in grain volumes. (\textit{d}) Excess meltwater below the plane
+  \LG{valid.depth}\,$d$ under the interface with cut cells (thick lines) and with the earlier diffuse
+  support (thin lines). Blue solid lines, $\LG{valid.box.cells_per_d.n24}$ cells per $d$; vermilion dashed
+  lines, $\LG{valid.box.cells_per_d.n32}$. Dashed grey lines mark the declared criteria.}
+  \label{fig:cutcells}
+\end{figure}

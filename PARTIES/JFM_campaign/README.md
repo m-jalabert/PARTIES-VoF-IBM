@@ -36,7 +36,7 @@ Each sub-step edits **only its own row**. States: `planned`,
 | 0b | **done** | 2026-12-07 | [REPORT](steps/0b_reduction/REPORT.md) | Reduced pair + strips; publication numbers byte-identical; 3 SU; raw cut pair in JFM_campaign/…/0b_reduction/raw; accepted |
 | 0c | **done** | 2026-12-07 | [REPORT](steps/0c_analysis_lib/REPORT.md) | jfm_lib + JFM style + ledger; C1 bit-identical (61/61); D3 core–ring footprint, D8 Sh_ex ≈ 18; 0 SU; accepted |
 | 0d | planned | | | Waits for the Granite set-up (§6.8) |
-| 0e | planned | | | |
+| 0e | done | 2026-12-07 | [REPORT](steps/0e_article_methods/REPORT.md) | `article/` compiles (JFM class); §2, §3, Table 1, App. A drafted; 0 numerals outside the ledger; 22 verified refs; 0 SU |
 | 1a | planned | | | |
 | 1b | planned | | | |
 | 1c | planned | | | |

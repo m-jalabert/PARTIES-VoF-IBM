@@ -1,0 +1,37 @@
+% Table 1: set-up and parameters. Every value is a ledger macro (plan 0e, C2/C3);
+% sources in steps/0e_article_methods/ledger.json.
+\begin{table}
+  \begin{center}
+  \begin{tabular}{@{}lll@{\hspace{0.8em}}lll@{}}
+    \multicolumn{6}{@{}l}{\textit{Dimensional inputs}}\\[2pt]
+    Pressure & $p$ & \LG{setup.pressure}\,dbar & Grain diameter & $d$ & \LG{setup.d}\,mm\\
+    Mixed layer & $T_M$, $S_M$ & \LG{setup.T_M}\,$^{\circ}$C, \LG{setup.S_M}\,g\,kg$^{-1}$ & Grain density & $\rho_p$ & \LG{setup.rho_p}\,kg\,m$^{-3}$\\
+    Friction velocity & $u_*$ & \LG{setup.ustar}\,cm\,s$^{-1}$ & Viscosity & $\nu$ & \LG{setup.nu}\,m$^2$\,s$^{-1}$\\
+    Transfer coefficients & $\varGamma_T$, $\varGamma_S$ & \LG{setup.Gamma_T}, \LG{setup.Gamma_S} & Thermal diffusivity & $\kappa_T$ & \LG{setup.kappa_T}\,m$^2$\,s$^{-1}$\\[6pt]
+    \multicolumn{6}{@{}l}{\textit{Interface state, sublayer and geometry}}\\[2pt]
+    Interface salinity & $S_b$ & \LG{setup.S_b}\,g\,kg$^{-1}$ & Thermal sublayer & $\delta_T$ & \LG{setup.delta_T_d}\,$d$\\
+    Interface temperature & $T_b$ & \LG{setup.T_b}\,$^{\circ}$C & Salinity sublayer & $\delta_S$ & \LG{setup.delta_S_d}\,$d$\\
+    Three-equation melt rate & $w_b$ & \LG{setup.melt_rate_3eq}\,m\,yr$^{-1}$ & Initial gap & $g$ & \LG{setup.grain.gap}\,$d$\\
+    Box & $L\times H\times L$ & $\LG{setup.box.Lx}\times\LG{setup.box.Ly}\times\LG{setup.box.Lz}\,d$ & Ice thickness & & \LG{setup.ice_thickness}\,$d$\\[6pt]
+    \multicolumn{6}{@{}l}{\textit{Dimensionless groups}}\\[2pt]
+    Reynolds number & $\Rey$ & \LG{nondim.Re} & Stefan number & $\Ste$ & \LG{nondim.St}\\
+    P\'eclet numbers & $\Pe_T$, $\Pe_S$ & \LG{nondim.Pe_T}, \LG{nondim.Pe_S} & Galileo number & $\Ga$ & \LG{nondim.Ga}\\
+    Schmidt, Prandtl & $\Sch$, $\Pran$ & \LG{nondim.Sc}, \LG{nondim.Pr} & Density ratio & $\rho_p/\rho_0$ & \LG{nondim.rho_ratio}\\
+    Scales & $U$, $d/U$ & \LG{nondim.U_ref}\,mm\,s$^{-1}$, \LG{nondim.t_ref}\,ms & Gravity & $G^*$ & \LG{nondim.G_star}\\[6pt]
+  \end{tabular}
+
+  \begin{tabular}{@{}lccl@{\hspace{1.5em}}lc@{}}
+    \multicolumn{6}{@{}l}{\textit{Numerics}}\\[2pt]
+    & \multicolumn{2}{c}{reference / refined} & & & \\
+    Cells per $d$ & \LG{numerics.cells_per_d.n24} & \LG{numerics.cells_per_d.n32} & & Courant number & \LG{numerics.cfl}\\
+    Grid & $\LG{numerics.NX.n24}\times\LG{numerics.NY.n24}\times\LG{numerics.NZ.n24}$ & $\LG{numerics.NX.n32}\times\LG{numerics.NY.n32}\times\LG{numerics.NZ.n32}$ & & Ice penalisation, $\tau_D$ & \LG{numerics.darcy_tau}\\
+    Cahn number, $\Cn$ & \LG{numerics.Cn.n24} & \LG{numerics.Cn.n32} & & Salt regularisation, $\delta$ & \LG{numerics.yang_delta}\\
+    CH P\'eclet number, $\Pech$ & \LG{numerics.Pe_CH.n24} & \LG{numerics.Pe_CH.n32} & & Merging threshold & \LG{numerics.scc.theta_merge}\\
+    Band parameter, $\varepsilon$ & \LG{numerics.melt_band_eps.n24} & \LG{numerics.melt_band_eps.n32} & & & \\
+    Maximum timestep & \LG{numerics.max_dt.n24} & \LG{numerics.max_dt.n32} & & & \\
+  \end{tabular}
+  \caption{Set-up and parameters of the reference case. Time is in units of $d/U$; the numerics
+  give the reference and the refined grid.}
+  \label{tab:setup}
+  \end{center}
+\end{table}

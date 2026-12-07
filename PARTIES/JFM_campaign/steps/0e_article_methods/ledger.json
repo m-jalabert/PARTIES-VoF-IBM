@@ -1,0 +1,1250 @@
+{
+ "nondim.DeltaT": {
+  "value": 1.6701315417756384,
+  "uncertainty": null,
+  "unit": "K",
+  "definition": "temperature scale T_M - T_b",
+  "source": "case.json of R0_n24 (reduced provenance), section scaling; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.Fr_layer": {
+  "value": 6.166189639851639,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "w_SN/(N_max d) at the steepest initial gradient",
+  "source": "case.json of R0_n24 (reduced provenance), section scaling; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.G_star": {
+  "value": 36.77641878823406,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "nondimensional gravity g d/U_ref^2 (particle equations)",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run) grav; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.Ga": {
+  "value": 6.166582270057638,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "Galileo number sqrt((rho_p/rho0 - 1) g d^3)/nu",
+  "source": "case.json of R0_n24 (reduced provenance), section scaling; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.Le": {
+  "value": 5.444444444444445,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "Lewis number kappa_T/D_S,sim",
+  "source": "case.json of R0_n24 (reduced provenance), section scaling; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.Pe_S": {
+  "value": 56.80941458825751,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "U_ref d/D_S,sim (= Re Sc)",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run) Pe[1]; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.Pe_T": {
+  "value": 10.434382271312604,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "U_ref d/kappa_T",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run) Pe[0]; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.Pe_c": {
+  "value": 56.80941458825751,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "meltwater-tracer Peclet number (= Pe_S)",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run) Pe[2]; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.Pr": {
+  "value": 12.857142857142856,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "nu/kappa_T",
+  "source": "case.json of R0_n24 (reduced provenance), section scaling; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.Re": {
+  "value": 0.8115630655465359,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "U_ref d/nu",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.Re_p_SN": {
+  "value": 1.7332410409094063,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "Re_p from Schiller-Naumann, Re(1 + 0.15 Re^0.687) = Ga^2/18",
+  "source": "case.json of R0_n24 (reduced provenance), section scaling; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.Sc": {
+  "value": 70.0,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "simulated Schmidt number nu/D_S,sim",
+  "source": "case.json of R0_n24 (reduced provenance), section physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.St": {
+  "value": 0.019990838338197828,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "Stefan number c_p DeltaT / L",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.U_ref": {
+  "value": 7.304067589918822,
+  "uncertainty": null,
+  "unit": "mm/s",
+  "definition": "velocity scale sqrt(g beta S_M d)",
+  "source": "case.json of R0_n24 (reduced provenance), section scaling; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.beta_S": {
+  "value": 0.0007802392276510888,
+  "uncertainty": null,
+  "unit": "kg/g",
+  "definition": "haline contraction coefficient of the fitted EOS",
+  "source": "case.json of R0_n24 (reduced provenance), section scaling; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.eos.CT_max": {
+  "value": 0.4,
+  "uncertainty": null,
+  "unit": "degC",
+  "definition": "EOS fit range, upper temperature",
+  "source": "case.json of R0_n24 (reduced provenance), section eos; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.eos.CT_min": {
+  "value": -2.2,
+  "uncertainty": null,
+  "unit": "degC",
+  "definition": "EOS fit range, lower temperature",
+  "source": "case.json of R0_n24 (reduced provenance), section eos; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.eos.SA_max": {
+  "value": 36.0,
+  "uncertainty": null,
+  "unit": "g/kg",
+  "definition": "EOS fit range, upper salinity",
+  "source": "case.json of R0_n24 (reduced provenance), section eos; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.eos.SA_min": {
+  "value": 10.0,
+  "uncertainty": null,
+  "unit": "g/kg",
+  "definition": "EOS fit range, lower salinity",
+  "source": "case.json of R0_n24 (reduced provenance), section eos; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.eos.Tmd0": {
+  "value": 2.5447219415833393,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "density-maximum temperature at s = 0",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.eos.Tmd_slope": {
+  "value": -4.759431755172729,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "slope of the density-maximum locus in s",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.eos.betaS": {
+  "value": 1.0,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "haline EOS coefficient",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.eos.betaT": {
+  "value": 0.0007031910764267932,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "thermal EOS coefficient",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.eos.drho_dT_err_max": {
+  "value": 0.0021285478623621623,
+  "uncertainty": null,
+  "unit": "kg/(m^3 K)",
+  "definition": "max error of d rho/d CT of the EOS fit",
+  "source": "case.json of R0_n24 (reduced provenance), section eos; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.eos.q": {
+  "value": 2.0,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "EOS exponent",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.eos.rho_err_max": {
+  "value": 0.04371174584480286,
+  "uncertainty": null,
+  "unit": "kg/m^3",
+  "definition": "max density error of the EOS fit over liquid states (SA 10-36 g/kg, CT -2.2 to 0.4 degC)",
+  "source": "case.json of R0_n24 (reduced provenance), section eos; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.liq.T_melt": {
+  "value": 0.7276761984583564,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "liquidus intercept theta_L(0)",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.liq.err_max": {
+  "value": 0.02814561611792521,
+  "uncertainty": null,
+  "unit": "K",
+  "definition": "max error of the linear liquidus over SA 10-35 g/kg",
+  "source": "case.json of R0_n24 (reduced provenance), section liquidus; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.liq.slope": {
+  "value": 1.1904460049987977,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "liquidus slope Lambda in theta_L = T_melt - Lambda s",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.rho_jump_layer": {
+  "value": 10.750037185055248,
+  "uncertainty": null,
+  "unit": "kg/m^3",
+  "definition": "density deficit of interface water relative to the mixed layer",
+  "source": "case.json of R0_n24 (reduced provenance), section initial_state; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.rho_jump_over_excess": {
+  "value": 0.6640597026283673,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "layer density jump over the grain excess density",
+  "source": "case.json of R0_n24 (reduced provenance), section initial_state + physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.rho_ratio": {
+  "value": 2.5699111561490953,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "rho_p/rho0",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.t_ref": {
+  "value": 27.382002909727017,
+  "uncertainty": null,
+  "unit": "ms",
+  "definition": "time scale d/U_ref",
+  "source": "case.json of R0_n24 (reduced provenance), section scaling; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.w_SN": {
+  "value": 15.599169368184656,
+  "uncertainty": null,
+  "unit": "mm/s",
+  "definition": "Schiller-Naumann settling speed (scale estimate only)",
+  "source": "case.json of R0_n24 (reduced provenance), section scaling; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "nondim.w_SN_over_U": {
+  "value": 2.1356825051447843,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "w_SN/U_ref",
+  "source": "case.json of R0_n24 (reduced provenance), section scaling; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.Cn.n24": {
+  "value": 0.03125,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "Cahn number (interface half-width)",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.Cn.n32": {
+  "value": 0.0234375,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "Cahn number (interface half-width)",
+  "source": "deck parties.inp of R0_n32 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.Cn_cells.n24": {
+  "value": 0.75,
+  "uncertainty": null,
+  "unit": "cells",
+  "definition": "Cahn number in cells",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.Cn_cells.n32": {
+  "value": 0.75,
+  "uncertainty": null,
+  "unit": "cells",
+  "definition": "Cahn number in cells",
+  "source": "deck parties.inp of R0_n32 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.Mcells.n24": {
+  "value": 19.464192,
+  "uncertainty": null,
+  "unit": "M",
+  "definition": "total cells, millions",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.Mcells.n32": {
+  "value": 46.137344,
+  "uncertainty": null,
+  "unit": "M",
+  "definition": "total cells, millions",
+  "source": "deck parties.inp of R0_n32 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.NX.n24": {
+  "value": 192,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "cells in x",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.NX.n32": {
+  "value": 256,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "cells in x",
+  "source": "deck parties.inp of R0_n32 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.NY.n24": {
+  "value": 528,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "cells in y",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.NY.n32": {
+  "value": 704,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "cells in y",
+  "source": "deck parties.inp of R0_n32 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.NZ.n24": {
+  "value": 192,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "cells in z",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.NZ.n32": {
+  "value": 256,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "cells in z",
+  "source": "deck parties.inp of R0_n32 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.Pe_CH.n24": {
+  "value": 28.8,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "Cahn-Hilliard Peclet number",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.Pe_CH.n32": {
+  "value": 38.4,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "Cahn-Hilliard Peclet number",
+  "source": "deck parties.inp of R0_n32 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.cells_per_d.n24": {
+  "value": 24.0,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "grid cells per grain diameter",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.cells_per_d.n32": {
+  "value": 32.0,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "grid cells per grain diameter",
+  "source": "deck parties.inp of R0_n32 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.cfl": {
+  "value": 0.3,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "CFL number of the adaptive time step",
+  "source": "deck parties.inp of R0_n24 and R0_n32 (equal) (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.cg_tol": {
+  "value": 1e-07,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "relative tolerance of the momentum and scalar CG solves",
+  "source": "deck parties.inp of R0_n24 and R0_n32 (equal) (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.ch_tol": {
+  "value": 1e-11,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "tolerance of the Cahn-Hilliard solve",
+  "source": "deck parties.inp of R0_n24 and R0_n32 (equal) (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.darcy_tau": {
+  "value": 0.0001,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "Darcy penalisation time of the ice",
+  "source": "deck parties.inp of R0_n24 and R0_n32 (equal) (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.darcy_threshold": {
+  "value": 0.9,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "ice fraction above which a face is penalised",
+  "source": "build_jfm_v6 src/Eulerian/Include/VOF_DIFFUSE.h #define DIFFUSE_ICE_PENAL_THRESHOLD_VAL; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.default_dt.n24": {
+  "value": 0.0005,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "initial time step",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.default_dt.n32": {
+  "value": 0.00025,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "initial time step",
+  "source": "deck parties.inp of R0_n32 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.max_dt.n24": {
+  "value": 0.005,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "maximum time step (t_ref units)",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.max_dt.n32": {
+  "value": 0.0025,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "maximum time step (t_ref units)",
+  "source": "deck parties.inp of R0_n32 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.melt_band_eps.n24": {
+  "value": 0.0625,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "melt-law band parameter epsilon",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.melt_band_eps.n32": {
+  "value": 0.046875,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "melt-law band parameter epsilon",
+  "source": "deck parties.inp of R0_n32 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.output_interval": {
+  "value": 0.1,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "3-D output interval (t_ref units)",
+  "source": "deck parties.inp of R0_n24 and R0_n32 (equal) (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.p_cg_tol": {
+  "value": 1e-10,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "relative tolerance of the pressure solve",
+  "source": "deck parties.inp of R0_n24 and R0_n32 (equal) (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.release_ramp_steps": {
+  "value": 50,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "time steps of the release ramp",
+  "source": "deck parties.inp of R0_n24 and R0_n32 (equal) (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.scc.capacity_floor": {
+  "value": 1e-10,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "capacity floor of closed-cell diagonals",
+  "source": "build_jfm_v6 src/Eulerian/Include/SedimentCutCellFields.h #define SCC_THETA_FLOOR; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.scc.gauss": {
+  "value": 8,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "Gauss points per sub-interval",
+  "source": "build_jfm_v6 src/Eulerian/SedimentCutCell.c GL8_X[8]; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.scc.nsub": {
+  "value": 16,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "path sub-intervals of the swept-blocking integral",
+  "source": "build_jfm_v6 src/Eulerian/SedimentCutCellFields.c #define SCC_NSUB; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.scc.proj_pad": {
+  "value": 4.0,
+  "uncertainty": null,
+  "unit": "cells",
+  "definition": "thickness of the transport-velocity projection shell outside R",
+  "source": "build_jfm_v6 src/Eulerian/SedimentCutCellFields.c #define SCC_PROJ_PAD; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.scc.proj_tol": {
+  "value": 1e-10,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "relative residual of the projection solve",
+  "source": "build_jfm_v6 src/Eulerian/SedimentCutCellFields.c #define SCC_PROJ_TOL; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.scc.theta_merge": {
+  "value": 0.5,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "cut cells with fluid fraction below this are merged",
+  "source": "build_jfm_v6 src/Eulerian/SedimentCutCellFields.c #define SCC_THETA_MERGE; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.t_end_run": {
+  "value": 8.3,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "end time of the R0 runs (t_ref units)",
+  "source": "deck parties.inp of R0_n24 and R0_n32 (equal) (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "numerics.yang_delta": {
+  "value": 1e-06,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "regularisation delta of the Yang capacity W = f + delta",
+  "source": "build_jfm_v6 src/IO/Input.c default yang_salt_delta; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.D_S_phys": {
+  "value": 1e-09,
+  "uncertainty": null,
+  "unit": "m^2/s",
+  "definition": "physical salt diffusivity (sets delta_S)",
+  "source": "case.json of R0_n24 (reduced provenance), section physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.Gamma_S": {
+  "value": 0.00031,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "salt transfer coefficient (Jenkins et al. 2010)",
+  "source": "case.json of R0_n24 (reduced provenance), section physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.Gamma_T": {
+  "value": 0.011,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "heat transfer coefficient (Jenkins et al. 2010)",
+  "source": "case.json of R0_n24 (reduced provenance), section physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.S_M": {
+  "value": 34.85,
+  "uncertainty": null,
+  "unit": "g/kg",
+  "definition": "mixed-layer Absolute Salinity; salinity scale",
+  "source": "case.json of R0_n24 (reduced provenance), section physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.S_b": {
+  "value": 21.302533176462155,
+  "uncertainty": null,
+  "unit": "g/kg",
+  "definition": "interface salinity of the three-equation state",
+  "source": "case.json of R0_n24 (reduced provenance), section three_equation; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.T_M": {
+  "value": 0.0,
+  "uncertainty": null,
+  "unit": "degC",
+  "definition": "mixed-layer Conservative Temperature",
+  "source": "case.json of R0_n24 (reduced provenance), section physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.T_b": {
+  "value": -1.6701315417756384,
+  "uncertainty": null,
+  "unit": "degC",
+  "definition": "interface temperature (freezing point at S_b, 700 dbar)",
+  "source": "case.json of R0_n24 (reduced provenance), section three_equation; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.T_ice_interior": {
+  "value": -20.0,
+  "uncertainty": null,
+  "unit": "degC",
+  "definition": "ice interior temperature, used only in the set-up heat balance",
+  "source": "case.json of R0_n24 (reduced provenance), section physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.box.Lx": {
+  "value": 8.0,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "box length in x (periodic)",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.box.Ly": {
+  "value": 22.0,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "box height (y, vertical; ice on top)",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.box.Lz": {
+  "value": 8.0,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "box length in z (periodic)",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.c_i": {
+  "value": 2009.0,
+  "uncertainty": null,
+  "unit": "J/(kg K)",
+  "definition": "ice heat capacity in the set-up balance",
+  "source": "P1b scripts/prepare.py module constant C_I; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.cp": {
+  "value": 3991.86795711963,
+  "uncertainty": null,
+  "unit": "J/(kg K)",
+  "definition": "heat capacity in the Stefan number (TEOS-10 cp0)",
+  "source": "case.json of R0_n24 (reduced provenance), section physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.cp_setup": {
+  "value": 3974.0,
+  "uncertainty": null,
+  "unit": "J/(kg K)",
+  "definition": "water heat capacity in the set-up heat balance (literal in three_equation())",
+  "source": "P1b scripts/prepare.py module constant three_equation literal; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.ctrl.cells_xz": {
+  "value": 4,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "horizontal cells of the strip control in x and z",
+  "source": "deck parties.inp of R0_n24_ctrl (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.d": {
+  "value": 0.2,
+  "uncertainty": null,
+  "unit": "mm",
+  "definition": "grain diameter; length scale",
+  "source": "case.json of R0_n24 (reduced provenance), section physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.debris_fraction": {
+  "value": 0.8181230868723419,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "grain volume over an 8 x 8 x 1 d debris sheet: (pi/6)/(Lx Lz)",
+  "source": "case.json of R0_n24 (reduced provenance), section geometry; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.delta_S": {
+  "value": 0.6451612903225806,
+  "uncertainty": null,
+  "unit": "mm",
+  "definition": "D_S/(u* Gamma_S)",
+  "source": "case.json of R0_n24 (reduced provenance), section three_equation; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.delta_S_d": {
+  "value": 3.225806451612903,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "delta_S in grain diameters",
+  "source": "case.json of R0_n24 (reduced provenance), section three_equation; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.delta_T": {
+  "value": 2.545454545454546,
+  "uncertainty": null,
+  "unit": "mm",
+  "definition": "kappa_T/(u* Gamma_T)",
+  "source": "case.json of R0_n24 (reduced provenance), section three_equation; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.delta_T_d": {
+  "value": 12.72727272727273,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "delta_T in grain diameters",
+  "source": "case.json of R0_n24 (reduced provenance), section three_equation; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.ell_S": {
+  "value": 3.6399327970822988,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "erf length of the initial s and c profiles, 2 delta_S/sqrt(pi)",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.ell_T": {
+  "value": 14.361189399397437,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "erf length of the initial theta profile, 2 delta_T/sqrt(pi)",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.end_depth": {
+  "value": 16.0,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "campaign end state D16: grain centre this far below the interface",
+  "source": "tools/jfm_lib/pairing.py D_END; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.end_height_above_bottom": {
+  "value": 3.5,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "gap between the grain bottom and the bottom wall at D16",
+  "source": "deck + p_mobile.inp of R0_n24; pairing.D_END; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.g": {
+  "value": 9.81,
+  "uncertainty": null,
+  "unit": "m/s^2",
+  "definition": "gravitational acceleration",
+  "source": "P1b scripts/prepare.py module constant G; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.grain.depth0": {
+  "value": 0.8500000000000014,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "initial grain-centre depth below the interface",
+  "source": "p_mobile.inp + deck of R0_n24; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.grain.gap": {
+  "value": 0.3500000000000014,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "initial gap between grain top and ice interface",
+  "source": "p_mobile.inp + deck of R0_n24; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.grain.y0": {
+  "value": 19.15,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "initial grain-centre height",
+  "source": "p_mobile.inp of R0_n24; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.ice_thickness": {
+  "value": 2.0,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "initial ice block thickness",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.kappa_T": {
+  "value": 1.4e-07,
+  "uncertainty": null,
+  "unit": "m^2/s",
+  "definition": "thermal diffusivity",
+  "source": "case.json of R0_n24 (reduced provenance), section physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.latent": {
+  "value": 333.5,
+  "uncertainty": null,
+  "unit": "kJ/kg",
+  "definition": "latent heat of fusion",
+  "source": "case.json of R0_n24 (reduced provenance), section physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.melt_rate_3eq": {
+  "value": 34.98275166174531,
+  "uncertainty": null,
+  "unit": "m/yr",
+  "definition": "three-equation melt rate (set-up only, not imposed)",
+  "source": "case.json of R0_n24 (reduced provenance), section three_equation; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.meltwater_fraction_b": {
+  "value": 0.38873649421916345,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "1 - S_b/S_M",
+  "source": "case.json of R0_n24 (reduced provenance), section three_equation; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.nu": {
+  "value": 1.8e-06,
+  "uncertainty": null,
+  "unit": "m^2/s",
+  "definition": "kinematic viscosity",
+  "source": "case.json of R0_n24 (reduced provenance), section physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.pressure": {
+  "value": 700.0,
+  "uncertainty": null,
+  "unit": "dbar",
+  "definition": "sea pressure of the fixed-pressure EOS and liquidus",
+  "source": "case.json of R0_n24 (reduced provenance), section physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.rho0": {
+  "value": 1031.1640515895945,
+  "uncertainty": null,
+  "unit": "kg/m^3",
+  "definition": "reference water density (mixed layer at 700 dbar)",
+  "source": "case.json of R0_n24 (reduced provenance), section physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.rho_i": {
+  "value": 917.0,
+  "uncertainty": null,
+  "unit": "kg/m^3",
+  "definition": "ice density in the set-up balance",
+  "source": "P1b scripts/prepare.py module constant RHO_I; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.rho_p": {
+  "value": 2650.0,
+  "uncertainty": null,
+  "unit": "kg/m^3",
+  "definition": "grain (quartz) density",
+  "source": "case.json of R0_n24 (reduced provenance), section physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.s_i": {
+  "value": 0.6112635057808365,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "interface salinity S_b/S_M",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.shell_radius": {
+  "value": 0.75,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "radius of the D8 exchange shell",
+  "source": "tools/jfm_lib/d8_exchange.py R_SHELL; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.ustar": {
+  "value": 0.5,
+  "uncertainty": null,
+  "unit": "cm/s",
+  "definition": "friction velocity of the three-equation set-up (no shear is imposed in the DNS)",
+  "source": "case.json of R0_n24 (reduced provenance), section physical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "setup.y_interface": {
+  "value": 20.0,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "initial ice-water interface height",
+  "source": "deck parties.inp of R0_n24 (reduced provenance, jfm_lib.io.Run) (vof_slab_x0); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.box.Lx": {
+  "value": 4.0,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "mini-box length in x and z (periodic)",
+  "source": "figdata/sources/dev6b_21782734_C24/parties.inp (rescued deck); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.box.Ly": {
+  "value": 13.0,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "mini-box height",
+  "source": "figdata/sources/dev6b_21782734_C24/parties.inp (rescued deck); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.box.cells_per_d.n24": {
+  "value": 24.0,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "mini-box cells per d (24/d arms)",
+  "source": "figdata/sources/dev6b_21782734_C24/parties.inp (rescued deck); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.box.cells_per_d.n32": {
+  "value": 32.0,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "mini-box cells per d (32/d arms)",
+  "source": "figdata/sources/dev6a_21782733_C32/parties.inp (rescued deck); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.box.gap": {
+  "value": 0.34999999999999964,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "initial gap between grain top and ice",
+  "source": "figdata/sources/dev6b_21782734_C24/parties.inp (rescued deck) + p_mobile.inp; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.box.ice": {
+  "value": 2.0,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "mini-box ice thickness",
+  "source": "figdata/sources/dev6b_21782734_C24/parties.inp (rescued deck); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.box.t_end": {
+  "value": 2.0,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "end time of the dev tests",
+  "source": "figdata/sources/dev6b_21782734_C24/parties.inp (rescued deck); scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.crit.alpha_closed": {
+  "value": 1e-09,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "declared threshold: C24 and C32: tracer content held by closed cells (theta <= 1e-9 at the output position) <= 1e-4 grain volumes at every output (build_v4 A4 kept 0.0529",
+  "source": "P1b results/dev6_20261028/dev6_full.json: plan.criteria.K_retention; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.crit.alpha_min": {
+  "value": 0.5,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "declared threshold: U24: max |c - 1| <= 1e-2 over cells with theta >= 0.5 at every output, and the content sum theta c over the box stays within 1e-6 (relative) of sum th",
+  "source": "P1b results/dev6_20261028/dev6_full.json: plan.criteria.U_consistency; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.crit.closed_salt": {
+  "value": 0.0001,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "declared threshold: CS24 and CS32: salt content held by closed cells (theta <= 1e-9 at the output position) <= 1e-4 grain volumes (normalised salinity x volume) at every ",
+  "source": "P1b results/dev7_20261030/dev7_full.json: plan.criteria.K_salt_closed; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.crit.closed_tracer": {
+  "value": 0.0001,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "declared threshold: C24 and C32: tracer content held by closed cells (theta <= 1e-9 at the output position) <= 1e-4 grain volumes at every output (build_v4 A4 kept 0.0529",
+  "source": "P1b results/dev6_20261028/dev6_full.json: plan.criteria.K_retention; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.crit.twin": {
+  "value": 0.0001,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "declared threshold: NT24 (no-ice twin: no band, no melt source, the same discrete operator for S and the tracer): max |S + c - 1| <= 1e-4 over cells with theta >= 0.5 at ",
+  "source": "P1b results/dev7_20261030/dev7_full.json: plan.criteria.E_equivalence; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.crit.uniform": {
+  "value": 0.01,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "declared threshold: U24: max |c - 1| <= 1e-2 over cells with theta >= 0.5 at every output, and the content sum theta c over the box stays within 1e-6 (relative) of sum th",
+  "source": "P1b results/dev6_20261028/dev6_full.json: plan.criteria.U_consistency; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.depth": {
+  "value": 2.0,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "depth of the plane below which App. A counts the excess meltwater",
+  "source": "P1b results/dev6_20261028/dev6_full.json: transport.*.excess_below_<D>d_gv; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev6.cg_max_it": {
+  "value": 5,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "largest tracer PCG iteration count",
+  "source": "P1b results/dev6_20261028/dev6_full.json: health.*.cg_max_iterations; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev6.closed_tracer_max.n24": {
+  "value": 2.3693548405022803e-11,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "max tracer held by closed cells (alpha <= 1e-9), t <= 2",
+  "source": "P1b results/dev6_20261028/dev6_full.json: retention.C24.closed_content_max_gv; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev6.closed_tracer_max.n32": {
+  "value": 2.495252361656575e-11,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "max tracer held by closed cells (alpha <= 1e-9), t <= 2",
+  "source": "P1b results/dev6_20261028/dev6_full.json: retention.C32.closed_content_max_gv; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev6.excess_below_2d.n24": {
+  "value": 0.23804115239428417,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "excess meltwater below 2 d at t = 2, cut cells",
+  "source": "P1b results/dev6_20261028/dev6_full.json: transport.C24.excess_below_2d_gv; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev6.excess_below_2d.n32": {
+  "value": 0.23611810883756412,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "excess meltwater below 2 d at t = 2, cut cells",
+  "source": "P1b results/dev6_20261028/dev6_full.json: transport.C32.excess_below_2d_gv; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev6.passive_arms": {
+  "value": 4,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "arms whose non-tracer fields and grain path are bit-identical (tracer passive)",
+  "source": "P1b results/dev6_20261028/dev6_full.json: verdict.P_passive; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev6.proj_tol_max": {
+  "value": 9.999e-11,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "largest final relative residual of the projection solves",
+  "source": "P1b results/dev6_20261028/dev6_full.json: health.*.proj_max_rel; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev6.regressions": {
+  "value": 3,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "bit-identical regressions (keys off)",
+  "source": "P1b results/dev6_20261028/dev6_full.json: verdict.R_bit_identical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev6.transport_diff_pct": {
+  "value": 0.8078618076654128,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "|M32 - M24|/M24, excess below 2 d at t = 2, cut cells",
+  "source": "P1b results/dev6_20261028/dev6_full.json: verdict.T_transport.cut_rel_diff; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev6.uniform_content_drift": {
+  "value": 4.346745186012413e-12,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "relative drift of sum alpha c of the uniform tracer",
+  "source": "P1b results/dev6_20261028/dev6_full.json: consistency.U24.content_rel_drift; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev6.uniform_max_dev": {
+  "value": 2.769503986588262e-06,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "max |c - 1| of an initially uniform tracer over cells with alpha >= 0.5, t <= 2 (U24)",
+  "source": "P1b results/dev6_20261028/dev6_full.json: consistency.U24.max_dev; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev6.v4_excess_below_2d.n24": {
+  "value": 0.19121486646849664,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "excess meltwater below 2 d at t = 2, build_v4 support",
+  "source": "P1b results/dev6_20261028/dev6_full.json: transport.A4_24_v4.excess_below_2d_gv; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev6.v4_excess_below_2d.n32": {
+  "value": 0.19622488583093686,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "excess meltwater below 2 d at t = 2, build_v4 support",
+  "source": "P1b results/dev6_20261028/dev6_full.json: transport.M32_A4_v4.excess_below_2d_gv; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev6.v4_support_content.n24": {
+  "value": 0.05281037635478911,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "tracer held in the grain support by build_v4 at t = 2",
+  "source": "P1b results/dev6_20261028/dev6_full.json: retention.A4_24_v4.support_content_gv; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev6.v4_support_content.n32": {
+  "value": 0.045122761059336894,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "tracer held in the grain support by build_v4 at t = 2",
+  "source": "P1b results/dev6_20261028/dev6_full.json: retention.M32_A4_v4.support_content_gv; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev6.v4_transport_diff_pct": {
+  "value": 2.6200992919479096,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "the same for build_v4",
+  "source": "P1b results/dev6_20261028/dev6_full.json: verdict.T_transport.v4_rel_diff; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev7.S_plus_c_max": {
+  "value": 1.1953193552738384e-06,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "max |S + c - 1| in the no-ice twin over cells with alpha >= 0.5, t <= 2",
+  "source": "P1b results/dev7_20261030/dev7_full.json: equivalence.NT24.max; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev7.closed_salt_max.n24": {
+  "value": 6.944320756035464e-11,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "max salt held by closed cells, normalised by the far-field salinity",
+  "source": "P1b results/dev7_20261030/dev7_full.json: salt_closed.CS24.max_gv; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev7.closed_salt_max.n32": {
+  "value": 7.297098677798997e-11,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "max salt held by closed cells, normalised by the far-field salinity",
+  "source": "P1b results/dev7_20261030/dev7_full.json: salt_closed.CS32.max_gv; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev7.regressions": {
+  "value": 4,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "bit-identical regressions (build_v6)",
+  "source": "P1b results/dev7_20261030/dev7_full.json: verdict.R_bit_identical; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev7.salt_24_32_pct.cut": {
+  "value": 0.16344691390667257,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "24/32 relative difference of the salt change below 2 d, cut cells",
+  "source": "P1b results/dev7_20261030/dev7_full.json: reported.salt_below_2d_24_32.cut; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev7.salt_24_32_pct.v4": {
+  "value": 0.33785088119958756,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "the same for the sealed build_v4 salt",
+  "source": "P1b results/dev7_20261030/dev7_full.json: reported.salt_below_2d_24_32.v4; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev7.salt_drift.n24": {
+  "value": 1.2681561504246375e-06,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "relative drift of sum alpha W s at t = 2 (band term)",
+  "source": "P1b results/dev7_20261030/dev7_full.json: reported.CS24.salt_inventory_rel_drift; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev7.salt_drift.n32": {
+  "value": 6.053400990468916e-07,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "relative drift of sum alpha W s at t = 2 (band term)",
+  "source": "P1b results/dev7_20261030/dev7_full.json: reported.CS32.salt_inventory_rel_drift; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev7.salt_drift.twin": {
+  "value": 9.492584496229028e-11,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "relative salt-inventory drift in the no-ice twin",
+  "source": "P1b results/dev7_20261030/dev7_full.json: reported.NT24.salt_inventory_rel_drift; scripts/methods_numbers.py",
+  "substep": "0e"
+ },
+ "valid.dev7.settling_change": {
+  "value": 0.00028464459302313116,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "grain position change at t = 2 from cut-cell salt (CS24 vs dev6 C24)",
+  "source": "P1b results/dev7_20261030/dev7_full.json: reported.CS24/dev6_C24.y_end; scripts/methods_numbers.py",
+  "substep": "0e"
+ }
+}

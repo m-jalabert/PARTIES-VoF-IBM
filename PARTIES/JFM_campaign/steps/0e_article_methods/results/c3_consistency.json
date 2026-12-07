@@ -1,0 +1,249 @@
+{
+ "case_json_vs_deck": [
+  {
+   "run": "n32",
+   "case_json_key": "Cn",
+   "case_json": 0.03125,
+   "deck_key": "Cn",
+   "deck": "0.0234375"
+  },
+  {
+   "run": "n32",
+   "case_json_key": "melt_band_eps",
+   "case_json": 0.0625,
+   "deck_key": "melt_band_eps",
+   "deck": "0.046875"
+  },
+  {
+   "run": "n32",
+   "case_json_key": "Pe_CH",
+   "case_json": 28.8,
+   "deck_key": "Pe_CH",
+   "deck": "38.4"
+  },
+  {
+   "run": "n24",
+   "case_json_key": "darcy_tau",
+   "case_json": 0.001,
+   "deck_key": "darcy_tau",
+   "deck": "0.0001"
+  },
+  {
+   "run": "n32",
+   "case_json_key": "darcy_tau",
+   "case_json": 0.001,
+   "deck_key": "darcy_tau",
+   "deck": "0.0001"
+  },
+  {
+   "run": "n32",
+   "case_json_key": "max_dt",
+   "case_json": 0.005,
+   "deck_key": "max_dt",
+   "deck": "0.0025"
+  },
+  {
+   "run": "n32",
+   "case_json_key": "default_dt",
+   "case_json": 0.0005,
+   "deck_key": "default_dt",
+   "deck": "0.00025"
+  },
+  {
+   "run": "n24",
+   "case_json_key": "T_END",
+   "case_json": 30.0,
+   "deck_key": "time_max",
+   "deck": "8.3"
+  },
+  {
+   "run": "n32",
+   "case_json_key": "T_END",
+   "case_json": 30.0,
+   "deck_key": "time_max",
+   "deck": "8.3"
+  },
+  {
+   "run": "n24",
+   "case_json_key": "yang_salt_transport",
+   "case_json": 0,
+   "deck_key": "yang_salt_transport",
+   "deck": "1"
+  },
+  {
+   "run": "n32",
+   "case_json_key": "yang_salt_transport",
+   "case_json": 0,
+   "deck_key": "yang_salt_transport",
+   "deck": "1"
+  },
+  {
+   "run": "n32",
+   "case_json_key": "geometry.N[0]",
+   "case_json": 192,
+   "deck_key": "NXM",
+   "deck": "256"
+  },
+  {
+   "run": "n32",
+   "case_json_key": "geometry.N[1]",
+   "case_json": 528,
+   "deck_key": "NYM",
+   "deck": "704"
+  },
+  {
+   "run": "n32",
+   "case_json_key": "geometry.N[2]",
+   "case_json": 192,
+   "deck_key": "NZM",
+   "deck": "256"
+  }
+ ],
+ "recomputed": [
+  {
+   "quantity": "U_ref",
+   "recomputed": 0.007304067589918822,
+   "stored": 0.007304067589918822,
+   "rel_diff": 0.0
+  },
+  {
+   "quantity": "Re",
+   "recomputed": 0.8115630655465359,
+   "stored": 0.8115630655465359,
+   "rel_diff": 0.0
+  },
+  {
+   "quantity": "Pe_T",
+   "recomputed": 10.434382271312602,
+   "stored": 10.434382271312604,
+   "rel_diff": 1.70240728508099e-16
+  },
+  {
+   "quantity": "Pe_S",
+   "recomputed": 56.8094145882575,
+   "stored": 56.80941458825751,
+   "rel_diff": 1.250748209447258e-16
+  },
+  {
+   "quantity": "Pe_c",
+   "recomputed": 56.8094145882575,
+   "stored": 56.80941458825751,
+   "rel_diff": 1.250748209447258e-16
+  },
+  {
+   "quantity": "St",
+   "recomputed": 0.019990838338197828,
+   "stored": 0.019990838338197828,
+   "rel_diff": 0.0
+  },
+  {
+   "quantity": "G_star",
+   "recomputed": 36.77641878823407,
+   "stored": 36.77641878823406,
+   "rel_diff": 1.9320607040384946e-16
+  },
+  {
+   "quantity": "rho_ratio",
+   "recomputed": 2.5699111561490953,
+   "stored": 2.5699111561490953,
+   "rel_diff": 0.0
+  },
+  {
+   "quantity": "Ga",
+   "recomputed": 6.1665822700576385,
+   "stored": 6.166582270057638,
+   "rel_diff": 1.4403090412216678e-16
+  },
+  {
+   "quantity": "Re_p_SN",
+   "recomputed": 1.733241040909407,
+   "stored": 1.7332410409094063,
+   "rel_diff": 3.843284338718308e-16
+  },
+  {
+   "quantity": "delta_T_d",
+   "recomputed": 12.72727272727273,
+   "stored": 12.72727272727273,
+   "rel_diff": 0.0
+  },
+  {
+   "quantity": "delta_S_d",
+   "recomputed": 3.225806451612903,
+   "stored": 3.225806451612903,
+   "rel_diff": 0.0
+  },
+  {
+   "quantity": "ell_T",
+   "recomputed": 14.361189399397437,
+   "stored": 14.361189399397437,
+   "rel_diff": 0.0
+  },
+  {
+   "quantity": "ell_S",
+   "recomputed": 3.6399327970822988,
+   "stored": 3.6399327970822988,
+   "rel_diff": 0.0
+  },
+  {
+   "quantity": "s_i",
+   "recomputed": 0.6112635057808365,
+   "stored": 0.6112635057808365,
+   "rel_diff": 0.0
+  },
+  {
+   "quantity": "DeltaT",
+   "recomputed": 1.6701315417756384,
+   "stored": 1.6701315417756384,
+   "rel_diff": 0.0
+  },
+  {
+   "quantity": "Pr",
+   "recomputed": 12.857142857142856,
+   "stored": 12.857142857142856,
+   "rel_diff": 0.0
+  },
+  {
+   "quantity": "debris_fraction",
+   "recomputed": 0.008181230868723419,
+   "stored": 0.008181230868723419,
+   "rel_diff": 0.0
+  }
+ ],
+ "shared_deck_keys_equal": {
+  "cfl": true,
+  "darcy_tau": true,
+  "time_max": true,
+  "output_time_interval": true,
+  "Re": true,
+  "Pe": true,
+  "stefan": true,
+  "T_melt": true,
+  "liquidus_slope": true,
+  "eos_q": true,
+  "eos_betaT": true,
+  "eos_betaS": true,
+  "eos_Tmd0": true,
+  "eos_Tmd_slope": true,
+  "rho_s": true,
+  "grav": true,
+  "sublayer_ell_T": true,
+  "sublayer_ell_S": true,
+  "sublayer_s_interface": true,
+  "yang_salt_transport": true,
+  "sediment_cut_cell": true,
+  "ice_phase_advection": true,
+  "CG_ETOL": true,
+  "P_CG_ETOL": true,
+  "ch_tol": true,
+  "conc_init_type": true,
+  "kappa_ice_ratio": true,
+  "conductivity_s": true,
+  "vol_heat_cap_s": true
+ },
+ "cost": null,
+ "C3": {
+  "worst_rel_diff": 3.843284338718308e-16,
+  "shared_equal": true,
+  "passes": true
+ }
+}

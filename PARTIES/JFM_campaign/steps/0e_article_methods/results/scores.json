@@ -1,0 +1,47 @@
+{
+ "C1_compiles": {
+  "errors": 0,
+  "undefined_cites_refs": 0,
+  "missing_ledger_keys": 0,
+  "pages": 10,
+  "overfull_all_class_output": true,
+  "passes": true
+ },
+ "C2_numbers": {
+  "ledger_calls": 182,
+  "offending": 0,
+  "passes": true
+ },
+ "C3_values": {
+  "worst_rel": 3.843284338718308e-16,
+  "shared_equal": true,
+  "case_json_disagreements": 14,
+  "passes": true
+ },
+ "C4_validation": {
+  "cut_rel": 0.008078618076654128,
+  "v4_rel": 0.026200992919479096,
+  "printed_equal": true,
+  "passes": true
+ },
+ "C5_traceability": {
+  "equations": 16,
+  "rows": 16,
+  "corrections": 5,
+  "passes": true
+ },
+ "C6_references": {
+  "n": 22,
+  "all_resolved": true,
+  "cited": 22,
+  "passes": true
+ },
+ "C7_style_ledger": {
+  "figA1_bytes": 17549,
+  "type3": 0,
+  "ledger_keys": 249,
+  "ledger_problems": 0,
+  "test_reference": "61/61 bit-identical",
+  "passes": true
+ }
+}

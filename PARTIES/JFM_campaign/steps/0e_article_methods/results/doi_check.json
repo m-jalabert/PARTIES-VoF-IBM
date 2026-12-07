@@ -1,0 +1,251 @@
+{
+ "n": 22,
+ "all_resolved": true,
+ "entries": [
+  {
+   "key": "Holland1999",
+   "id": "doi:10.1175/1520-0485(1999)029<1787:MTIOIA>2.0.CO;2",
+   "resolved": true,
+   "title": "Modeling Thermodynamic Ice–Ocean Interactions at the Base of an Ice Shelf",
+   "year": "1999",
+   "journal": "Journal of Physical Oceanography",
+   "first_author": "Holland, David M.",
+   "overrides": null
+  },
+  {
+   "key": "Jenkins2010",
+   "id": "doi:10.1175/2010JPO4317.1",
+   "resolved": true,
+   "title": "Observation and Parameterization of Ablation at the Base of Ronne Ice Shelf, Antarctica",
+   "year": "2010",
+   "journal": "Journal of Physical Oceanography",
+   "first_author": "Jenkins, Adrian",
+   "overrides": null
+  },
+  {
+   "key": "Keitzl2016",
+   "id": "doi:10.1002/2016jc012018",
+   "resolved": true,
+   "title": "Reconciling estimates of the ratio of heat and salt fluxes at the ice-ocean interface",
+   "year": "2016",
+   "journal": "Journal of Geophysical Research: Oceans",
+   "first_author": "Keitzl, T.",
+   "overrides": null
+  },
+  {
+   "key": "Feistel2008",
+   "id": "doi:10.1016/j.dsr.2008.07.004",
+   "resolved": true,
+   "title": "A Gibbs function for seawater thermodynamics for −6 to 80 °C and salinity up to 120 g kg–1",
+   "year": "2008",
+   "journal": "Deep Sea Research Part I: Oceanographic Research Papers",
+   "first_author": "Feistel, Rainer",
+   "overrides": {
+    "fields": {
+     "title": "A {Gibbs} function for seawater thermodynamics for $-6$ to $80\\,^{\\circ}\\mathrm{C}$ and salinity up to $120\\,\\mathrm{g\\,kg^{-1}}$"
+    },
+    "why": "Unicode minus, degree and en-dash in the Crossref title; same title in TeX"
+   }
+  },
+  {
+   "key": "Roquet2015",
+   "id": "doi:10.1175/JPO-D-15-0080.1",
+   "resolved": true,
+   "title": "Defining a Simplified Yet “Realistic” Equation of State for Seawater",
+   "year": "2015",
+   "journal": "Journal of Physical Oceanography",
+   "first_author": "Roquet, Fabien",
+   "overrides": {
+    "fields": {
+     "title": "Defining a simplified yet ``realistic'' equation of state for seawater"
+    },
+    "why": "curly quotes in the Crossref title; same title in TeX quotes"
+   }
+  },
+  {
+   "key": "Uhlmann2005",
+   "id": "doi:10.1016/j.jcp.2005.03.017",
+   "resolved": true,
+   "title": "An immersed boundary method with direct forcing for the simulation of particulate flows",
+   "year": "2005",
+   "journal": "Journal of Computational Physics",
+   "first_author": "Uhlmann, Markus",
+   "overrides": null
+  },
+  {
+   "key": "Breugem2012",
+   "id": "doi:10.1016/j.jcp.2012.02.026",
+   "resolved": true,
+   "title": "A second-order accurate immersed boundary method for fully resolved simulations of particle-laden flows",
+   "year": "2012",
+   "journal": "Journal of Computational Physics",
+   "first_author": "Breugem, Wim-Paul",
+   "overrides": null
+  },
+  {
+   "key": "Biegert2017",
+   "id": "doi:10.1016/j.jcp.2017.03.035",
+   "resolved": true,
+   "title": "A collision model for grain-resolving simulations of flows over dense, mobile, polydisperse granular sediment beds",
+   "year": "2017",
+   "journal": "Journal of Computational Physics",
+   "first_author": "Biegert, Edward",
+   "overrides": null
+  },
+  {
+   "key": "Kempe2012",
+   "id": "doi:10.1017/jfm.2012.343",
+   "resolved": true,
+   "title": "Collision modelling for the interface-resolved simulation of spherical particles in viscous fluids",
+   "year": "2012",
+   "journal": "Journal of Fluid Mechanics",
+   "first_author": "Kempe, Tobias",
+   "overrides": null
+  },
+  {
+   "key": "Rai1991",
+   "id": "doi:10.1016/0021-9991(91)90264-L",
+   "resolved": true,
+   "title": "Direct simulations of turbulent flow using finite-difference schemes",
+   "year": "1991",
+   "journal": "Journal of Computational Physics",
+   "first_author": "Rai, Man Mohan",
+   "overrides": {
+    "authors": {
+     "Mohan Rai, Man": "Rai, Man Mohan"
+    },
+    "why": "Crossref splits the family name; the paper is by Man Mohan Rai and Parviz Moin"
+   }
+  },
+  {
+   "key": "Cahn1958",
+   "id": "doi:10.1063/1.1744102",
+   "resolved": true,
+   "title": "Free Energy of a Nonuniform System. I. Interfacial Free Energy",
+   "year": "1958",
+   "journal": "The Journal of Chemical Physics",
+   "first_author": "Cahn, John W.",
+   "overrides": {
+    "fields": {
+     "title": "Free energy of a nonuniform system. {I}. {Interfacial} free energy"
+    },
+    "why": "protect the part number I from the style's lower-casing"
+   }
+  },
+  {
+   "key": "Jacqmin1999",
+   "id": "doi:10.1006/jcph.1999.6332",
+   "resolved": true,
+   "title": "Calculation of Two-Phase Navier–Stokes Flows Using Phase-Field Modeling",
+   "year": "1999",
+   "journal": "Journal of Computational Physics",
+   "first_author": "Jacqmin, David",
+   "overrides": null
+  },
+  {
+   "key": "Favier2019",
+   "id": "doi:10.1017/jfm.2018.773",
+   "resolved": true,
+   "title": "Rayleigh–Bénard convection with a melting boundary",
+   "year": "2019",
+   "journal": "Journal of Fluid Mechanics",
+   "first_author": "Favier, B.",
+   "overrides": null
+  },
+  {
+   "key": "Hester2020",
+   "id": "doi:10.1098/rspa.2020.0508",
+   "resolved": true,
+   "title": "Improved phase-field models of melting and dissolution in multi-component flows",
+   "year": "2020",
+   "journal": "Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences",
+   "first_author": "Hester, Eric W.",
+   "overrides": null
+  },
+  {
+   "key": "Yang2023",
+   "id": "doi:10.1017/jfm.2023.582",
+   "resolved": true,
+   "title": "Ice melting in salty water: layering and non-monotonic dependence on the mean salinity",
+   "year": "2023",
+   "journal": "Journal of Fluid Mechanics",
+   "first_author": "Yang, Rui",
+   "overrides": null
+  },
+  {
+   "key": "Angot1999",
+   "id": "doi:10.1007/s002110050401",
+   "resolved": true,
+   "title": "A penalization method to take into account obstacles in incompressible viscous flows",
+   "year": "1999",
+   "journal": "Numerische Mathematik",
+   "first_author": "Angot, Philippe",
+   "overrides": null
+  },
+  {
+   "key": "Ye1999",
+   "id": "doi:10.1006/jcph.1999.6356",
+   "resolved": true,
+   "title": "An Accurate Cartesian Grid Method for Viscous Incompressible Flows with Complex Immersed Boundaries",
+   "year": "1999",
+   "journal": "Journal of Computational Physics",
+   "first_author": "Ye, T.",
+   "overrides": null
+  },
+  {
+   "key": "Johansen1998",
+   "id": "doi:10.1006/jcph.1998.5965",
+   "resolved": true,
+   "title": "A Cartesian Grid Embedded Boundary Method for Poisson's Equation on Irregular Domains",
+   "year": "1998",
+   "journal": "Journal of Computational Physics",
+   "first_author": "Johansen, Hans",
+   "overrides": null
+  },
+  {
+   "key": "Kirkpatrick2003",
+   "id": "doi:10.1016/S0021-9991(02)00013-X",
+   "resolved": true,
+   "title": "A representation of curved boundaries for the solution of the Navier–Stokes equations on a staggered three-dimensional Cartesian grid",
+   "year": "2003",
+   "journal": "Journal of Computational Physics",
+   "first_author": "Kirkpatrick, M.P.",
+   "overrides": null
+  },
+  {
+   "key": "Schneiders2013",
+   "id": "doi:10.1016/j.jcp.2012.09.038",
+   "resolved": true,
+   "title": "An accurate moving boundary formulation in cut-cell methods",
+   "year": "2013",
+   "journal": "Journal of Computational Physics",
+   "first_author": "Schneiders, Lennart",
+   "overrides": null
+  },
+  {
+   "key": "Demirdzic1988",
+   "id": "doi:10.1002/fld.1650080906",
+   "resolved": true,
+   "title": "Space conservation law in finite volume calculations of fluid flow",
+   "year": "1988",
+   "journal": "International Journal for Numerical Methods in Fluids",
+   "first_author": "Demirdžić, I.",
+   "overrides": null
+  },
+  {
+   "key": "Clift1978",
+   "id": "isbn:9780121769505",
+   "resolved": true,
+   "title": "Bubbles, drops, and particles",
+   "year": "1978",
+   "journal": "Academic Press",
+   "first_author": "Clift, R.",
+   "overrides": {
+    "fields": {
+     "author": "Clift, R. and Grace, J. R. and Weber, M. E."
+    },
+    "why": "OpenLibrary lists only the first author of the verified ISBN; the title page lists three"
+   }
+  }
+ ]
+}

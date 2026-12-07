@@ -1,0 +1,32 @@
+{
+ "Rai1991": {
+  "authors": {
+   "Mohan Rai, Man": "Rai, Man Mohan"
+  },
+  "why": "Crossref splits the family name; the paper is by Man Mohan Rai and Parviz Moin"
+ },
+ "Clift1978": {
+  "fields": {
+   "author": "Clift, R. and Grace, J. R. and Weber, M. E."
+  },
+  "why": "OpenLibrary lists only the first author of the verified ISBN; the title page lists three"
+ },
+ "Feistel2008": {
+  "fields": {
+   "title": "A {Gibbs} function for seawater thermodynamics for $-6$ to $80\\,^{\\circ}\\mathrm{C}$ and salinity up to $120\\,\\mathrm{g\\,kg^{-1}}$"
+  },
+  "why": "Unicode minus, degree and en-dash in the Crossref title; same title in TeX"
+ },
+ "Roquet2015": {
+  "fields": {
+   "title": "Defining a simplified yet ``realistic'' equation of state for seawater"
+  },
+  "why": "curly quotes in the Crossref title; same title in TeX quotes"
+ },
+ "Cahn1958": {
+  "fields": {
+   "title": "Free energy of a nonuniform system. {I}. {Interfacial} free energy"
+  },
+  "why": "protect the part number I from the style's lower-casing"
+ }
+}

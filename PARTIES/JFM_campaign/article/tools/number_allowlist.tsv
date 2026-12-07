@@ -1,0 +1,7 @@
+# regex<TAB>why the numeral is not a datum (reviewed by the user in the 0e REPORT). Specific patterns first.
+0\.15\\,\\Rey_p\^\{0\.687\}|\\Ga\^2/18	Schiller-Naumann correlation constants (Clift et al. 1978)
+\\pi d\^3/6|d\^2/10	sphere volume and moment of inertia
+\\t?frac\{[0-9]\}\{[0-9]+\}	small rational constant of a formula (3/2 and 1/2 in the Cahn-Hilliard potential)
+\^\{-?[1-4](/[0-9])?\}|\^[1-4]	integer or half-integer exponent of a unit or formula
+(?<![\w.{])[1-9](?=\\(?:sqrt|delta|pi|nu|kappa|,))	single-digit coefficient of a symbol in a formula (2\delta, 2\sqrt2)
+TEOS-10	name of the seawater standard

@@ -1,0 +1,135 @@
+% Plan sub-step 0e. Sources: presentation sections 4-6, P1b record section 8.14, build_jfm_v6,
+% run log of R0_n24 (solver banner). Traceability: steps/0e_article_methods/results/traceability.md.
+\section{Numerical method}\label{sec:numerics}
+
+The equations are solved with PARTIES \citep{Biegert2017}, a finite-difference code for
+grain-resolved simulations, extended here with a phase field for melting ice, a liquid-salinity
+transport and a moving cut-cell treatment of the scalars next to the grain. All runs use one frozen
+build of the code.
+
+\subsection{Discretisation and time stepping}\label{sec:discretisation}
+
+The variables are stored on a uniform staggered Cartesian grid, with the velocity components on
+the cell faces and the scalars at the cell centres; spatial derivatives are second-order central
+differences. Time advances by a low-storage three-stage Runge--Kutta scheme in which the diffusive
+terms are treated implicitly and the advective terms explicitly \citep{Rai1991}; each stage ends
+with a pressure projection that enforces \eqref{eq:continuity}. The Helmholtz problems for
+velocity and scalars are solved by conjugate gradients to a relative tolerance of
+\LG{numerics.cg_tol}, and the pressure Poisson problem by conjugate gradients preconditioned with
+geometric multigrid to \LG{numerics.p_cg_tol}. The timestep adapts to a Courant number of
+\LG{numerics.cfl}, with an upper bound that keeps the explicit parts of the phase-field and melting
+terms stable (table~\ref{tab:setup}).
+
+\subsection{Immersed boundary method}\label{sec:ibm}
+
+The no-slip condition on the grain is imposed by the direct-forcing immersed boundary method of
+\citet{Uhlmann2005}, with the multidirect forcing of \citet{Breugem2012}. The force is computed on Lagrangian markers distributed on
+the sphere, spread to the grid with a regularised delta function and summed to give
+$\boldsymbol{F}_h$ and $\boldsymbol{T}_h$ in \eqref{eq:newton}, which are integrated with the
+same Runge--Kutta stages as the fluid. The grain is free from the first timestep. The collision
+and lubrication models of PARTIES \citep{Kempe2012,Biegert2017} are present but never active
+before the end state.
+
+\subsection{Ice, melting and penalisation}\label{sec:ice_numerics}
+
+The Cahn--Hilliard equation~\eqref{eq:ch} is advanced with the same Runge--Kutta stages, its
+fourth-order term implicitly; the melting source~\eqref{eq:melt} is evaluated once per stage from
+the fields of the previous stage, and the same discrete $m$ enters \eqref{eq:ch},
+\eqref{eq:heat}, \eqref{eq:salt} and \eqref{eq:tracer}, so that the latent heat removed from the
+water and the meltwater released match the ice melted exactly. The interface half-width is held
+at $\Cn=\LG{numerics.Cn_cells.n24}$ cells at both resolutions, and the band parameter
+$\varepsilon$ of \eqref{eq:melt} and the Cahn--Hilliard P\'eclet number $\Pech$ scale with it
+(table~\ref{tab:setup}). The penalisation of the ice in \eqref{eq:momentum} enters the implicit
+velocity solve. Its time constant $\tau_D=\LG{numerics.darcy_tau}$ is much shorter than the
+timestep; the residual velocity of the bulk ice scales with $\tau_D$ and is reported with the health
+diagnostics. The grain is excluded from the ice: in \eqref{eq:ch} there is no flux into it,
+and the penalisation of a face is switched off where the face lies in the grain.
+
+\subsection{Salt in the ice band}\label{sec:salt_numerics}
+
+The salt equation \eqref{eq:salt} is advanced for $s$, with its capacity-weighted diffusion treated
+implicitly and its dilution source explicitly. The advection
+term acts on $s$, not on $Ws$, so the inventory $\int Ws\,\dd V$ is not exactly conserved where the
+flow crosses the diffuse band; away from the grain this is the only departure from conservation.
+Its size is reported with the results (\S\,\ref{sec:reference}).
+
+\subsection{Moving cut cells for salt and meltwater}\label{sec:cutcells}
+
+A grain settling out of a meltwater sublayer drags a thin layer of meltwater with it, and the
+signal sought, the meltwater carried below a given depth, is small. Scalar transport next to the
+grain must therefore neither store scalar inside the solid nor release it later. A diffuse or
+staircase representation of the grain does both: as the grain crosses grid cells, scalar is
+captured in its rim and carried or released at resolution-dependent depths. We therefore transport
+salt and tracer on cut cells that follow the exact geometry of the sphere
+\citep{Ye1999,Johansen1998,Schneiders2013}, while the momentum equation keeps the immersed
+boundary method of \S\,\ref{sec:ibm}.
+
+\para{Geometry.} For every cell $i$ and face $f$ near the grain we compute the open volume
+fraction and the open area fraction outside the sphere,
+\begin{equation}
+  \alpha_i(t)=\frac{|V_i\setminus V_p(t)|}{|V_i|},\qquad
+  A_f(t)=\frac{|\mathcal{A}_f\setminus V_p(t)|}{|\mathcal{A}_f|},
+  \label{eq:fractions}
+\end{equation}
+from the exact intersections of the sphere with the cell and the face. The scalar inventories are
+$\sum_i \alpha_i c_i\,\Delta V$ and $\sum_i \alpha_i W_i s_i\,\Delta V$. A cell whose centre lies
+inside the sphere may hold real fluid in its open part; a closed cell holds none.
+
+\para{Fluxes.} The flow velocity provided by the immersed boundary method is defined on the
+whole Cartesian face, including the part covered by the grain. The volume flux through the open
+part of face $f$ is therefore
+\begin{equation}
+  J_f=O_f\left[\tilde{u}_f-(1-A_f)\,\Up\cdot\vn_f\right],
+  \label{eq:openflux}
+\end{equation}
+where the second term removes the flux swept by the solid and $O_f$ closes the faces that the
+grain covers during the whole timestep. Within each Runge--Kutta stage the swept term is integrated
+exactly along the predicted path of the grain, with \LG{numerics.scc.nsub} sub-intervals of
+\LG{numerics.scc.gauss} Gauss points, so that the open volumes of successive stages match. The
+transport velocity $\tilde{u}_f$ is the grid velocity corrected, in a shell
+\LG{numerics.scc.proj_pad} cells thick around the grain, by a projection that enforces the discrete
+volume balance
+\begin{equation}
+  \frac{\alpha_i^{n+1}-\alpha_i^{n}}{\Delta t}+\frac{1}{\Delta V}\sum_{f\in i}J_f\,\Delta A_f=0
+  \label{eq:gcl}
+\end{equation}
+to a relative residual of \LG{numerics.scc.proj_tol}, the geometric conservation law of a moving
+control volume \citep{Demirdzic1988}. This correction removes the small non-rigid part of the
+velocity that the immersed boundary method leaves inside the sphere, and it acts on the scalar
+transport only, not on the momentum solution. A uniform scalar then stays uniform as the grain
+moves. Multiplying the grid velocity by $A_f$ instead does not satisfy \eqref{eq:gcl}.
+
+\para{Scalar update.} The tracer content of a cut cell evolves as
+\begin{equation}
+  \frac{\dd(\alpha_i c_i)}{\dd t}=-\frac{1}{\Delta V}\sum_{f\in i}J_f\,c_f\,\Delta A_f
+  +\frac{1}{\Pe_S\,\Delta V}\sum_{f\in i}A_f\,f_f\,(\partial_n c)_f\,\Delta A_f+\alpha_i m_i,
+  \label{eq:cut_tracer}
+\end{equation}
+with central face values $c_f$ and gradients $(\partial_n c)_f$, and with the face diffusion
+weighted by the open area $A_f$ and the non-ice fraction $f_f$ only, so that the solid is counted
+once. Salt is treated identically, with $\alpha_i s_i$ as the content, the diffusion of
+\eqref{eq:salt} weighted by $A_fW_f$ and divided by $W_i$, and $-\alpha_i s_i m_i/W_i$ as the source;
+its inventory and its merging use $\alpha W$. Next to the grain $W=1+\delta$ and $m=0$, so salt
+and tracer obey the same discrete equation there, and far from the grain $\alpha=A=1$ recovers
+\eqref{eq:salt} and \eqref{eq:tracer}. The implicit diffusion problem, whose diagonal spans the full
+range of cut-cell capacities (floored at \LG{numerics.scc.capacity_floor} for closed cells), is
+solved by Jacobi-preconditioned conjugate gradients. Cells with $\alpha<\LG{numerics.scc.theta_merge}$
+are merged with their most open neighbour, in at most two steps, into a group that shares one value
+and conserves the group content $\sum\alpha c$ (or $\sum\alpha W s$) \citep{Kirkpatrick2003}; this
+removes the stability limit of small cells on the explicit advection.
+
+\para{Scope.} Temperature does not use cut cells: the grain conducts heat
+(\S\,\ref{sec:equations}), so no impermeability condition is needed. Appendix~\ref{app:cutcells}
+tests the scheme against the requirements above.
+
+\subsection{Runs and resolution}\label{sec:runs}
+
+Table~\ref{tab:setup} lists the parameters. The reference grid has
+$\LG{numerics.cells_per_d.n24}$ cells per grain diameter
+($\LG{numerics.NX.n24}\times\LG{numerics.NY.n24}\times\LG{numerics.NZ.n24}$, or
+\LG{numerics.Mcells.n24} million cells) and the refined grid $\LG{numerics.cells_per_d.n32}$
+($\LG{numerics.Mcells.n32}$ million cells). Refinement changes the grid, the timestep bound and the
+width of the diffuse interface together (table~\ref{tab:setup}); it is a combined test, not an
+asymptotic convergence study, and appendix~\ref{app:credibility} separates the three effects.
+
+\input{tables/tab01_setup}

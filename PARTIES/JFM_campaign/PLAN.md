@@ -164,7 +164,7 @@ The existing scripts `compare_repair_p2.py` and
 They get ported into a shared analysis library (§6.1). D3 and D8 are new.
 
 **End-of-run rule.** Every run stops when the grain centre is 16 d below the
-interface (D16, the reference end state, 3.8 d above the bottom wall). T_END
+interface (D16, the reference end state, grain bottom 3.5 d above the bottom wall; corrected in 0e). T_END
 is set to the predicted fall time + 10%, and the analysis truncates at D16 by
 interpolation. Runs H, C and F reuse the reference control. Runs D, F and S
 change the background, so each needs its own strip control (minutes each).

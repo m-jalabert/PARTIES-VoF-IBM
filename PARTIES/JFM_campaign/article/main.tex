@@ -1,0 +1,76 @@
+% JFM campaign article (local LaTeX, plan §6.1). Build with ./build.sh.
+% Numbers enter ONLY through \LG{<ledger key>} (generated/ledger_macros.tex); tools/check_numbers.py
+% refuses any other numeral. Spelling: British.
+\documentclass[lineno]{JFM-FLM_Au}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{bm}
+
+\graphicspath{{figures/}}
+\input{generated/ledger_macros}
+\input{macros}
+
+\lefttitle{M. Jalabert and E. Meiburg}
+\righttitle{Journal of Fluid Mechanics}
+
+\title{Meltwater drag-down and melt enhancement by sediment grains settling from a melting ice--ocean interface}
+
+\author{Maxime Jalabert\aff{1} \and Eckart Meiburg\aff{1}}
+
+% TODO(user): confirm both affiliations.
+\affiliation{\aff{1}Department of Mechanical Engineering, University of California, Santa Barbara, CA, USA}
+
+% TODO(user): corresponding-author e-mail.
+\corresau{Maxime Jalabert, \email{TBD}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% Plan step 10c.
+[Abstract to be written.]
+\end{abstract}
+
+\begin{keywords}
+Keywords are chosen during submission.
+\end{keywords}
+
+\input{sections/01_introduction}
+\input{sections/02_formulation}
+\input{sections/03_numerics}
+\input{sections/04_reference}
+\input{sections/05_standoff}
+\input{sections/06_concentration}
+\input{sections/07_size_forcing_schmidt}
+\input{sections/08_upscaling}
+\input{sections/09_conclusions}
+
+\begin{bmhead}[Acknowledgements.]
+% Plan step 10d.
+[To be written.]
+\end{bmhead}
+
+\begin{bmhead}[Funding.]
+% Plan step 10d.
+[To be written.]
+\end{bmhead}
+
+\begin{bmhead}[Declaration of interests.]
+The authors report no conflict of interest.
+\end{bmhead}
+
+\begin{bmhead}[Data availability statement.]
+% Plan step 10d; reduced products, plan section 6.6.
+[To be written.]
+\end{bmhead}
+
+\appendix
+\input{sections/appA_cutcells}
+\input{sections/appB_credibility}
+
+\bibliographystyle{jfm}
+\bibliography{refs}
+
+\end{document}

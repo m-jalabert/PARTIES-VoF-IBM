@@ -1,0 +1,23 @@
+# bibkey<TAB>doi:|isbn:<TAB>why it is cited (0e: sections 2, 3, App. A)
+Holland1999	doi:10.1175/1520-0485(1999)029<1787:MTIOIA>2.0.CO;2	three-equation interface model
+Jenkins2010	doi:10.1175/2010JPO4317.1	transfer coefficients Gamma_T, Gamma_S
+Keitzl2016	doi:10.1002/2016jc012018	interface salinity caveat of the three-equation model
+Feistel2008	doi:10.1016/j.dsr.2008.07.004	TEOS-10 Gibbs function behind the EOS and liquidus fits
+Roquet2015	doi:10.1175/JPO-D-15-0080.1	quadratic EOS form
+Uhlmann2005	doi:10.1016/j.jcp.2005.03.017	direct-forcing IBM
+Breugem2012	doi:10.1016/j.jcp.2012.02.026	second-order IBM, multidirect forcing, rigid-body fluid correction
+Biegert2017	doi:10.1016/j.jcp.2017.03.035	PARTIES and its collision model
+Kempe2012	doi:10.1017/jfm.2012.343	adaptive collision time model
+Rai1991	doi:10.1016/0021-9991(91)90264-L	low-storage RK3 / Crank-Nicolson time stepping
+Cahn1958	doi:10.1063/1.1744102	Cahn-Hilliard free energy
+Jacqmin1999	doi:10.1006/jcph.1999.6332	phase-field two-phase flows
+Favier2019	doi:10.1017/jfm.2018.773	phase-field melting
+Hester2020	doi:10.1098/rspa.2020.0508	phase-field melting in multicomponent flows
+Yang2023	doi:10.1017/jfm.2023.582	finite-interface salt operator
+Angot1999	doi:10.1007/s002110050401	penalisation of solid obstacles
+Ye1999	doi:10.1006/jcph.1999.6356	Cartesian cut-cell method
+Johansen1998	doi:10.1006/jcph.1998.5965	embedded-boundary finite volumes
+Kirkpatrick2003	doi:10.1016/S0021-9991(02)00013-X	cell merging
+Schneiders2013	doi:10.1016/j.jcp.2012.09.038	moving boundaries in cut-cell methods
+Demirdzic1988	doi:10.1002/fld.1650080906	space (geometric) conservation law
+Clift1978	isbn:9780121769505	Schiller-Naumann drag correlation

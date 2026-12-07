@@ -1,0 +1,219 @@
+% Plan sub-step 0e. Sources: P1b record sections 2-3, presentation sections 3-4,
+% build_jfm_v6 (traceability: steps/0e_article_methods/results/traceability.md).
+\section{Formulation}\label{sec:formulation}
+
+\subsection{Problem}\label{sec:problem}
+
+We consider the base of a floating ice shelf at a sea pressure of \LG{setup.pressure}\,dbar, above
+a mixed layer of Conservative Temperature $T_M=\LG{setup.T_M}\,^{\circ}$C and Absolute Salinity
+$S_M=\LG{setup.S_M}$\,g\,kg$^{-1}$. A single quartz sphere of diameter $d=\LG{setup.d}$\,mm and
+density $\rho_p=\LG{setup.rho_p}$\,kg\,m$^{-3}$, representative of the fine sand released when debris-laden
+basal ice melts, starts at rest a short distance below the ice and settles through the cold, fresh
+diffusive sublayer that melting maintains at the interface (figure~\ref{fig:setup}). The ice base is flat and the water is initially quiescent: the friction velocity
+$u_*=\LG{setup.ustar}$\,cm\,s$^{-1}$ enters only through the thickness of the initial sublayer
+(\S\,\ref{sec:sublayer}), and no shear is imposed. The release itself is not simulated: it is
+set as the initial condition, because the time at which a grain escapes the ice is a
+near-cancellation of the hydrodynamic reaction and the buoyant weight and does not converge under
+timestep refinement.
+
+The computational box (figure~\ref{fig:setup}) is periodic in the horizontal directions $x$ and
+$z$, with period $L=\LG{setup.box.Lx}\,d$, and has height $H=\LG{setup.box.Ly}\,d$ in the vertical
+direction $y$, which points upwards. A block of ice of thickness \LG{setup.ice_thickness}\,$d$
+occupies the top of the box, with its base at $y_I=\LG{setup.y_interface}\,d$; the bottom wall is
+no-slip and insulated. The grain centre starts at depth $\LG{setup.grain.depth0}\,d$ below the
+interface, which leaves a gap of $g=\LG{setup.grain.gap}\,d$ between the top of the grain and the
+ice. One grain per $L\times L$ cell corresponds to a debris sheet one grain thick with a volume
+fraction of \LG{setup.debris_fraction}\,\%. Every run ends when the grain centre is
+\LG{setup.end_depth}\,$d$ below the interface (the state D\LG{setup.end_depth}), still
+\LG{setup.end_height_above_bottom}\,$d$ above the bottom wall.
+
+\begin{figure}
+  \centering
+  \fbox{\parbox{0.9\textwidth}{\centering\vspace{3ex}[Set-up schematic and initial profiles; drawn in the figure-assembly step.]\vspace{3ex}}}
+  \caption{Set-up (placeholder).}
+  \label{fig:setup}
+\end{figure}
+
+\subsection{Interface state and initial sublayer}\label{sec:sublayer}
+
+The interface state follows from the three-equation model of ice--ocean interaction
+\citep{Holland1999}, with the transfer coefficients $\varGamma_T=\LG{setup.Gamma_T}$ and
+$\varGamma_S=\LG{setup.Gamma_S}$ of \citet{Jenkins2010}:
+\begin{gather}
+  T_b=T_f(S_b,p), \qquad
+  \rho_i w_b S_b=\rho_0 u_* \varGamma_S\,(S_M-S_b), \label{eq:3eq_salt}\\
+  \rho_0 c_{p}' u_* \varGamma_T\,(T_M-T_b)=\rho_i w_b\left[\mathcal{L}+c_i\,(T_b-T_{i})\right],
+  \label{eq:3eq_heat}
+\end{gather}
+where $T_f$ is the TEOS-10 freezing temperature \citep{Feistel2008}, $\rho_i=\LG{setup.rho_i}$\,kg\,m$^{-3}$
+and $c_i=\LG{setup.c_i}$\,J\,kg$^{-1}$\,K$^{-1}$ are the density and heat capacity of ice,
+$T_i=\LG{setup.T_ice_interior}\,^{\circ}$C is the temperature of the ice interior,
+$c_p'=\LG{setup.cp_setup}$\,J\,kg$^{-1}$\,K$^{-1}$ and $\mathcal{L}=\LG{setup.latent}$\,kJ\,kg$^{-1}$.
+The solution is $S_b=\LG{setup.S_b}$\,g\,kg$^{-1}$ and $T_b=\LG{setup.T_b}\,^{\circ}$C: water at the
+interface is \LG{setup.meltwater_fraction_b} meltwater by volume, and the model melt rate is
+\LG{setup.melt_rate_3eq}\,m\,yr$^{-1}$. This rate only characterises the set-up; the simulation
+computes its own melt rate. \citet{Keitzl2016} argue that the three-equation model overestimates the
+interface salinity, which makes a fresher interface a natural extension.
+
+The sublayer thicknesses are $\delta_T=\kappa_T/(u_*\varGamma_T)=\LG{setup.delta_T}$\,mm
+$=\LG{setup.delta_T_d}\,d$ and $\delta_S=D_S/(u_*\varGamma_S)=\LG{setup.delta_S}$\,mm
+$=\LG{setup.delta_S_d}\,d$, with the thermal diffusivity $\kappa_T=\LG{setup.kappa_T}$\,m$^2$\,s$^{-1}$
+and the molecular salt diffusivity $D_S=\LG{setup.D_S_phys}$\,m$^2$\,s$^{-1}$. With
+$\zeta=\max(y_I-y,0)$ the depth below the interface, the initial fields are
+\begin{equation}
+  \theta=\operatorname{erf}\!\left(\frac{\zeta}{\ell_T}\right),\qquad
+  s=s_i+(1-s_i)\operatorname{erf}\!\left(\frac{\zeta}{\ell_S}\right),\qquad
+  c=F_0\,(1-s), \label{eq:initial}
+\end{equation}
+in the variables of \S\,\ref{sec:scaling}, where $s_i=S_b/S_M=\LG{setup.s_i}$ and
+$\ell=2\delta/\sqrt{\pi}$, so that the initial wall gradients carry the three-equation fluxes:
+$\ell_T=\LG{setup.ell_T}\,d$ and $\ell_S=\LG{setup.ell_S}\,d$. Here $c$ is a passive tracer of
+meltwater, the volume fraction of the liquid that is meltwater relative to the mixed layer, and
+$F_0$ is the equilibrium liquid fraction of the initial interface (\S\,\ref{sec:phase}). The
+temperature sublayer is much thicker than the salinity sublayer, so the water is light over the
+salinity sublayer and slightly heavier than the mixed layer below it, a weak double-diffusive
+feature of the initial state. The density deficit of the interface water,
+\LG{nondim.rho_jump_layer}\,kg\,m$^{-3}$, is \LG{nondim.rho_jump_over_excess}\,\% of the excess
+density of the grain.
+
+\subsection{Scaling}\label{sec:scaling}
+
+Lengths are scaled with $d$, salinity with $S_M$ and temperature through
+$\theta=(T-T_b)/\Delta T$ with $\Delta T=T_M-T_b=\LG{nondim.DeltaT}$\,K; $s=S/S_M$. The velocity
+scale is the haline buoyancy velocity $U=(g\beta_S S_M d)^{1/2}=\LG{nondim.U_ref}$\,mm\,s$^{-1}$,
+where $\beta_S=\LG{nondim.beta_S}$\,kg\,g$^{-1}$ is the haline contraction coefficient of the
+equation of state below, and the time scale is $d/U=\LG{nondim.t_ref}$\,ms. The governing
+parameters are
+\begin{gather}
+  \Rey=\frac{Ud}{\nu}=\LG{nondim.Re},\qquad
+  \Pe_T=\frac{Ud}{\kappa_T}=\LG{nondim.Pe_T},\qquad
+  \Pe_S=\frac{Ud}{D_S'}=\LG{nondim.Pe_S},\\
+  \Ste=\frac{c_p\Delta T}{\mathcal{L}}=\LG{nondim.St},\qquad
+  G^*=\frac{gd}{U^2}=\LG{nondim.G_star},\\
+  \frac{\rho_p}{\rho_0}=\LG{nondim.rho_ratio},\qquad
+  \Ga=\frac{\left[(\rho_p/\rho_0-1)\,g d^3\right]^{1/2}}{\nu}=\LG{nondim.Ga},
+\end{gather}
+with $\nu=\LG{setup.nu}$\,m$^2$\,s$^{-1}$ ($\Pran=\LG{nondim.Pr}$),
+$c_p=\LG{setup.cp}$\,J\,kg$^{-1}$\,K$^{-1}$ and $\rho_0=\LG{setup.rho0}$\,kg\,m$^{-3}$.
+The salt diffusivity of the simulation, $D_S'$, corresponds to a Schmidt number
+$\Sch=\nu/D_S'=\LG{nondim.Sc}$ instead of the molecular value; the dependence on $\Sch$ is the
+subject of \S\,\ref{sec:sweeps}. The meltwater tracer has the same diffusivity as salt. For
+reference, the Schiller--Naumann correlation $\Rey_p\,(1+0.15\,\Rey_p^{0.687})=\Ga^2/18$
+\citep{Clift1978} gives a settling Reynolds number $\Rey_p=\LG{nondim.Re_p_SN}$ and a settling
+velocity $w_{SN}=\LG{nondim.w_SN}$\,mm\,s$^{-1}=\LG{nondim.w_SN_over_U}\,U$. This is a scale
+estimate only: the grain is resolved and its drag is computed, not modelled.
+
+\subsection{Governing equations}\label{sec:equations}
+
+\para{Phases.} The ice is described by a diffuse phase field $\phi_i\in[0,1]$, and the
+grain, a rigid sphere of radius $R=d/2$ occupying the volume $V_p(t)$, by its exact geometry.
+Outside the grain, $f=1-\phi_i$ is the non-ice (liquid) fraction.
+
+\para{Flow.} The fluid obeys the Boussinesq equations
+\begin{gather}
+  \nabla\cdot\vu=0, \label{eq:continuity}\\
+  \frac{\partial\vu}{\partial t}+\nabla\cdot(\vu\vu)=-\nabla p+\frac{1}{\Rey}\nabla^2\vu
+  -b(\theta,s)\,\ey-\frac{\chi_i}{\tau_D}\,\vu+\vf_{\mathrm{IBM}}, \label{eq:momentum}
+\end{gather}
+in which $\vf_{\mathrm{IBM}}$ imposes the no-slip condition
+$\vu=\Up+\Om\times(\vx-\Xp)$ on the surface of the grain (\S\,\ref{sec:ibm}), and the last but one
+term penalises motion inside the ice \citep{Angot1999}: $\chi_i$ is one on faces where the ice
+fraction exceeds \LG{numerics.darcy_threshold} and zero elsewhere, and
+$\tau_D=\LG{numerics.darcy_tau}$. Both phases have the same density and viscosity; the ice is held
+rigid by the penalisation alone. The buoyancy $b$ is a density anomaly scaled by
+$\rho_0\beta_S S_M$, from a quadratic equation of state of the form of \citet{Roquet2015},
+\begin{equation}
+  b(\theta,s)=-\beta_T\,\bigl(\theta-\theta_{md,0}-a_{md}\,s\bigr)^{2}+\beta_S' s,
+  \label{eq:eos}
+\end{equation}
+with $\beta_T=\LG{nondim.eos.betaT}$, $\beta_S'=\LG{nondim.eos.betaS}$,
+$\theta_{md,0}=\LG{nondim.eos.Tmd0}$ and $a_{md}=\LG{nondim.eos.Tmd_slope}$, fitted to TEOS-10
+\citep{Feistel2008} at the pressure of the base: the locus of the density maximum is matched
+first, then the thermal curvature, the haline slope and a constant that the pressure absorbs.
+Over liquid states with $S$ from \LG{nondim.eos.SA_min} to \LG{nondim.eos.SA_max}\,g\,kg$^{-1}$
+and $T$ from \LG{nondim.eos.CT_min} to \LG{nondim.eos.CT_max}\,$^{\circ}$C the density error is at
+most \LG{nondim.eos.rho_err_max}\,kg\,m$^{-3}$ and the error of $\partial\rho/\partial T$ at most
+\LG{nondim.eos.drho_dT_err_max}\,kg\,m$^{-3}$\,K$^{-1}$. A nonlinear form is needed because the
+interface water lies near its density maximum, so the thermal expansion coefficient changes sign
+across the sublayer. The meltwater tracer does not enter $b$: its buoyancy is carried by $s$.
+
+\para{Grain.} The grain obeys the Newton--Euler equations, in dimensional form
+\begin{equation}
+  \frac{\dd\Xp}{\dd t}=\Up,\qquad
+  m_p\frac{\dd\Up}{\dd t}=\boldsymbol{F}_h+(\rho_p-\rho_0)V_p\,\boldsymbol{g}+\boldsymbol{F}_c,\qquad
+  I_p\frac{\dd\Om}{\dd t}=\boldsymbol{T}_h+\boldsymbol{T}_c, \label{eq:newton}
+\end{equation}
+with $V_p=\pi d^3/6$ and $I_p=m_pd^2/10$. The hydrodynamic force $\boldsymbol{F}_h$ and torque
+$\boldsymbol{T}_h$ exclude the hydrostatic part, which the second term of the force carries.
+The contact force and torque $\boldsymbol{F}_c$, $\boldsymbol{T}_c$ \citep{Biegert2017} vanish in
+every run reported here, which end before the grain approaches the bottom wall.
+
+\para{Phase change.}\label{sec:phase} The ice fraction evolves by a Cahn--Hilliard equation
+\citep{Cahn1958,Jacqmin1999} with a melting source,
+\begin{equation}
+  \frac{\partial\phi_i}{\partial t}=\frac{1}{\Pech}\nabla^2\mu-m,\qquad
+  \mu=\phi_i^3-\tfrac{3}{2}\phi_i^2+\tfrac{1}{2}\phi_i-\Cn^2\nabla^2\phi_i, \label{eq:ch}
+\end{equation}
+with no flux into the grain. The ice is stationary: \eqref{eq:ch} has no advective term, so the ice
+can melt and its diffuse interface can relax, but the flow cannot carry ice. The equilibrium
+profile is $f=\tfrac{1}{2}\{1-\tanh[(y-y_I)/(2\sqrt{2}\,\Cn)]\}$, which defines $F_0$ in
+\eqref{eq:initial}. Following the superheat-driven phase-field form of \citet{Hester2020}, used for
+melting in convecting flows by \citet{Favier2019} and \citet{Yang2023}, the melting rate is
+\begin{equation}
+  m=\frac{\Ste}{\Pe_T\,\varepsilon}\bigl[\theta-\theta_L(s)\bigr]\,w_\varGamma,\qquad
+  \theta_L(s)=\theta_m-\varLambda s,\qquad
+  w_\varGamma=\frac{f\,(1-f)}{\sqrt{2}\,\Cn}, \label{eq:melt}
+\end{equation}
+where $w_\varGamma$ localises the source in the interface and has unit integral across it, and
+$\varepsilon$ is a small band parameter (\S\,\ref{sec:numerics}). Positive superheat melts ice
+and negative superheat freezes water. The linear liquidus passes through the interface state
+and the freezing point of the mixed layer at the pressure of the base, so that $\theta_L(s_i)=0$;
+$\theta_m=\LG{nondim.liq.T_melt}$, $\varLambda=\LG{nondim.liq.slope}$, and the liquidus error is at
+most \LG{nondim.liq.err_max}\,K for $S$ between the interface and mixed-layer values. The grain
+does not melt: $m=0$ in the cells it occupies, and near the grain $w_\varGamma$ is computed from
+the non-grain volume.
+
+\para{Heat.} Temperature obeys
+\begin{equation}
+  \frac{\partial\theta}{\partial t}+\nabla\cdot(\vu\theta)=\frac{1}{\Pe_T}\nabla^2\theta
+  -\frac{m}{\Ste}. \label{eq:heat}
+\end{equation}
+The ice, the water and the grain share the same thermal diffusivity and heat capacity; the grain
+therefore conducts heat, and the latent sink removes from the water the heat that melting
+consumes. The ice is initially isothermal at $\theta=0$, the interface temperature.
+
+\para{Salt.} Salinity is transported as the liquid salinity $s$ with the finite-interface
+operator of \citet{Yang2023},
+\begin{equation}
+  \frac{\partial s}{\partial t}+\nabla\cdot(\vu s)=\frac{1}{\Pe_S\,W}\nabla\cdot(W\nabla s)
+  -\frac{s\,m}{W},\qquad W=f+\delta, \label{eq:salt}
+\end{equation}
+which diffuses salt within the liquid only and dilutes it by the meltwater that melting releases;
+$\delta=\LG{numerics.yang_delta}$ regularises the operator in the ice. The salt inventory is
+$\int W s\,\dd V$.
+
+\para{Meltwater tracer.} The tracer obeys
+\begin{equation}
+  \frac{\partial c}{\partial t}+\nabla\cdot(\vu c)=\frac{1}{\Pe_S}\nabla\cdot(f\nabla c)+m,
+  \label{eq:tracer}
+\end{equation}
+so that every unit volume of melted ice adds a unit volume of meltwater. Salt and tracer share
+their diffusivity. Where there is no ice, \eqref{eq:salt} and \eqref{eq:tracer} are the same
+equation, and $s+c=1$ is preserved; this identity is the basis of the tests of
+appendix~\ref{app:cutcells}. Near the ice the two differ, because the tracer is volume-averaged
+over the band while $s$ is a liquid salinity.
+
+\para{Boundary conditions.} All scalars have zero flux at the top (the ice block is insulated)
+and at the bottom wall, and the grain is impermeable to salt and tracer
+(\S\,\ref{sec:cutcells}). The velocity satisfies no slip at the bottom wall; at the top it is
+held at zero by the penalisation of the ice.
+
+\subsection{Grain effects and the matched control}\label{sec:control}
+
+The sublayer is a diffusive snapshot that no shear maintains, so the background evolves throughout
+a run and its melt rate is a decaying transient, not the three-equation rate. Every effect of the
+grain is therefore measured as the difference between the grain run and a matched control without
+grain, at equal time. The control is a horizontally uniform column with
+$\LG{setup.ctrl.cells_xz}\times\LG{setup.ctrl.cells_xz}$ cells in $x$ and $z$, the same vertical
+grid, deck and initial state; its horizontal integrals are scaled by the area ratio
+$L^2/L_c^2$ before subtraction. Runs are compared with one another at equal grain depth.

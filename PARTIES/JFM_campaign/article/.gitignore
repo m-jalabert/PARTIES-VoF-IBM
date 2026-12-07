@@ -1,0 +1,8 @@
+# Build products (./build.sh regenerates them)
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+main.pdf
+generated/
