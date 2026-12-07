@@ -1,8 +1,8 @@
 {
   "case": "R1_n24",
   "group": "R",
-  "builder": "tools/jfm_case.py --resume-from",
-  "base": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0_infrastructure/0b_reduction/raw/R0_n24_21795499 (output 83, t* = 8.29901)",
+  "builder": "tools/jfm_case.py",
+  "base": "tools/base_cut24 (cut24, job 21795499)",
   "parameters": {
     "d_mm": 0.2,
     "gap_d": 0.35,
@@ -18,8 +18,7 @@
     "max_dt": 0.005,
     "cfl": 0.3,
     "stefan_off": false,
-    "passive": false,
-    "t_start": 8.29901269646933
+    "passive": false
   },
   "groups": {
     "Ga": 6.166582270057638,
@@ -110,19 +109,9 @@
     "end_rule": "D16: t_end = 1.1*((16 - depth0)/(0.92 w_s*) + 0.6)"
   },
   "cost": {
-    "SU_estimate": 5997.969005209862,
-    "SU_basis": "14.2 SU/Mcell/t* (cut24), over t_end - t_start",
-    "outputs": 87,
-    "raw_GB_estimate": 576.012485616
-  },
-  "resume": {
-    "source_run": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0_infrastructure/0b_reduction/raw/R0_n24_21795499",
-    "index": 83,
-    "t_start": 8.29901269646933,
-    "files": {
-      "Resume_83.h5": "Resume.h5",
-      "Data_83.h5": "Data_83.h5",
-      "Particle_83.h5": "Particle_83.h5"
-    }
+    "SU_estimate": 8291.745792,
+    "SU_basis": "14.2 SU/Mcell/t* at dt 0.005 (cut24), scaled by 0.005/dt_eff",
+    "outputs": 121,
+    "raw_GB_estimate": 801.1208133279999
   }
 }

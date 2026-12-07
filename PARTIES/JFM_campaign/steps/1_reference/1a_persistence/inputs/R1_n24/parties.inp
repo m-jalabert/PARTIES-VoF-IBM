@@ -1,4 +1,4 @@
-# R1_n24: JFM campaign, group R, resume of R0_n24_21795499 from output 83, built by tools/jfm_case.py. See case.json.
+# R1_n24: JFM campaign, group R, built by tools/jfm_case.py. See case.json.
 [geometry]
 xmin = 0.0
 xmax = 8.0
@@ -22,7 +22,7 @@ max_dt = 0.005
 constant_dt = 0
 cfl = 0.3
 ghost_nodes = 3
-resume = 1
+resume = 0
 freeze_velocity = 0
 
 [flow]

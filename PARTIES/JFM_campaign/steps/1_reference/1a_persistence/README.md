@@ -17,10 +17,10 @@ restratify?
 | Case | Change from the reference deck | Grid | Nodes × wall | SU est. | Raw GB | Control |
 |---|---|---|---|---|---|---|
 | `R1gate_n24` | resume of cut24 from output 82 (t* = 8.2) to t* = 8.3 | 192×528×192 | 5 × 1 h | ≈ 30 | 7 | — (compared with archived `Data_83`) |
-| `R1_n24` | resume of cut24 from output 83 (t* = 8.3) to t* = 30; output every 0.25 | 192×528×192 | 5 × 14 h | 6.0k | ≈ 575 | `R1_n24_ctrl` |
+| ~~`R1_n24` as a resume~~ → `R1_n24` | **from t = 0** to t* = 30, output every 0.25 (the restart gate failed; user's choice 2026-12-07) | 192×528×192 | 5 × 20 h | 8.3k | ≈ 800 | `R1_n24_ctrl` |
 | `R1_n24_ctrl` | fresh strip to t* = 30 (strips write every 2.0); identical to `R0_n24_ctrl` otherwise. Also the control of `R5_n24` (1b) | 4×528×4 | shared, 8 ranks × 4 h | ≈ 20 | < 1 | — |
 
-`python tools/jfm_case.py --case R1_n24 --group R --resume-from <R0_n24 raw> --resume-index 83 --t-end 30 --output-dt 0.25`.
+`python tools/jfm_case.py --case R1_n24 --t-end 30 --output-dt 0.25` (the reference deck; only time_max and the output interval differ).
 The control is rerun from t = 0 rather than resumed: it costs a few SU and
 avoids a second restart path.
 
@@ -30,7 +30,7 @@ avoids a second restart path.
 |---|---|---|
 | C1 | Health | `jfm_health.py` PASS on R1 and its control. A dt drop at landing is reported, not a failure |
 | C2 | Restart gate | `R1gate_n24` `Data_83.h5` bit-identical to the archived cut24 `Data_83.h5` (every field), and its `mobile.dat` row at t* = 8.3 too. If it is not bit-identical but ≤ 1e-10 relative, report it and ask the user. Otherwise R1 is not submitted |
-| C3 | Continuity | The joined R0 ∪ R1 series of D1, D2 and D4 has no jump at t* = 8.3 beyond the step-to-step change |
+| C3 (amended 2026-12-07) | Reproduction | Since R1 runs from t = 0: `mobile.dat` and `ecco_profiles.csv` (rows on common steps) bit-identical to cut24 up to t* = 8.3 |
 | C4 | Control | `R1_n24_ctrl` reproduces `R0_n24_ctrl` `ice_volume` bit for bit up to t* = 8.3 |
 | C5 | Landing | The grain stops on the bottom wall with a gap ≥ 0 and no solver failure; its rest position is reported |
 | O1 | Outcome (classified, not passed or failed) | Over 25 ≤ t* ≤ 30, the excess-loss rate dΔV_I/dt is compared with its value at t* = 8.3: **saturating** if < 10%, **decaying** if ΔV_I falls by more than the 24/32 difference (2.1%), **growing** otherwise |
@@ -51,9 +51,20 @@ avoids a second restart path.
 
 | SU (estimate / cap) | Scratch peak | Project (reduced) | Granite |
 |---|---|---|---|
-| 6.1k / 7.5k | ≈ 0.6 TB | ≈ 8 GB (crop every 0.5 after landing) | ≈ 0.6 TB |
+| 8.4k / 10k | ≈ 0.8 TB | ≈ 8 GB (crop every 0.5 after landing) | ≈ 0.6 TB |
 
 ## State
 
 - 2026-12-07: plan written; waiting for approval.
 - 2026-12-07: plan approved, with the joint Step-1 batch. Gate `R1gate_n24` = job 22598690 and `R1_n24_ctrl` = job 22598698 submitted. **Next:** gate check (C2) → submit `R1_n24`.
+- 2026-12-07 18:30: gate 22598690 ran (3 min). **C2 FAIL: not bit-identical.** The very first
+  step after the resume already differs (mobile y at 1e-12). At t* = 8.31 (22 steps): u, v, w, p ≈ 1e-8
+  relative; salt/tracer pointwise max 2e-5 / 7e-5 relative; profile integrals ≤ 4e-7; ice_volume
+  3e-13. `Resume_*.h5` holds only the CH/VOF state; u, p, scalars come from `Data_82`, so some
+  time-level history (scalar/momentum RHS, melt_src_old…) is not restored. Results in
+  `results/check_restart_gate.json`. R1 NOT submitted; asking the user (rerun from t = 0,
+  or accept the resume with a documented deviation).
+  `R1_n24_ctrl` 22598698 done: C4 PASS (ice_volume bit-identical to `R0_n24_ctrl` up to 8.3; 89,760 rows).
+- 2026-12-07: the user chose to run R1 from t = 0 (no restart). `R1_n24` = job 22601212 (5 × 20 h, ≈ 8.3k SU).
+  C2 stays recorded as FAIL (an unresolved restart deficiency of build_jfm_v6, noted for later continuations).
+  **Next:** first-hour health; at completion, C3 (bit-identical to cut24 up to 8.3), then reduce.

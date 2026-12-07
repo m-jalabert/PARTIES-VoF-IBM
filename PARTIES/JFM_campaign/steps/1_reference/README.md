@@ -1,8 +1,7 @@
 # Step 1: reference and mechanism (group R)
 
 **Plan:** `PLAN.md` §7 step 1, §4.0. **Inputs:** 0a (tools), 0b (reduced cut
-pair), 0c (jfm_lib, D1–D9). **State:** P4, the batch has been submitted (2026-12-07). R1 waits for the restart
-gate.
+pair), 0c (jfm_lib, D1–D9). **State:** P4, the whole batch is submitted (2026-12-07); R1 runs from t = 0.
 
 The three sub-steps share **one submission batch** (approved by the user on
 2026-12-07, together with the nested `steps/<N>_<slug>/` layout). Their analyses then run in turn, one conversation each:
@@ -11,10 +10,10 @@ The three sub-steps share **one submission batch** (approved by the user on
 
 | Sub-step | Runs | SU (est.) | Raw on scratch |
 |---|---|---|---|
-| [1a persistence](1a_persistence/README.md) | gate `R1gate_n24`, `R1_n24` (resume of cut24 to t* = 30), `R1_n24_ctrl` | 6.1k | ≈ 0.58 TB |
+| [1a persistence](1a_persistence/README.md) | gate `R1gate_n24` (FAIL), `R1_n24` (from t = 0 to t* = 30), `R1_n24_ctrl` | 8.4k | ≈ 0.8 TB |
 | [1b mechanism twins](1b_mechanism_twins/README.md) | `R4_n24` + ctrl (melting off), `R5_n24` (passive scalars; control = `R1_n24_ctrl`) | 5.1k | ≈ 1.2 TB |
 | [1c credibility](1c_credibility/README.md) | `R2_n24` (half dt), `R3_n32` (32/d, 24/d Cn), `R6_n24` (H = 30 d), + ctrls | 20.5k | ≈ 2.9 TB |
-| **Total** | 6 runs + 5 strips + 1 gate | **≈ 31.6k** (cap 38k) | **≈ 4.7 TB** |
+| **Total** | 6 runs + 5 strips + 1 gate | **≈ 34k** (cap 40k) | **≈ 4.9 TB** |
 
 The estimates are the builder's own (`case.json`). New runs end at the D16
 rule, t_end = 9.14 (predicted D16 time + 10%), not 8.3 as cut24 did; the
@@ -55,12 +54,11 @@ default decks still reproduce cut24 exactly.
 | `R2_n24`, `R2_n24_ctrl` | 22598695, 22598700 | 1c | 5 × 12 h; shared |
 | `R3_n32`, `R3_n32_ctrl` | 22598696, 22598701 | 1c | 5 × 23.5 h; shared |
 | `R6_n24`, `R6_n24_ctrl` | 22598697, 22598703 | 1c | 5 × 9 h; shared |
-| `R1_n24` | — | 1a | after the gate passes: 5 × 14 h |
+| `R1_n24` | 22601212 | 1a | from t = 0 (the gate failed; user's choice): 5 × 20 h, ≈ 8.3k SU |
 
 ## Next actions
 
-1. Gate ends → `1a_persistence/scripts/check_restart_gate.py --json 1a_persistence/results/check_restart_gate.json`.
-   PASS → submit `R1_n24` (`jfm_submit.py --case-dir 1a_persistence/inputs/R1_n24 --substep 1a --hours 14`).
+1. ~~Gate~~ done: C2 FAIL (not bit-identical); R1 runs from t = 0 instead (job 22601212).
 2. First-hour `jfm_health.py` on every production run; any FAIL → cancel and report.
 3. Each run ending → `jfm_reduce.py` within 7 days, whichever sub-step is being analysed.
 4. All of a sub-step's runs reduced → that sub-step's analysis conversation (1a, then 1b, then 1c).
