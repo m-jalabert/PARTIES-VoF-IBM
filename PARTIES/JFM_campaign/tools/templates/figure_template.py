@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""TEMPLATE for one paper figure (copy to steps/<id>_<slug>/scripts/figNN_<topic>_<group>.py).
-Examples: steps/0c_analysis_lib/scripts/fig02_footprint_R0.py, fig04_..., fig06_...
+"""TEMPLATE for one paper figure (copy to steps/<N>_<step>/<id>_<slug>/scripts/figNN_<topic>_<group>.py).
+Examples: steps/0_infrastructure/0c_analysis_lib/scripts/fig02_footprint_R0.py, fig04_..., fig06_...
 
 Rules (plan §6.3, 0c results/jfm_guidelines.md): drawn at print width (J.figure 'full' /
 'two_thirds' / 'half'); jfm.mplstyle only (no font or size overrides below 8 pt); 24/d and 32/d
@@ -15,7 +15,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 STEP = HERE.parent
-sys.path.insert(0, str(STEP.parents[1] / 'tools'))
+sys.path.insert(0, str(STEP.parents[2] / 'tools'))
 NAME = 'figNN_<topic>_<group>'
 
 

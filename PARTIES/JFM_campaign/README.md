@@ -8,8 +8,8 @@ from a melting ice–ocean interface. It extends the accepted cut-cell P1b pair
 | Read | For |
 |---|---|
 | [PLAN.md](PLAN.md) | The science plan (§1–5), workflow and storage (§6), steps and sub-steps (§7), open decisions (§9) |
-| `steps/<id>_<slug>/README.md` | A sub-step's approved plan and its live State |
-| `steps/<id>_<slug>/REPORT.md` | A sub-step's results, figures and decision |
+| `steps/<N>_<step>/<id>_<slug>/README.md` | A sub-step's approved plan and its live State |
+| `steps/<N>_<step>/<id>_<slug>/REPORT.md` | A sub-step's results, figures and decision |
 | `tools/registry.py` | All runs (`--refresh` for live Slurm state, `--find <case>` for paths) |
 
 **Working with it.** One conversation per sub-step: *"let's move with
@@ -21,9 +21,9 @@ sub-step plan and waits for approval, then runs it to its report (PLAN §6.3).
 | Tier | Root | Holds |
 |---|---|---|
 | git (here) | `~/PARTIES/PARTIES/JFM_campaign/` | plans, tools, decks, scripts, reports, ledgers, figure data, figures, article |
-| scratch | `/anvil/scratch/x-mjalabert/JFM_campaign/steps/<id>_<slug>/` | `stage/`, `runs/`, `logs/`, `work/` (temporary, 30-day purge) |
-| project | `/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/` | `builds/`, `steps/<id>_<slug>/reduced/` |
-| Granite | `/granite/nsf/access/<project-code>/JFM_campaign/steps/<id>_<slug>/raw/` | full raw output as tar parts (Globus only) |
+| scratch | `/anvil/scratch/x-mjalabert/JFM_campaign/steps/<N>_<step>/<id>_<slug>/` | `stage/`, `runs/`, `logs/`, `work/` (temporary, 30-day purge) |
+| project | `/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/` | `builds/`, `steps/<N>_<step>/<id>_<slug>/reduced/` |
+| Granite | `/granite/nsf/access/<project-code>/JFM_campaign/steps/<N>_<step>/<id>_<slug>/raw/` | full raw output as tar parts (Globus only) |
 
 ## Status
 
@@ -32,14 +32,14 @@ Each sub-step edits **only its own row**. States: `planned`,
 
 | Sub-step | State | Date | Report | Note |
 |---|---|---|---|---|
-| 0a | **done** | 2026-12-07 | [REPORT](steps/0a_case_builder/REPORT.md) | Tools ready; smoke bit-identical to cut24 (171 SU); accepted |
-| 0b | **done** | 2026-12-07 | [REPORT](steps/0b_reduction/REPORT.md) | Reduced pair + strips; publication numbers byte-identical; 3 SU; raw cut pair in JFM_campaign/…/0b_reduction/raw; accepted |
-| 0c | **done** | 2026-12-07 | [REPORT](steps/0c_analysis_lib/REPORT.md) | jfm_lib + JFM style + ledger; C1 bit-identical (61/61); D3 core–ring footprint, D8 Sh_ex ≈ 18; 0 SU; accepted |
+| 0a | **done** | 2026-12-07 | [REPORT](steps/0_infrastructure/0a_case_builder/REPORT.md) | Tools ready; smoke bit-identical to cut24 (171 SU); accepted |
+| 0b | **done** | 2026-12-07 | [REPORT](steps/0_infrastructure/0b_reduction/REPORT.md) | Reduced pair + strips; publication numbers byte-identical; 3 SU; raw cut pair in JFM_campaign/…/0b_reduction/raw; accepted |
+| 0c | **done** | 2026-12-07 | [REPORT](steps/0_infrastructure/0c_analysis_lib/REPORT.md) | jfm_lib + JFM style + ledger; C1 bit-identical (61/61); D3 core–ring footprint, D8 Sh_ex ≈ 18; 0 SU; accepted |
 | 0d | planned | | | Waits for the Granite set-up (§6.8) |
-| 0e | done | 2026-12-07 | [REPORT](steps/0e_article_methods/REPORT.md) | `article/` compiles (JFM class); §2, §3, Table 1, App. A drafted; 0 numerals outside the ledger; 22 verified refs; 0 SU |
-| 1a | planned | | | |
-| 1b | planned | | | |
-| 1c | planned | | | |
+| 0e | done | 2026-12-07 | [REPORT](steps/0_infrastructure/0e_article_methods/REPORT.md) | `article/` compiles (JFM class); §2, §3, Table 1, App. A drafted; 0 numerals outside the ledger; 22 verified refs; 0 SU |
+| 1a | running | 2026-12-07 | | Batch submitted 2026-12-07 ([Step 1](steps/1_reference/README.md)); restart gate first, then R1 |
+| 1b | running | 2026-12-07 | | Batch submitted 2026-12-07; R4, R5 queued |
+| 1c | running | 2026-12-07 | | Batch submitted 2026-12-07; R2, R3, R6 queued |
 | 2a | planned | | | |
 | 2b | planned | | | Go/no-go from 2a |
 | 2c | planned | | | |

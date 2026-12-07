@@ -184,7 +184,53 @@ def t_end_d16(ph, depth0):
     return 1.1 * ((D16 - depth0) / (WS_FACTOR * ph['w_s_star']) + T_ACC)
 
 
+def build_resume(a):
+    """Continuation of an existing run (R1): the source deck as run, resume = 1 (sub-step 1a)."""
+    src = Path(a.resume_from).resolve()
+    N = a.resume_index
+    names = {f'Resume_{N}.h5': 'Resume.h5', f'Data_{N}.h5': f'Data_{N}.h5', f'Particle_{N}.h5': f'Particle_{N}.h5'}
+    for s in names:
+        if not (src / s).is_file():
+            raise SystemExit(f'missing {src / s}')
+    if a.t_end is None:
+        raise SystemExit('--resume-from needs --t-end')
+    import tempfile, h5py
+    with tempfile.TemporaryDirectory() as tmp:          # the record of the identical default deck (cut24 physics)
+        d = parser().parse_args(['--case', a.case, '--out', f'{tmp}/c', '--no-strip'])
+        rec = build(d)
+        body_of = lambda p: [l for l in p.read_text().splitlines()[1:] if not l.startswith('time_max')]
+        if body_of(Path(tmp) / 'c' / 'parties.inp') != body_of(src / 'parties.inp'):
+            raise SystemExit(f'{src}/parties.inp differs from the default deck: resume only reference-deck runs')
+    with h5py.File(src / f'Resume_{N}.h5', 'r') as h:
+        t0 = float(h['time'][()].ravel()[0])
+    body = '\n'.join((src / 'parties.inp').read_text().splitlines()[1:]) + '\n'
+    deck = apply(body, dict(resume=1, time_max=repr(a.t_end), output_time_interval=repr(a.output_dt),
+                            output_time_interval_2d=repr(a.output_dt)))
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=False)
+    (out / 'parties.inp').write_text(f'# {a.case}: JFM campaign, group {a.group}, resume of {src.name} '
+                                     f'from output {N}, built by tools/jfm_case.py. See case.json.\n' + deck)
+    for f in ('p_mobile.inp', 'p_fixed.inp', 'Boundary.scenario.h'):
+        shutil.copy2(src / f, out / f)
+    shutil.copy2(BASE / 'stop.inp', out / 'stop.inp')      # the source's stop.inp may hold a watchdog stop
+    (out / 'resume.list').write_text(''.join(f'{src / s} {d}\n' for s, d in names.items()))
+    cells = rec['geometry']['cells']
+    rec.update(case=a.case, group=a.group, builder='tools/jfm_case.py --resume-from',
+               base=f'{src} (output {N}, t* = {t0:g})')
+    rec['parameters'].update(t_end=a.t_end, output_dt=a.output_dt, t_start=t0)
+    rec['resume'] = dict(source_run=str(src), index=N, t_start=t0, files=names)
+    rec['cost'] = dict(SU_estimate=cells / 1e6 * (a.t_end - t0) * SU_PER_MCELL_T
+                       * (DT_COST_REF / rec['numerics']['dt_eff_est']),
+                       SU_basis='14.2 SU/Mcell/t* (cut24), over t_end - t_start',
+                       outputs=int(round((a.t_end - t0) / a.output_dt)),
+                       raw_GB_estimate=round((a.t_end - t0) / a.output_dt) * cells * (4571529448 + 2049303720) / 19464192 / 1e9)
+    (out / 'case.json').write_text(json.dumps(rec, indent=2) + '\n')
+    return rec
+
+
 def build(a):
+    if a.resume_from:
+        return build_resume(a)
     n = a.n_per_d
     max_dt = a.max_dt if a.max_dt else MAX_DT.get(n)
     if max_dt is None:
@@ -203,7 +249,7 @@ def build(a):
     t_end = a.t_end if a.t_end is not None else round(t_end_d16(ph, depth0), 2)
     out_dt = a.output_dt
     # effective dt for the cost: CFL at 0.92 w_s
-    dt_eff = min(max_dt, CFL / n / (WS_FACTOR * ph['w_s_star']))
+    dt_eff = min(max_dt, a.cfl / n / (WS_FACTOR * ph['w_s_star']))
     cells = nx * ny * nz
     su = cells / 1e6 * t_end * SU_PER_MCELL_T * (DT_COST_REF / dt_eff)
     frames = int(round(t_end / out_dt)) + 1
@@ -221,7 +267,11 @@ def build(a):
     geo_keys = dict(xmax=repr(float(L)), ymax=repr(float(H)), zmax=repr(float(L)),
                     NXM=nx, NYM=ny, NZM=nz, vof_slab_x0=repr(y_int / H))
     num_keys = dict(Cn=repr(cn), Pe_CH=repr(0.9 / cn), melt_band_eps=repr(2 * cn),
-                    max_dt=repr(max_dt), default_dt=repr(max_dt / 10))
+                    max_dt=repr(max_dt), default_dt=repr(max_dt / 10), cfl=repr(a.cfl))
+    if a.stefan_off:                                  # R4: melt source off (VOF_DIFFUSE.c, stefan == 0)
+        phys_keys['stefan'] = repr(0.0)
+    if a.passive:                                     # R5: no scalar buoyancy (Velocity.c EOS, b = 0)
+        phys_keys.update(eos_betaT=repr(0.0), eos_betaS=repr(0.0))
     run_keys = dict(time_max=repr(t_end), output_time_interval=repr(out_dt),
                     output_time_interval_2d=repr(out_dt))
     base = (BASE / 'parties.inp').read_text()
@@ -239,7 +289,7 @@ def build(a):
         base='tools/base_cut24 (cut24, job 21795499)',
         parameters=dict(d_mm=a.d, gap_d=a.gap, L_d=L, H_d=H, n_per_d=n, cn_from=n_cn, Sc=a.sc,
                         CT_M_C=a.ct_m, ustar_cm_s=a.ustar, t_end=t_end, output_dt=out_dt,
-                        max_dt=max_dt),
+                        max_dt=max_dt, cfl=a.cfl, stefan_off=a.stefan_off, passive=a.passive),
         groups=dict(Ga=ph['Ga'], Re_p=ph['Re_p'], w_s_mm_s=ph['w_s'] * 1e3, w_s_over_Uref=ph['w_s_star'],
                     delta_S_over_d=ph['delta_S_d'], delta_T_over_d=ph['delta_T_d'],
                     gap_over_delta_S=a.gap / ph['delta_S_d'], Pe_T=ph['Pe_T'], Pe_S=ph['Pe_S'],
@@ -292,6 +342,11 @@ def parser():
     p.add_argument('--t-end', type=float, default=None, help='default: the D16 rule')
     p.add_argument('--output-dt', type=float, default=0.1)
     p.add_argument('--no-strip', action='store_true')
+    p.add_argument('--cfl', type=float, default=CFL)
+    p.add_argument('--stefan-off', action='store_true', help='stefan = 0: melting off (R4)')
+    p.add_argument('--passive', action='store_true', help='eos_betaT = eos_betaS = 0: passive scalars (R5)')
+    p.add_argument('--resume-from', default=None, help='source run directory (R1); needs --resume-index, --t-end')
+    p.add_argument('--resume-index', type=int, default=None)
     return p
 
 

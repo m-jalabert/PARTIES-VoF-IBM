@@ -402,11 +402,13 @@ from Granite.
 
 ### 6.1 Layout: one address per run, the same on every tier
 
-**Rule.** Everything is organised by sub-step, and a run keeps the same
-relative path on every storage tier:
+**Rule.** Everything is organised by step and then sub-step (nested since
+2026-12-07, e.g. `steps/1_reference/1a_persistence/`; a step folder may hold a
+`README.md` for work shared by its sub-steps, such as a joint submission
+batch), and a run keeps the same relative path on every storage tier:
 
 ```
-<tier root>/JFM_campaign/steps/<id>_<slug>/<kind>/<case>_<jobid>/
+<tier root>/JFM_campaign/steps/<N>_<step>/<id>_<slug>/<kind>/<case>_<jobid>/
 ```
 
 A run's folder name never changes; it only appears on different tiers as its
@@ -427,7 +429,7 @@ tier's path, and analysis scripts never hard-code a path.
 │   ├── base_cut24/                  frozen reference decks
 │   ├── job_template.sh
 │   └── templates/                   SUBSTEP_README.md, REPORT.md
-├── steps/<id>_<slug>/      one folder per sub-step, e.g. steps/2a_standoff_pilots/
+├── steps/<N>_<step>/<id>_<slug>/      one folder per sub-step, e.g. steps/2_standoff/2a_standoff_pilots/
 │   ├── README.md           the sub-step plan as approved + a live "State" section
 │   ├── REPORT.md           results report (template §6.3)
 │   ├── runs.csv            the registry rows of this sub-step
@@ -443,7 +445,7 @@ tier's path, and analysis scripts never hard-code a path.
 
 **Scratch (temporary; purged 30 days after last access)**
 ```
-/anvil/scratch/x-mjalabert/JFM_campaign/steps/<id>_<slug>/
+/anvil/scratch/x-mjalabert/JFM_campaign/steps/<N>_<step>/<id>_<slug>/
 ├── stage/<case>_<UTC stamp>/   decks + binary as staged
 ├── runs/<case>_<jobid>/        raw output; deleted only with REDUCED_OK + ARCHIVED_OK + the user's OK
 ├── logs/<case>_<jobid>.out|.err
@@ -454,18 +456,18 @@ tier's path, and analysis scripts never hard-code a path.
 ```
 /anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/
 ├── builds/build_jfm_v6/        frozen binary + source tarball + SHA256SUMS
-└── steps/<id>_<slug>/reduced/<case>_<jobid>/   reduced product + REDUCED_OK + manifest
+└── steps/<N>_<step>/<id>_<slug>/reduced/<case>_<jobid>/   reduced product + REDUCED_OK + manifest
 ```
 
 **Granite (permanent, cold; Globus collection "NCSA Granite")**
 ```
-/granite/nsf/access/<project-code>/JFM_campaign/steps/<id>_<slug>/raw/<case>_<jobid>/
+/granite/nsf/access/<project-code>/JFM_campaign/steps/<N>_<step>/<id>_<slug>/raw/<case>_<jobid>/
     part_000.tar …  SHA256SUMS  MANIFEST.json
 ```
 
 The cut pair (cut24, cut32 and their strips) stays in its archived P1b folder
 on project. Sub-step 0b writes its reduced products under
-`steps/0b_reduction/reduced/` and registers them, which makes them ordinary
+`steps/0_infrastructure/0b_reduction/reduced/` and registers them, which makes them ordinary
 campaign members.
 
 **Case naming:** `<group><value>_n<res>`, for example `H075_n24`,
@@ -527,12 +529,12 @@ The user opens a conversation with, for example, *"let's move with sub-step
 | Step | Action | Gate |
 |---|---|---|
 | P0 Boot | Read the memory card → the status table in `README.md` → the sub-step's entry in §7 → the REPORT.md of every sub-step listed as input. Check the queue, the allocation and storage (`mybalance`, `myquota`) | — |
-| P1 Sub-step plan | Write `steps/<id>/README.md` and present it: runs and their deck differences from the reference, SU and storage estimates, **declared criteria** (written before any result), the figures to produce (IDs from §4/§5), the ledger entries expected | **The user approves, or we adjust slightly** |
+| P1 Sub-step plan | Write `steps/<N>_<step>/<id>_<slug>/README.md` and present it: runs and their deck differences from the reference, SU and storage estimates, **declared criteria** (written before any result), the figures to produce (IDs from §4/§5), the ledger entries expected | **The user approves, or we adjust slightly** |
 | P2 Generate | `jfm_case.py` decks and controls. For new physics, a 1-D gate and/or a smoke run on the debug partition | Gate/smoke pass |
 | P3 Submit | `jfm_submit.py`; rows in `runs.csv`; status `running` in `README.md`. **Commit** the README and the inputs (a record of what was submitted) | — |
 | P4 Monitor | `jfm_health.py` while the runs go. Stop and report on any FAIL | Health PASS |
 | P5 Reduce + archive | `jfm_reduce.py` → project (≤ 7 days after a job ends); `jfm_archive.py` → Granite (≤ 14 days) | `REDUCED_OK`, `ARCHIVED_OK` |
-| P6 Analyse | Scripts in `steps/<id>/scripts/`, reading reduced products only. Write `figdata/` first, then render `figures/` with the JFM style. Write `ledger.json` | Declared criteria scored |
+| P6 Analyse | Scripts in `steps/<N>_<step>/<id>_<slug>/scripts/`, reading reduced products only. Write `figdata/` first, then render `figures/` with the JFM style. Write `ledger.json` | Declared criteria scored |
 | P7 Report | `REPORT.md` from the template (below) | **The user reviews**; iterate |
 | P8 Close | Status row → `done`. **Commit + push** (below). Propose deleting scratch for runs carrying both markers | **The user confirms the deletion** |
 
@@ -580,7 +582,7 @@ sub-step 2a"*) can pick up from P0 + State.
 - Commit message `JFM <id>: <title>` + the attribution line.
 
 **Parallel conversations** are allowed when they work on different
-sub-steps. Each one writes only its own `steps/<id>/` folder and its own
+sub-steps. Each one writes only its own `steps/<N>_<step>/<id>_<slug>/` folder and its own
 status row in `README.md`. The shared tools in `tools/` change only in step 0, or in
 a sub-step whose approved plan says so.
 
@@ -630,7 +632,7 @@ lists every file with its sha256 and the raw files it came from.
 output is **copied** there in full, and its reduced product goes to project.
 Raw data is deleted, on any tier, **only with the user's explicit approval**.
 Until then, raw output stays on scratch (30-day purge). The cut pair is the
-exception: it is already on project, moved into `steps/0b_reduction/raw/`.
+exception: it is already on project, moved into `steps/0_infrastructure/0b_reduction/raw/`.
 
 **Rules:**
 - **Every run's raw output goes to Granite in full.** That includes every

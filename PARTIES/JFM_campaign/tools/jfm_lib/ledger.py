@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Numbers ledger (plan §6.3). Sub-step 0c.
 
-Each sub-step writes steps/<id>_<slug>/ledger.json:
+Each sub-step writes steps/<N>_<step>/<id>_<slug>/ledger.json:
     key: {value, uncertainty, unit, definition, source, substep}
 Keys are dotted, lower case: <group><value>.<quantity>[.<qualifier>], e.g.
 R0.melt.excess_ice_loss.n24; a sub-step's own technical numbers use its id
 as prefix (0b.su_used). A key is written by exactly one sub-step.
 
     from jfm_lib.ledger import Ledger
-    L = Ledger('0c')                                # steps/0c_*/ledger.json
+    L = Ledger('0c')                                # steps/0_infrastructure/0c_*/ledger.json
     L.add('R0.melt.excess_ice_loss.n24', 3.14e-3, unit='d^3', definition='...', source='figdata/...')
     L.write()
 
@@ -38,7 +38,7 @@ def _clean(v):
 class Ledger:
     def __init__(self, substep):
         self.substep = substep
-        d = next(STEPS.glob(f'{substep}_*'))
+        d = next(STEPS.glob(f'*/{substep}_*'))
         self.path = d / 'ledger.json'
         self.data = json.loads(self.path.read_text()) if self.path.exists() else {}
 
@@ -58,7 +58,7 @@ class Ledger:
 
 def load_all():
     out = {}
-    for f in sorted(STEPS.glob('*/ledger.json')):
+    for f in sorted(STEPS.glob('*/*/ledger.json')):
         out[f.parent.name] = json.loads(f.read_text())
     return out
 

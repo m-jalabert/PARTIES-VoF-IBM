@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TEMPLATE (copy to steps/<id>_<slug>/scripts/analyze_<group>.py). Plan §6.3, P6.
+"""TEMPLATE (copy to steps/<N>_<step>/<id>_<slug>/scripts/analyze_<group>.py). Plan §6.3, P6.
 
 Order: figdata first (from reduced products only, through jfm_lib), then the
 figures (from figdata only), then the ledger (from jfm_lib / figdata).
@@ -13,8 +13,8 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-STEP = HERE.parent                                     # steps/<id>_<slug>
-sys.path.insert(0, str(STEP.parents[1] / 'tools'))
+STEP = HERE.parent                                     # steps/<N>_<step>/<id>_<slug>
+sys.path.insert(0, str(STEP.parents[2] / 'tools'))
 from jfm_lib import Pair  # noqa: E402
 from jfm_lib import d2_melt as d2, d4_dragdown as d4  # noqa: E402,F401
 from jfm_lib.ledger import Ledger  # noqa: E402
@@ -49,7 +49,7 @@ def ledger():
         p = Pair(case)
         L.add(f'<GROUPVALUE>.melt.excess_ice_loss.{case.split("_")[-1]}', float(p.melt_excess[-1]), unit='d^3',
               definition='grain - area-scaled control ice-volume loss at D16',
-              source=f'steps/<id>_<slug>/scripts/{Path(__file__).name}')
+              source=f'steps/<N>_<step>/<id>_<slug>/scripts/{Path(__file__).name}')
     L.write()
 
 

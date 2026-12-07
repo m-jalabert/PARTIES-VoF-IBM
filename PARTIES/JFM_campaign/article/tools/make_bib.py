@@ -11,7 +11,7 @@ sent to these services.
 Name fixes (Crossref occasionally splits a compound family name) are applied from
 article/refs_overrides.json and listed in the report.
 
-    python tools/make_bib.py --report ../steps/0e_article_methods/results/doi_check.json
+    python tools/make_bib.py --report ../steps/0_infrastructure/0e_article_methods/results/doi_check.json
 """
 import argparse
 import json

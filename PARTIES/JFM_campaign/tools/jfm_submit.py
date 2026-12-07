@@ -8,9 +8,9 @@
   builds/build_jfm_v6/SHA256SUMS) into a new stage directory.
 * Renders tools/job_template.sh, submits with sbatch from the stage.
 * Scratch layout (same relative path on every tier, plan §6.1):
-  /anvil/scratch/x-mjalabert/JFM_campaign/steps/<id>_<slug>/
+  /anvil/scratch/x-mjalabert/JFM_campaign/steps/<N>_<step>/<id>_<slug>/
       stage/<case>_<UTC stamp>/   runs/<case>_<jobid>/   logs/<case>_<jobid>.out|.err
-* Appends a row to steps/<substep>_*/runs.csv.
+* Appends a row to steps/*/<substep>_*/runs.csv.
 * Refuses a case whose earlier run is not reduced (status != reduced/archived/
   raw-deleted/failed), unless --force-new "<reason>".
 --control submits <case-dir>/strip instead (case name <case>_ctrl, 1 node, 8 ranks).
@@ -44,15 +44,15 @@ def sha256(path):
 
 
 def substep_dir(substep):
-    hits = sorted(STEPS.glob(f'{substep}_*'))
+    hits = sorted(STEPS.glob(f'*/{substep}_*'))
     if len(hits) != 1:
-        raise SystemExit(f'expected one steps/{substep}_* folder, found {hits}')
+        raise SystemExit(f'expected one steps/*/{substep}_* folder, found {hits}')
     return hits[0]
 
 
 def all_rows():
     rows = []
-    for f in STEPS.glob('*/runs.csv'):
+    for f in STEPS.glob('*/*/runs.csv'):
         with open(f) as fh:
             rows += list(csv.DictReader(fh))
     return rows
@@ -87,12 +87,14 @@ def main():
     if sha256(BUILD / 'parties') != sums['parties']:
         raise SystemExit('build_jfm_v6/parties does not match its SHA256SUMS')
     stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
-    sdir = SCRATCH / 'steps' / substep_dir(a.substep).name
+    sdir = SCRATCH / substep_dir(a.substep).relative_to(STEPS.parent)
     stage = sdir / 'stage' / f'{case}_{stamp}'
     stage.mkdir(parents=True)
     for f in ('parties.inp', 'p_mobile.inp', 'p_fixed.inp', 'stop.inp', 'Boundary.scenario.h'):
         shutil.copy2(src / f, stage / f)
     shutil.copy2(a.case_dir / 'case.json', stage / 'case.json')
+    if (src / 'resume.list').exists():                  # R1-type continuation: the job copies these
+        shutil.copy2(src / 'resume.list', stage / 'resume.list')
     shutil.copy2(BUILD / 'parties', stage / 'parties')
     su_est = rec['cost']['SU_estimate'] if not a.control else 0.5
     plan = dict(case=case, group=group, substep=a.substep, build=str(BUILD), build_sha256=sums['parties'],

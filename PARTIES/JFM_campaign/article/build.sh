@@ -8,7 +8,7 @@ export TEXINPUTS=./jfm//:
 export BSTINPUTS=./jfm//:
 PY=/apps/anvil/external/apps/anaconda/2025.06/bin/python3
 $PY tools/ledger2tex.py
-cp -p ../steps/0e_article_methods/figures/figA1_cutcell_validation.pdf figures/
+cp -p ../steps/0_infrastructure/0e_article_methods/figures/figA1_cutcell_validation.pdf figures/
 pdflatex -interaction=nonstopmode -halt-on-error main >/dev/null || { grep -A5 '^!' main.log; exit 1; }
 bibtex main >/dev/null || { cat main.blg; exit 1; }
 pdflatex -interaction=nonstopmode -halt-on-error main >/dev/null

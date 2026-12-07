@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only merged view of every steps/*/runs.csv (sub-step 0a).
+"""Read-only merged view of every steps/*/*/runs.csv (sub-step 0a).
 
     python registry.py                 # table of all runs
     python registry.py --status queued running
@@ -11,7 +11,7 @@ In Python: `from registry import find; find('H075_n24')` returns the rows,
 each with `paths` = {scratch, project, granite}; `scratch` is the run's raw directory
 (run_dir), which for the 0b reference runs is on project. Analysis scripts locate runs
 this way and never hard-code a path. Every tier uses the same relative path
-(plan §6.1): steps/<id>_<slug>/{runs|reduced|raw}/<case>_<jobid>/.
+(plan §6.1): steps/<N>_<step>/<id>_<slug>/{runs|reduced|raw}/<case>_<jobid>/.
 
 Each sub-step owns its runs.csv and is the only writer of its rows (plan §6.3).
 """
@@ -26,7 +26,7 @@ SHOW = ['substep', 'case', 'jobid', 'status', 'nodes', 'wall_hours', 'su_estimat
 
 def rows():
     out = []
-    for f in sorted(STEPS.glob('*/runs.csv')):
+    for f in sorted(STEPS.glob('*/*/runs.csv')):
         with open(f) as fh:
             out += list(csv.DictReader(fh))
     return out
@@ -48,7 +48,7 @@ def find(case):
     for r in rows():
         if r['case'] != case and case not in aliases(r):
             continue
-        sub = next(STEPS.glob(f"{r['substep']}_*")).name
+        sub = next(STEPS.glob(f"*/{r['substep']}_*")).relative_to(STEPS)
         rel = f"steps/{sub}"
         name = f"{r['case']}_{r['jobid']}"
         r['paths'] = dict(scratch=r.get('run_dir') or f'{SCRATCH}/{rel}/runs/{name}',

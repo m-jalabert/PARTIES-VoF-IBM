@@ -1,4 +1,4 @@
-# JFM figure style (sub-step 0c). Sources and reasons: steps/0c_analysis_lib/results/jfm_guidelines.md
+# JFM figure style (sub-step 0c). Sources and reasons: steps/0_infrastructure/0c_analysis_lib/results/jfm_guidelines.md
 # Figures are drawn at final print size: full width = JFM \textwidth = 32 pc = 5.31 in.
 # Font: STIX (Times-compatible, matches the newtx text/math of jfm.cls); 9 pt (Cambridge artwork guide).
 font.family        : serif

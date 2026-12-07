@@ -19,6 +19,10 @@ mkdir -p "$(dirname "$run_dir")"
 mkdir "$run_dir"
 cp "$stage_dir"/{parties.inp,p_mobile.inp,p_fixed.inp,stop.inp,Boundary.scenario.h,case.json,plan.json,parties} "$run_dir/"
 cp "$0" "$run_dir/job_${SLURM_JOB_ID}.sh"
+if [[ -f "$stage_dir/resume.list" ]]; then          # continuation: copy the restart files (source is read only)
+  cp "$stage_dir/resume.list" "$run_dir/"
+  while read -r src dst; do cp "$src" "$run_dir/$dst"; done < "$stage_dir/resume.list"
+fi
 cd "$run_dir"
 exec 9> .simulation.lock
 flock -n 9 || { echo "another simulation holds $run_dir" >&2; exit 2; }

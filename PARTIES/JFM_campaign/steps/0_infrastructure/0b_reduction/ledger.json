@@ -1,0 +1,106 @@
+{
+  "0b.reduced.R0_n24.bytes": {
+    "value": 4423252061,
+    "uncertainty": null,
+    "unit": "B",
+    "definition": "size of the reduced product of R0_n24 (all files in MANIFEST.json)",
+    "source": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0_infrastructure/0b_reduction/reduced/R0_n24_21795499/MANIFEST.json",
+    "substep": "0b"
+  },
+  "0b.reduced.R0_n24.manifest_sha256": {
+    "value": "29ea45b040f5e13a79879adbd9e581769837be797648be8a1930d32681a4baad",
+    "uncertainty": null,
+    "unit": "",
+    "definition": "sha256 of MANIFEST.json",
+    "source": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0_infrastructure/0b_reduction/reduced/R0_n24_21795499",
+    "substep": "0b"
+  },
+  "0b.reduced.R0_n32.bytes": {
+    "value": 5246075581,
+    "uncertainty": null,
+    "unit": "B",
+    "definition": "size of the reduced product of R0_n32 (all files in MANIFEST.json)",
+    "source": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0_infrastructure/0b_reduction/reduced/R0_n32_21795500/MANIFEST.json",
+    "substep": "0b"
+  },
+  "0b.reduced.R0_n32.manifest_sha256": {
+    "value": "f7bb474f2fba6b1cd2a86f9b86b6618bdb04d4271d0f233da17c99ada0cbc051",
+    "uncertainty": null,
+    "unit": "",
+    "definition": "sha256 of MANIFEST.json",
+    "source": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0_infrastructure/0b_reduction/reduced/R0_n32_21795500",
+    "substep": "0b"
+  },
+  "0b.reduced.R0_n24_ctrl.bytes": {
+    "value": 55351540,
+    "uncertainty": null,
+    "unit": "B",
+    "definition": "size of the reduced product of R0_n24_ctrl (all files in MANIFEST.json)",
+    "source": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0_infrastructure/0b_reduction/reduced/R0_n24_ctrl_21795501/MANIFEST.json",
+    "substep": "0b"
+  },
+  "0b.reduced.R0_n24_ctrl.manifest_sha256": {
+    "value": "88c1807af2247b45af8f714859513c22f03cb942909d1867db1dd165b1b702e7",
+    "uncertainty": null,
+    "unit": "",
+    "definition": "sha256 of MANIFEST.json",
+    "source": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0_infrastructure/0b_reduction/reduced/R0_n24_ctrl_21795501",
+    "substep": "0b"
+  },
+  "0b.reduced.R0_n32_ctrl.bytes": {
+    "value": 105232027,
+    "uncertainty": null,
+    "unit": "B",
+    "definition": "size of the reduced product of R0_n32_ctrl (all files in MANIFEST.json)",
+    "source": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0_infrastructure/0b_reduction/reduced/R0_n32_ctrl_21795502/MANIFEST.json",
+    "substep": "0b"
+  },
+  "0b.reduced.R0_n32_ctrl.manifest_sha256": {
+    "value": "9d3682ed1bb23cbcb6aa7678ddfc6706a0334bc74372bec201a72ab4809ab145",
+    "uncertainty": null,
+    "unit": "",
+    "definition": "sha256 of MANIFEST.json",
+    "source": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0_infrastructure/0b_reduction/reduced/R0_n32_ctrl_21795502",
+    "substep": "0b"
+  },
+  "0b.c1.publication_identical": {
+    "value": true,
+    "uncertainty": null,
+    "unit": "",
+    "definition": "34/34 publication files byte-identical and 78/78 cache arrays identical, rebuilt from reduced time series",
+    "source": "results/check_publication.json",
+    "substep": "0b"
+  },
+  "0b.c4.map_excess_ice_loss.n24": {
+    "value": 0.0032066956954466264,
+    "uncertainty": null,
+    "unit": "d^3",
+    "definition": "excess ice loss (grain - area-scaled strip) from the ice-thickness maps at t* = 8.2990 (output nearest 8.3); publication 3.207200e-03 at 8.3",
+    "source": "results/check_maps.json",
+    "substep": "0b"
+  },
+  "0b.c4.map_excess_ice_loss.n32": {
+    "value": 0.003139698908071864,
+    "uncertainty": null,
+    "unit": "d^3",
+    "definition": "excess ice loss (grain - area-scaled strip) from the ice-thickness maps at t* = 8.2995 (output nearest 8.3); publication 3.139949e-03 at 8.3",
+    "source": "results/check_maps.json",
+    "substep": "0b"
+  },
+  "0b.c4.max_rel_ice_volume_mismatch": {
+    "value": 3.8870780559082775e-15,
+    "uncertainty": null,
+    "unit": "",
+    "definition": "max over outputs of |sum h_I dx dz - sum_y ice_volume| / ice_volume",
+    "source": "results/check_maps.json",
+    "substep": "0b"
+  },
+  "0b.su_used": {
+    "value": 3.1,
+    "uncertainty": null,
+    "unit": "SU",
+    "definition": "sacct CPUTime of jobs 22586701, 22586849, 22586850",
+    "source": "sacct",
+    "substep": "0b"
+  }
+}
