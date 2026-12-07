@@ -1,0 +1,40 @@
+{
+ "criterion": "C1",
+ "identical_files": 34,
+ "files": 34,
+ "differing_files": [],
+ "unexpected_new_files": [],
+ "identical_cache_arrays": 78,
+ "cache_arrays": 78,
+ "differing_arrays": [],
+ "key_numbers": {
+  "excess_ice_loss_d3": {
+   "24": 0.003207200264021992,
+   "32": 0.0031399486123291354
+  },
+  "enhancement_percent": {
+   "24": 1.776944045611882,
+   "32": 1.714110226094906
+  },
+  "meltwater_peak_4d_gv": {
+   "24": 0.9700399637362485,
+   "32": 0.9721711721821141
+  }
+ },
+ "sources": {
+  "R0_n24/ecco_profiles.csv": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n24_21795499/timeseries/ecco_profiles.csv",
+  "R0_n24/mobile.dat": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n24_21795499/timeseries/mobile.dat",
+  "R0_n24/parties.inp": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n24_21795499/provenance/parties.inp",
+  "R0_n32/ecco_profiles.csv": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n32_21795500/timeseries/ecco_profiles.csv",
+  "R0_n32/mobile.dat": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n32_21795500/timeseries/mobile.dat",
+  "R0_n32/parties.inp": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n32_21795500/provenance/parties.inp",
+  "R0_n24_ctrl/ecco_profiles.csv": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n24_ctrl_21795501/run/ecco_profiles.csv",
+  "R0_n24_ctrl/mobile.dat": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n24_ctrl_21795501/run/mobile.dat",
+  "R0_n24_ctrl/parties.inp": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n24_ctrl_21795501/run/parties.inp",
+  "R0_n32_ctrl/ecco_profiles.csv": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n32_ctrl_21795502/run/ecco_profiles.csv",
+  "R0_n32_ctrl/mobile.dat": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n32_ctrl_21795502/run/mobile.dat",
+  "R0_n32_ctrl/parties.inp": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0b_reduction/reduced/R0_n32_ctrl_21795502/run/parties.inp"
+ },
+ "work": "/anvil/scratch/x-mjalabert/JFM_campaign/steps/0b_reduction/work/check_publication",
+ "pass": true
+}

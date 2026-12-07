@@ -626,6 +626,12 @@ lists every file with its sha256 and the raw files it came from.
 | Peak concurrent scratch use (runs waiting for P5) | ≈ 6–10 TB |
 | Reduced products on project | ≈ 0.6 TB |
 
+**User rule (2026-12-07):** once Granite is accessible, every run's raw
+output is **copied** there in full, and its reduced product goes to project.
+Raw data is deleted, on any tier, **only with the user's explicit approval**.
+Until then, raw output stays on scratch (30-day purge). The cut pair is the
+exception: it is already on project, moved into `steps/0b_reduction/raw/`.
+
 **Rules:**
 - **Every run's raw output goes to Granite in full.** That includes every
   Data, Particle and numbered Resume file. No thinning and no "golden"

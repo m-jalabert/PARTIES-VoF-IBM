@@ -8,7 +8,8 @@
     python registry.py --find cut24    # every tier's path for a case (latest run first)
 
 In Python: `from registry import find; find('H075_n24')` returns the rows,
-each with `paths` = {scratch, project, granite}. Analysis scripts locate runs
+each with `paths` = {scratch, project, granite}; `scratch` is the run's raw directory
+(run_dir), which for the 0b reference runs is on project. Analysis scripts locate runs
 this way and never hard-code a path. Every tier uses the same relative path
 (plan §6.1): steps/<id>_<slug>/{runs|reduced|raw}/<case>_<jobid>/.
 
@@ -36,11 +37,16 @@ PROJECT = '/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign'
 GRANITE = '/granite/nsf/access/<project-code>/JFM_campaign'   # set once the allocation exists
 
 
+def aliases(r):
+    """Other names of a run, given in its notes as `aka=<name>` (e.g. aka=cut24, sub-step 0b)."""
+    return [w[4:].strip(';,') for w in r.get('notes', '').split() if w.startswith('aka=')]
+
+
 def find(case):
-    """All registered runs of a case, latest first, with their path on each tier."""
+    """All registered runs of a case (or alias), latest first, with their path on each tier."""
     out = []
     for r in rows():
-        if r['case'] != case:
+        if r['case'] != case and case not in aliases(r):
             continue
         sub = next(STEPS.glob(f"{r['substep']}_*")).name
         rel = f"steps/{sub}"

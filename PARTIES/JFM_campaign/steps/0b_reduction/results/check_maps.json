@@ -1,0 +1,26 @@
+{
+ "criterion": "C4",
+ "R0_n24": {
+  "outputs": 84,
+  "outputs_with_exact_profile_row": 84,
+  "max_rel_ice_volume_mismatch": 2.2204484699058478e-15,
+  "time_compared": 8.29901269646933,
+  "map_excess_ice_loss_d3": 0.0032066956954466264,
+  "publication_excess_ice_loss_d3": 0.003207200264021992,
+  "rel_diff": 0.0001573236885223324,
+  "footprint_integral_d3": 0.003206695695434583
+ },
+ "R0_n32": {
+  "outputs": 84,
+  "outputs_with_exact_profile_row": 84,
+  "max_rel_ice_volume_mismatch": 3.8870780559082775e-15,
+  "time_compared": 8.299506348235207,
+  "map_excess_ice_loss_d3": 0.003139698908071864,
+  "publication_excess_ice_loss_d3": 0.0031399486123291354,
+  "rel_diff": 7.952495027812199e-05,
+  "footprint_integral_d3": 0.0031396989080552298
+ },
+ "c4a_pass": true,
+ "c4b_pass": true,
+ "pass": true
+}
