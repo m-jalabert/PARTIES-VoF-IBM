@@ -22,7 +22,8 @@ sub-step plan and waits for approval, then runs it to its report (PLAN §6.3).
 |---|---|---|
 | git (here) | `~/PARTIES/PARTIES/JFM_campaign/` | plans, tools, decks, scripts, reports, ledgers, figure data, figures, article |
 | scratch | `/anvil/scratch/x-mjalabert/JFM_campaign/steps/<N>_<step>/<id>_<slug>/` | `stage/`, `runs/`, `logs/`, `work/` (temporary, 30-day purge) |
-| project | `/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/` | `builds/`, `steps/<N>_<step>/<id>_<slug>/reduced/` |
+| project | `/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/` | **No new JFM data (user, 2026-12-08).** Only what step 0 put there: `builds/` and the 0b cut pair |
+| scratch (reduced) | `/anvil/scratch/x-mjalabert/JFM_campaign/steps/<N>_<step>/<id>_<slug>/reduced/` | reduced products from step 1 on (next to `runs/`; also archived to Granite) |
 | Granite | `/nsf/access/bkhy/mjalabert/JFM_campaign/steps/<N>_<step>/<id>_<slug>/raw/` | full raw output: files ≥ 100 MB as they are + `small.tar` (Globus collection "NCSA Granite" only; `tools/jfm_archive.py`) |
 
 ## Status

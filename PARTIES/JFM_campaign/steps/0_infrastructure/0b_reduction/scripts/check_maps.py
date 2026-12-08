@@ -26,7 +26,7 @@ TEND = 8.3
 
 
 def red(case):
-    return Path(find(case)[0]['paths']['project'])
+    return Path(find(case)[0]['paths']['reduced'])
 
 
 def profile_ice(path):

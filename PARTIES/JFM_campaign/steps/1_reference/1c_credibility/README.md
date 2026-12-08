@@ -50,7 +50,7 @@ a taller box for later groups).
 
 ## Resources
 
-| SU (estimate / cap) | Scratch peak | Project (reduced) | Granite |
+| SU (estimate / cap) | Scratch peak | Scratch (reduced) | Granite |
 |---|---|---|---|
 | 20.5k / 26k | ≈ 2.9 TB | ≈ 35 GB | ≈ 2.9 TB |
 

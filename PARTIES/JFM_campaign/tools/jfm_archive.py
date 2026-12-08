@@ -76,7 +76,7 @@ def resolve(case):
     r = rs[0]
     name = f"{r['case']}_{r['jobid']}"
     src = Path(r['paths']['scratch'])
-    red = Path(r['paths']['project'])
+    red = Path(r['paths']['reduced'])
     sub = next(registry.STEPS.glob(f"*/{r['substep']}_*")).relative_to(registry.STEPS)
     dst = f"{registry.GRANITE}/steps/{sub}/raw/{name}"
     return dict(row=r, name=name, src=src, reduced=red, dst=dst, work=WORK / name)

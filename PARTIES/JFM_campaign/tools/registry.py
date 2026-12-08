@@ -8,7 +8,7 @@
     python registry.py --find cut24    # every tier's path for a case (latest run first)
 
 In Python: `from registry import find; find('H075_n24')` returns the rows,
-each with `paths` = {scratch, project, granite}; `scratch` is the run's raw directory
+each with `paths` = {scratch, reduced, granite}; `scratch` is the run's raw directory
 (run_dir), which for the 0b reference runs is on project. Analysis scripts locate runs
 this way and never hard-code a path. Every tier uses the same relative path
 (plan §6.1): steps/<N>_<step>/<id>_<slug>/{runs|reduced|raw}/<case>_<jobid>/.
@@ -52,7 +52,9 @@ def find(case):
         rel = f"steps/{sub}"
         name = f"{r['case']}_{r['jobid']}"
         r['paths'] = dict(scratch=r.get('run_dir') or f'{SCRATCH}/{rel}/runs/{name}',
-                          project=r.get('project_dir') or f'{PROJECT}/{rel}/reduced/{name}',
+                          # reduced products: on scratch next to the raw run (user, 2026-12-08: no project
+                          # space for JFM any more); 0b's reference products keep their recorded project_dir.
+                          reduced=r.get('project_dir') or f'{SCRATCH}/{rel}/reduced/{name}',
                           granite=r.get('granite_path') or f'{GRANITE}/{rel}/raw/{name}')
         out.append(r)
     return sorted(out, key=lambda r: r['submitted_utc'], reverse=True)

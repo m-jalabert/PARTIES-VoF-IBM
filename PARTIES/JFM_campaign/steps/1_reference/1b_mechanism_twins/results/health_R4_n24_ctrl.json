@@ -1,0 +1,62 @@
+{
+  "run": "/anvil/scratch/x-mjalabert/JFM_campaign/steps/1_reference/1b_mechanism_twins/runs/R4_n24_ctrl_22598699",
+  "verdict": "PASS",
+  "checks": {
+    "H1_complete": {
+      "status": "PASS",
+      "t_last": 9.149012696469462,
+      "time_max": 9.14
+    },
+    "H2_finite": {
+      "status": "PASS",
+      "profiles": true,
+      "mobile": true
+    },
+    "H3_liquid_tracer": {
+      "status": "PASS",
+      "min_mean_tracer": 1.3290742608318173e-118
+    },
+    "H4_salt_drift": {
+      "status": "PASS",
+      "max_rel_drift": 1.1099205143860758e-07
+    },
+    "H5_meltwater_budget": {
+      "status": "PASS",
+      "note": "ice loss below 1e-3 d^3: not scored",
+      "ice_loss_end_d3": -1.3108888974322497e-12,
+      "tracer_gain_end_d3": 4.788693573620773e-10
+    },
+    "H6_timestep": {
+      "status": "PASS",
+      "dt_min_after_0p5": 0.005,
+      "max_dt": 0.005,
+      "steps": 1858
+    },
+    "H7_grain": {
+      "status": "PASS",
+      "note": "no grain (control)"
+    },
+    "H8_rigid_ice": {
+      "status": "PASS",
+      "max_ice_row_v": 0.0,
+      "note": "no grain: absolute value reported"
+    },
+    "H9_cutcell_projection": {
+      "status": "PASS",
+      "max_rel": 0.0,
+      "max_iterations": 0,
+      "lines": 1859
+    },
+    "H10_closed_content": {
+      "status": "SKIPPED",
+      "note": "closed=last, frames=5"
+    },
+    "H11_su": {
+      "status": "INFO",
+      "state": "COMPLETED",
+      "elapsed_h": 0.013888888888888888,
+      "su_used": 0.1,
+      "partition": "shared"
+    }
+  }
+}

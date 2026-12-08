@@ -46,12 +46,12 @@ class Run:
     """One reduced run. `case` is a campaign case or an alias (e.g. cut24)."""
 
     def __init__(self, case):
-        rows = [r for r in find(case) if (Path(r['paths']['project']) / 'REDUCED_OK').exists()]
+        rows = [r for r in find(case) if (Path(r['paths']['reduced']) / 'REDUCED_OK').exists()]
         if not rows:
             raise FileNotFoundError(f'{case}: no registered run with REDUCED_OK')
         self.row = rows[0]
         self.case, self.jobid = self.row['case'], self.row['jobid']
-        self.root = Path(self.row['paths']['project'])
+        self.root = Path(self.row['paths']['reduced'])
 
     def __repr__(self):
         return f'Run({self.case}_{self.jobid})'

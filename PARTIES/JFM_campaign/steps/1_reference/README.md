@@ -63,11 +63,10 @@ default decks still reproduce cut24 exactly.
 3. Each run ending → `jfm_reduce.py` within 7 days, whichever sub-step is being analysed.
 4. All of a sub-step's runs reduced → that sub-step's analysis conversation (1a, then 1b, then 1c).
 
-## Storage warning
+## Storage (updated 2026-12-08)
 
-Granite (0d) is not set up yet (the user expects access soon; the raw output
-stays on scratch until then). ≈ 4.7 TB of raw output will sit on scratch,
-and the scratch purge applies 30 days after the last access. Project has
-≈ 268 GB free: enough for the reduced products (≈ 60 GB), not for the raw output.
-**0d must be finished within ≈ 3 weeks of the batch ending**, or the user
-decides on a fallback.
+Granite is live (0d done). **Project space is not used for JFM any more** (user, 2026-12-08). The reductions
+were resubmitted on 2026-12-08 with their output on scratch, `<sub-step>/reduced/<case>_<jobid>/`.
+The first submission targeted project; it was cancelled and its partial strip products (315 MB) removed.
+Raw and reduced products both go to Granite with `tools/jfm_archive.py` (≤ 14 d); the scratch purge
+(30 d after last access) then only touches copies.

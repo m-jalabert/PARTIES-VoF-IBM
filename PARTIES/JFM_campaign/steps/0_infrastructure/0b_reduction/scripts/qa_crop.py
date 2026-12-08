@@ -19,7 +19,7 @@ OUTPUT = 40          # t* ~ 4.0, grain ~ 8 d below the interface
 
 
 def frame(case):
-    red = Path(find(case)[0]['paths']['project'])
+    red = Path(find(case)[0]['paths']['reduced'])
     with h5py.File(red / 'grain_crop.h5', 'r') as h:
         i = list(h['output'][:]).index(OUTPUT)
         mid = h['c'].shape[1] // 2

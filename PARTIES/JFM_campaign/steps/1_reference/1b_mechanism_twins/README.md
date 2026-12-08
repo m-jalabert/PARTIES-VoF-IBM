@@ -48,7 +48,7 @@ interface). It does not give an ice loss.
 
 ## Resources
 
-| SU (estimate / cap) | Scratch peak | Project (reduced) | Granite |
+| SU (estimate / cap) | Scratch peak | Scratch (reduced) | Granite |
 |---|---|---|---|
 | 5.1k / 6.5k | ≈ 1.2 TB | ≈ 15 GB | ≈ 1.2 TB |
 

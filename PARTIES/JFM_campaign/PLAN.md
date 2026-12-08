@@ -632,6 +632,11 @@ lists every file with its sha256 and the raw files it came from.
 | Peak concurrent scratch use (runs waiting for P5) | ≈ 6–10 TB |
 | Reduced products on project | ≈ 0.6 TB |
 
+**User rule (2026-12-08): project space is no longer used for the JFM study.** From step 1
+on, reduced products are written to scratch, `steps/<N>_<step>/<id>_<slug>/reduced/<case>_<jobid>/`,
+next to the raw run, and go to Granite with it. Analysis finds them with `registry.find()` (`paths['reduced']`).
+What step 0 already put on project (the frozen build, the 0b cut pair) stays where it is.
+
 **User rule (2026-12-07):** once Granite is accessible, every run's raw
 output is **copied** there in full, and its reduced product goes to project.
 Raw data is deleted, on any tier, **only with the user's explicit approval**.

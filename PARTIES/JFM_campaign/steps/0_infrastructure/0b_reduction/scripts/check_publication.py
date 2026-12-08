@@ -42,7 +42,7 @@ def main():
     shutil.copy2(PKG / 'plot_publication_curves.py', code)
     sources = {}
     for name, case in RUNS.items():
-        red = Path(find(case)[0]['paths']['project'])
+        red = Path(find(case)[0]['paths']['reduced'])
         assert (red / 'REDUCED_OK').exists(), f'{case}: no REDUCED_OK'
         d = arch / name
         d.mkdir()

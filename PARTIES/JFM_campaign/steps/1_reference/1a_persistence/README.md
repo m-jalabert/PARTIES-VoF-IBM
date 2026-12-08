@@ -49,7 +49,7 @@ avoids a second restart path.
 
 ## Resources
 
-| SU (estimate / cap) | Scratch peak | Project (reduced) | Granite |
+| SU (estimate / cap) | Scratch peak | Scratch (reduced) | Granite |
 |---|---|---|---|
 | 8.4k / 10k | ≈ 0.8 TB | ≈ 8 GB (crop every 0.5 after landing) | ≈ 0.6 TB |
 
