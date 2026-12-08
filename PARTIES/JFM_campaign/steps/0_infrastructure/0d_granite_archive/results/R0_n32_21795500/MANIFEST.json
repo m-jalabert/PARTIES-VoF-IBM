@@ -1,0 +1,1979 @@
+{
+ "run": "R0_n32_21795500",
+ "case": "R0_n32",
+ "jobid": "21795500",
+ "source": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/steps/0_infrastructure/0b_reduction/raw/R0_n32_21795500",
+ "granite": "a6444820-30dd-4cf0-bb6b-4b2acc0bf62d:/nsf/access/bkhy/mjalabert/JFM_campaign/steps/0_infrastructure/0b_reduction/raw/R0_n32_21795500",
+ "created_utc": "2026-12-08T18:20:37Z",
+ "tool": "tools/jfm_archive.py",
+ "large_threshold_bytes": 100000000,
+ "reference": "/anvil/projects/x-phy250167/NASA-JPL/ECCO_StageB3/P1_Attempts/P1b_shelf/archive_control/SHA256SUMS",
+ "totals": {
+  "files": 278,
+  "links": 1,
+  "bytes": 1314338040545,
+  "large_files": 168,
+  "small_files": 110,
+  "granite_objects": 171
+ },
+ "small_tar": {
+  "sha256": "55d501a1baa17fba8657fc5d0e0dcd4dd2e6a29758d77cbd1deb10c886142363",
+  "size": 96112640,
+  "members": 111
+ },
+ "entries": {
+  ".simulation.lock": {
+   "kind": "file",
+   "size": 0,
+   "mtime_ns": 1793486830635879000,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "where": "small.tar"
+  },
+  "Boundary.scenario.h": {
+   "kind": "file",
+   "size": 38739,
+   "mtime_ns": 1793486830057336000,
+   "sha256": "86d061f0fd55749b10086b223221e5c5c49d2bb1008da46b708027eec4328589",
+   "where": "small.tar"
+  },
+  "Data_0.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793486887593954000,
+   "sha256": "cc3bfdcf6a0c661aa5f4b010ba8132e9e074b0e6e64e42d7d9b734ec3988885f",
+   "where": "object"
+  },
+  "Data_1.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793493150260292000,
+   "sha256": "0936d0a463c5b262d194d8266ddf938d84eb1ed55e6daddec48ceaefe3c87e83",
+   "where": "object"
+  },
+  "Data_10.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793499399813994000,
+   "sha256": "873b95a1a646c6e6f570a72e44e755b0d664c75d7dc690bb3e93bb84fa82f5da",
+   "where": "object"
+  },
+  "Data_11.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793499962078792000,
+   "sha256": "58917db8417560539d167e438827c89eeb394903ee9c677e268e22b6a02acecb",
+   "where": "object"
+  },
+  "Data_12.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793500529069621000,
+   "sha256": "565b7bf523812531370a136eda3c26f9fc036c107102cd44c532df6b630aa8fb",
+   "where": "object"
+  },
+  "Data_13.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793501104321266000,
+   "sha256": "9e6a9b300007c24e584f5a8908eae44bc760a54ca6d4fa0c411eedeb2280b391",
+   "where": "object"
+  },
+  "Data_14.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793501677096608000,
+   "sha256": "72cbd4810082b86416e86fa127ea53c579240d059a0fdfcf683e52c3fdf77161",
+   "where": "object"
+  },
+  "Data_15.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793502253648479000,
+   "sha256": "89cfd36508a14247e199c241cabdd39ae3de9f2bb13ae6ef51d3aafdd1d889e4",
+   "where": "object"
+  },
+  "Data_16.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793502825277117000,
+   "sha256": "47eda0518a27f23e9be18c55ca02ef0cd552cae201956b9e246759507eddc886",
+   "where": "object"
+  },
+  "Data_17.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793503384648444000,
+   "sha256": "24d7e62483a4b60d99fef53f7b6de450fcd4d99b3a30b7e6e03ff2e21a5f402d",
+   "where": "object"
+  },
+  "Data_18.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793503931310457000,
+   "sha256": "146f41eee0bb128e60f89779484f95a7345af40a4a007010f5b93b9907042ea5",
+   "where": "object"
+  },
+  "Data_19.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793504477172936000,
+   "sha256": "88cf65ce904957a33f44c522b128e3d3d9584cf27578f7c11a40738ff89bc1b2",
+   "where": "object"
+  },
+  "Data_2.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793494316400118000,
+   "sha256": "3ace1e670942c2c2861ebad5f981054ae6c7405d412776ac956caa96647f2c1e",
+   "where": "object"
+  },
+  "Data_20.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793505035819469000,
+   "sha256": "a67eeb61d2b68bcda6a903e01468d154448cf260a42f6413c7ea750db581461c",
+   "where": "object"
+  },
+  "Data_21.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793505605685877000,
+   "sha256": "6f5371343669fd28f78993cfb327f86cc2a39b1ec9f7ea600fe05062e26614cc",
+   "where": "object"
+  },
+  "Data_22.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793506181565159000,
+   "sha256": "ac6b2d6c972d18fb426b2a822c4e152852ef9e4f689ec14de9da3a8b34644cb3",
+   "where": "object"
+  },
+  "Data_23.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793506807316017000,
+   "sha256": "d398191d481abea94e6f8327219d1fedaef8522ed95fa1e2db8add674aef5d22",
+   "where": "object"
+  },
+  "Data_24.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793507387047495000,
+   "sha256": "82da44c44b3150c9e8c1c26a46e7ca35aa2230b7e5af7578612a182165297d6f",
+   "where": "object"
+  },
+  "Data_25.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793507966123592000,
+   "sha256": "fdc363de75f0f2182a6b8dfa4504dce2e7db7aa48845243710ec33a351aac1ce",
+   "where": "object"
+  },
+  "Data_26.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793508549121434000,
+   "sha256": "0de65f4a8400082da9a885ff15e3114549914b68a4c18bdeb16012653de3e028",
+   "where": "object"
+  },
+  "Data_27.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793509144879584000,
+   "sha256": "38a2f2ca7379a04a84536e284c60d517e181515e078dc7c78d14719e7b77e3cd",
+   "where": "object"
+  },
+  "Data_28.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793509751550269000,
+   "sha256": "7d2c3fafaf2ef0f85777812cb2640e6ee2ccfd4603507f2d97203dcb388d2634",
+   "where": "object"
+  },
+  "Data_29.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793510360165648000,
+   "sha256": "abef07399d9c80364dc3efbf458a5e85b608bbed2d59cf429a1345178e784b72",
+   "where": "object"
+  },
+  "Data_3.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793495162614261000,
+   "sha256": "29f15b381057a56775b9f40e4921129abcf43090c6643d4527feb42ebc86b893",
+   "where": "object"
+  },
+  "Data_30.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793510981954601000,
+   "sha256": "211283d699b68b3cb0281fa28b59cdef694162ed744c25fbc729b427929d8093",
+   "where": "object"
+  },
+  "Data_31.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793511644340117000,
+   "sha256": "984879a6cad4176cc5e6eaabfca29e4fb49935aff2fbd4b94ef71b00793448bc",
+   "where": "object"
+  },
+  "Data_32.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793512306889330000,
+   "sha256": "76669978111b41f4b55ac09ba7800cfb4008f6ab59e84afa5909ee390263751e",
+   "where": "object"
+  },
+  "Data_33.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793512980095158000,
+   "sha256": "5f4e10d371b909bf1ff7ef9be3d6f2e922f817605cf6152ab06be3243f289a27",
+   "where": "object"
+  },
+  "Data_34.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793513658383298000,
+   "sha256": "3498958178976872cf1daa901bcc7561ab5ef64729764b6b1ba2fa19b3043397",
+   "where": "object"
+  },
+  "Data_35.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793514346638645000,
+   "sha256": "129c9d223cb3abb247eff65e0a7f07489d630a1fd8890cfedac51a9bca1e9641",
+   "where": "object"
+  },
+  "Data_36.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793515041685154000,
+   "sha256": "ba7412f5dc1675b19604946ec8301acfbc6f5ff1f6a089b6ca7439901ee63113",
+   "where": "object"
+  },
+  "Data_37.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793515732960738000,
+   "sha256": "eace40bc46f6dc7e06c96a4e5147f0e312a00127f8be5632dc7c8447fe9a3af7",
+   "where": "object"
+  },
+  "Data_38.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793516441274799000,
+   "sha256": "c45b55309b2ebe02818f8400c59decab9d85c7b1fb0856fb132ebb0631f70d84",
+   "where": "object"
+  },
+  "Data_39.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793517195578584000,
+   "sha256": "3330b67dbb51ac087b90725cf425a62d0044066bf1a6d540b4af6b9dfe63c678",
+   "where": "object"
+  },
+  "Data_4.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793495852795401000,
+   "sha256": "53c3394db0e7a06c175d9d6228b44c7c4d51c8da2cdc1d7a295491a4ee16e807",
+   "where": "object"
+  },
+  "Data_40.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793517890619608000,
+   "sha256": "be37a999b846911f870d8737afe48bd01b01d7b140f10e2c4585f38b3598125e",
+   "where": "object"
+  },
+  "Data_41.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793518593804863000,
+   "sha256": "f13722f8b7078d081c03e64d104f75ef320ae43a87e6eda00c09c4a791cd63ae",
+   "where": "object"
+  },
+  "Data_42.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793519309767094000,
+   "sha256": "7d628bb135eadd26cce373d1fc7d9863d1cd49bdf2f09bffc76ecf9382acdff3",
+   "where": "object"
+  },
+  "Data_43.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793520033343951000,
+   "sha256": "4012101d952bd1e2e21d2be4e58dc7480563a703de4e7c9d7982e4de81f1a73c",
+   "where": "object"
+  },
+  "Data_44.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793520758265808000,
+   "sha256": "689928c4d3c754fec12aa5e02d5227af5ffd790427d419d55aa49e39b3a72968",
+   "where": "object"
+  },
+  "Data_45.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793521477852155000,
+   "sha256": "f9f62fabfa6d982b3b83fa2b937c10e7898eb4c3f51bea8d7f574f891c35ff81",
+   "where": "object"
+  },
+  "Data_46.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793522183174000000,
+   "sha256": "1310436d35348a9491b48e9f3eaea5d396cc67156a7b28ac1f8bfdfada83d2d7",
+   "where": "object"
+  },
+  "Data_47.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793522880235107000,
+   "sha256": "a1f06b385ff1517e8db765fe3da1bbf5d989ba12ff5c4ee412e6dc78af61868a",
+   "where": "object"
+  },
+  "Data_48.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793523584141522000,
+   "sha256": "d5bd597df0d23c285a5d003570fde138a452db87957feb33b261ebae712be35f",
+   "where": "object"
+  },
+  "Data_49.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793524293363611000,
+   "sha256": "e76cec234870ae0b3bffdd517f274c909561ae9063edb57271d6da8e13f2a6a1",
+   "where": "object"
+  },
+  "Data_5.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793496486310942000,
+   "sha256": "26585c73a53756ad4f8865663091489503274c99e0fba86aae3a5337eeac601e",
+   "where": "object"
+  },
+  "Data_50.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793525016177115000,
+   "sha256": "79791e42dcb9a4f632bac7b22120bc378f5d68bb3cf3fbed891e76f9c492d0d6",
+   "where": "object"
+  },
+  "Data_51.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793525735507786000,
+   "sha256": "3d77c0fe8f080294d3c376af44688599e96a92a1b02e46be6baaeef1167f50ae",
+   "where": "object"
+  },
+  "Data_52.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793526450939850000,
+   "sha256": "a94b619312e098b968368c08b0791a796b77d8269c3574c5bc15547283b2e917",
+   "where": "object"
+  },
+  "Data_53.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793527153888147000,
+   "sha256": "c3406536dc32786816c61bd13e2a8b4b01f9bc8feaec74df4e6ff57a10322826",
+   "where": "object"
+  },
+  "Data_54.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793527892456064000,
+   "sha256": "ea3bd25dc853044a58dfd5bc019f7fbcd269765566cd9fd8b750ac9a16182062",
+   "where": "object"
+  },
+  "Data_55.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793528600934783000,
+   "sha256": "8debc21089bd09198a852b5955c2f8746d89cd86ed6238b307f33ca5ecb561ac",
+   "where": "object"
+  },
+  "Data_56.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793529319864543000,
+   "sha256": "12be739bdfdfdf5fd3584d528c9577857348dbc3d827e21a4c4a922bfb29398d",
+   "where": "object"
+  },
+  "Data_57.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793530035912403000,
+   "sha256": "56c970553074713f5a90ca6ea0c57d8382312eff042be15f634fbecd71d38f78",
+   "where": "object"
+  },
+  "Data_58.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793530751591036000,
+   "sha256": "b29543d19109703a46efd0c47c5c79952f77c7d4e49466052db0ceb162a089e0",
+   "where": "object"
+  },
+  "Data_59.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793531452475360000,
+   "sha256": "edd2b93cbf16acfffbe60da01691dec631647738776deb50e000a371a3a09423",
+   "where": "object"
+  },
+  "Data_6.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793497084921800000,
+   "sha256": "6ceb9fc87a46f0d27efcf9c1fd224036fbf9e70b6365d5533bd9eb29b0148141",
+   "where": "object"
+  },
+  "Data_60.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793532132179975000,
+   "sha256": "d2066d08f5f4bac61dcd4ad369bdbf218b3576e572d6565c5ff490b1b8963777",
+   "where": "object"
+  },
+  "Data_61.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793532818142049000,
+   "sha256": "5b857b3b3986f0bab84df84da37d068b80ea9a9757ebf7aedf136dd1b32b44e8",
+   "where": "object"
+  },
+  "Data_62.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793533498911631000,
+   "sha256": "6a2082d02e2456e98a040a5a725d699a4b79906e4bf1b6a53b71f24f96afc855",
+   "where": "object"
+  },
+  "Data_63.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793534182410424000,
+   "sha256": "6db6dbf10c5aa064f3b57f0bf36ec5dda3acb207eb25a9fb70fbf61f23145c39",
+   "where": "object"
+  },
+  "Data_64.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793534865928269000,
+   "sha256": "bfe8dd3c121df1565bac68939d1f9efb1fe9a334b80e752bbbb7c8291507b976",
+   "where": "object"
+  },
+  "Data_65.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793535584217577000,
+   "sha256": "41ecacfddda6ed311200690a0f2b089dd96a1d450a71bcd5d63f9cc28ef09873",
+   "where": "object"
+  },
+  "Data_66.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793536258272663000,
+   "sha256": "778f4feb953d880ebf9a73f82f76e8dec66ca30ea4255738f471c3e38a11ac8f",
+   "where": "object"
+  },
+  "Data_67.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793536910026516000,
+   "sha256": "ef4e4e0fde241427e5455ec8e6690c821faa224bbf52dfdc52a02c7a21d07f70",
+   "where": "object"
+  },
+  "Data_68.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793537558830359000,
+   "sha256": "93ba1bd28bba741fb12439f4dde9e48f174a9f5b2652bc8cf0cfbdaf2775252a",
+   "where": "object"
+  },
+  "Data_69.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793538232273007000,
+   "sha256": "6ef6f0ba3d2df140c4d82fab16a4f9875612372788bcdfd1e60b239dc33aa018",
+   "where": "object"
+  },
+  "Data_7.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793497673615474000,
+   "sha256": "d7801769e356d5bb613b5875361f41bd4728cdb009775f1e30f266f08ea28698",
+   "where": "object"
+  },
+  "Data_70.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793538889473207000,
+   "sha256": "199be79b49e208d838b675446cf10fdfc7caf799f46ab033763a2ca59fc8e17f",
+   "where": "object"
+  },
+  "Data_71.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793539531978290000,
+   "sha256": "6d5559e12e0b44434e81811d60d878b8d6d04c48db3827134fa542b7563592dd",
+   "where": "object"
+  },
+  "Data_72.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793540174734373000,
+   "sha256": "0af5f30e20646efd181e28cd2246dfa8cf2747c9adabc4b4ccfa1c2319805a38",
+   "where": "object"
+  },
+  "Data_73.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793540796244441000,
+   "sha256": "08f4d366cbe3d074a8dcde424fe8c8eb3ffcfe3d586125938052640f5a64061d",
+   "where": "object"
+  },
+  "Data_74.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793541412210845000,
+   "sha256": "8efeed34987c26508cd578cd5b849dfa087934fc8fe0f70e71a2e25f4336995f",
+   "where": "object"
+  },
+  "Data_75.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793542009203930000,
+   "sha256": "5a419337029f9a21aa9144fc6baa0acfdfcd6957e837c7ab7fb423615505f80c",
+   "where": "object"
+  },
+  "Data_76.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793542605429826000,
+   "sha256": "293c677176fbc150142b3c031595876a9d06f13dfc868f7a725d199b3a527bd3",
+   "where": "object"
+  },
+  "Data_77.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793543204831808000,
+   "sha256": "012aa48186a39f14f7357aa6b2eb93964dcb7a4ca7a25dc3a46a28431f36ef84",
+   "where": "object"
+  },
+  "Data_78.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793543803504431000,
+   "sha256": "d2e2de22e0e7f4b77ebb5d270411601515e0b06ba95687b55004bfd1d49be9d3",
+   "where": "object"
+  },
+  "Data_79.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793544398443980000,
+   "sha256": "ed056416657f6ed98dd8c6bdef17d5224a9f1e5f28968b3f4d26e33aedd5d9e2",
+   "where": "object"
+  },
+  "Data_8.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793498256039278000,
+   "sha256": "a6766babc4cf4e041e3c46f529203bda7cdf78372b7e215fd48ad7f689ed0a32",
+   "where": "object"
+  },
+  "Data_80.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793544995385413000,
+   "sha256": "76fff4e3979e451283f6340b2f237486cc656ac29fdfe72b4e3e1049785f8197",
+   "where": "object"
+  },
+  "Data_81.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793545585951971000,
+   "sha256": "2d781b1987b59c433fbf8d021a058248489e7a6ea49d75addccf22c4d664b225",
+   "where": "object"
+  },
+  "Data_82.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793546177581132000,
+   "sha256": "50c64ef0b968b2a3fe2792d352bcdb699f491fd22be601302a260a80cae372fa",
+   "where": "object"
+  },
+  "Data_83.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793546780067668000,
+   "sha256": "ae31499e552b4fef1d230802fa0ea3d11cd6464295a182a355bcd6451f64e189",
+   "where": "object"
+  },
+  "Data_9.h5": {
+   "kind": "file",
+   "size": 10803014520,
+   "mtime_ns": 1793498832947108000,
+   "sha256": "e6593d836e8c846c1f11744edb73995cc5a2d074c6b37ecf21243571b7076256",
+   "where": "object"
+  },
+  "Particle_0.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793486912820857000,
+   "sha256": "f0e7ce7282bc639844e47a749aa8a1223da973172bcbb28a30ddec44f626518d",
+   "where": "small.tar"
+  },
+  "Particle_1.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793493173386501000,
+   "sha256": "cda9a5784de34400e17591b305cdabc796ad717dcd1465507add53618a652b9c",
+   "where": "small.tar"
+  },
+  "Particle_10.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793499423366062000,
+   "sha256": "29c1df38d2d8f09987793c8041fd93b50f002954b70a7760095b6560c28a7ba7",
+   "where": "small.tar"
+  },
+  "Particle_11.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793499985680256000,
+   "sha256": "f2e7fd6bfae76865bf2fe234afd86862758e65a28fc44a304305beefe2a14648",
+   "where": "small.tar"
+  },
+  "Particle_12.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793500552501881000,
+   "sha256": "8cc3f147b07ba2221f021727f2c0878ad50eeb9729dd024e6b4c8cd7e57c9a6f",
+   "where": "small.tar"
+  },
+  "Particle_13.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793501126838603000,
+   "sha256": "68eb0e89bac925d3f5d880d2e6dbaca323b89ea2014b474ccc4877c07a6f50e4",
+   "where": "small.tar"
+  },
+  "Particle_14.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793501701601085000,
+   "sha256": "0a40eb92845af73755b6c8197e6fb8d78aeae3a62f7a0f03cbd4e7ac2fcaed10",
+   "where": "small.tar"
+  },
+  "Particle_15.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793502278851578000,
+   "sha256": "b77c0adf3b6b67c0a27866a0d09483184f418d167586786ed01ccc10fdcd9c68",
+   "where": "small.tar"
+  },
+  "Particle_16.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793502849069481000,
+   "sha256": "3434c4a53b6136376ffe55bcf8ed692c1fdacd4637ff1b1081cb33b8bd6e1ead",
+   "where": "small.tar"
+  },
+  "Particle_17.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793503408141961000,
+   "sha256": "39772a364db6d024b7df817ba6c264edc13e20b64d618f9add50da7ff670d4b9",
+   "where": "small.tar"
+  },
+  "Particle_18.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793503960455618000,
+   "sha256": "20b876a7d7f279ac85bca0c894efdf8a320b9fe0bc62db31b29dfdf4ea00dbc4",
+   "where": "small.tar"
+  },
+  "Particle_19.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793504500911251000,
+   "sha256": "d00175841578c80481d2f913f1b262cde8ee44eec3c8953a17d98bee352a765b",
+   "where": "small.tar"
+  },
+  "Particle_2.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793494348201725000,
+   "sha256": "7bcbda21efd860dd15edc2f9b76c7b1e8e4ca2498aab99375bc6c4d63b064d39",
+   "where": "small.tar"
+  },
+  "Particle_20.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793505059496541000,
+   "sha256": "39b7012c8ed629f8a2f854cd8b0ba94181ce4eab0b443f6000e5c79dbd9c6902",
+   "where": "small.tar"
+  },
+  "Particle_21.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793505629334958000,
+   "sha256": "6477b8bbede3bf577227ef7e7dd003c33f4f1eeb91697b345879dedc456d5928",
+   "where": "small.tar"
+  },
+  "Particle_22.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793506206602567000,
+   "sha256": "ec92cc40312630ec585612060868ff18cce6e0b4e81fdf2d83cdfc1e6c072db5",
+   "where": "small.tar"
+  },
+  "Particle_23.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793506830877193000,
+   "sha256": "77b7dbc89a29f462db2b0aacf7badd512cfbd786a5a9bd285ace721ec06ca867",
+   "where": "small.tar"
+  },
+  "Particle_24.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793507411377634000,
+   "sha256": "0e3a6d5833a2ba9d1e72bca2707900e8d023ac051f66f3b6dc9f6a4fdaa26f8e",
+   "where": "small.tar"
+  },
+  "Particle_25.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793507990300196000,
+   "sha256": "58b52c1ea8b0165ca542cfdec1c33e70801c526fbd871a9ab1a22b6fc8776234",
+   "where": "small.tar"
+  },
+  "Particle_26.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793508576078287000,
+   "sha256": "54230fc4d4035861c59ed84d5f29af44f3aab181ad290ffdac8f56ec4d8231ea",
+   "where": "small.tar"
+  },
+  "Particle_27.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793509171203778000,
+   "sha256": "a498a0f12c27a03986b2de3e7c6ff71f663a96f458ad4eb7a9aafbb946ced03e",
+   "where": "small.tar"
+  },
+  "Particle_28.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793509778573218000,
+   "sha256": "cf61f1d06483c78498074b68c027730fcdfefc059a619a9e8b03e9f906b4b98f",
+   "where": "small.tar"
+  },
+  "Particle_29.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793510385129144000,
+   "sha256": "b4aba89553656a07e370089d458451ca6f78f1fc6ef6dd1191e5c6d8c3e4bcfc",
+   "where": "small.tar"
+  },
+  "Particle_3.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793495186977056000,
+   "sha256": "c6a42e26e33f30d7f2fa1db4e28f30760aa47a2e5fb549d658ed32c5931ad0c6",
+   "where": "small.tar"
+  },
+  "Particle_30.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793511006621137000,
+   "sha256": "c8f8c6559c167782a41b889845add44034cbbeb1995385d46664e0b5c6ae18d6",
+   "where": "small.tar"
+  },
+  "Particle_31.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793511669582980000,
+   "sha256": "fd84f17c714a03549a3e3b5aeb6867c9c3ba74d1f8c1d6b09e001304689452ad",
+   "where": "small.tar"
+  },
+  "Particle_32.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793512333957720000,
+   "sha256": "f300a47a8a171803a183a60cd8526cd9c78677aa513d701b0dad21811f8ee004",
+   "where": "small.tar"
+  },
+  "Particle_33.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793513005527017000,
+   "sha256": "89ac5ee41e5f374988ea0e55e2bbdd25cc8c979e7a2cd8e6db15a602c1c97052",
+   "where": "small.tar"
+  },
+  "Particle_34.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793513683905630000,
+   "sha256": "bbf93e798b4794c9990842545ba3094bdd2bf927aa3d01d43aa1ec29cbdb63e7",
+   "where": "small.tar"
+  },
+  "Particle_35.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793514372152505000,
+   "sha256": "1ec07d16016b576937a8b92d8c62dbcef9ce6360eafe4998a1608fe00606fadd",
+   "where": "small.tar"
+  },
+  "Particle_36.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793515066310214000,
+   "sha256": "0615aee42ef52ae32bc126fdff440029355b0f123db69bb8530f23979192a9c7",
+   "where": "small.tar"
+  },
+  "Particle_37.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793515759298254000,
+   "sha256": "34b265086d52fad20c80dfc66702b972e9b3f1292995192dd906c8937af3c0d8",
+   "where": "small.tar"
+  },
+  "Particle_38.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793516464659080000,
+   "sha256": "1dda982c1e94b285e17db836dc079778c11e64d466aa132f7d216764b1599ebb",
+   "where": "small.tar"
+  },
+  "Particle_39.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793517221014999000,
+   "sha256": "edd9a25dfbcae1957119b75520ac0846213ba1b40253da916df5a236246530b7",
+   "where": "small.tar"
+  },
+  "Particle_4.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793495877987648000,
+   "sha256": "df0f57ed9b07f926cff35421e7882fc802ffbb529c725583bbb8adc696d58587",
+   "where": "small.tar"
+  },
+  "Particle_40.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793517916734836000,
+   "sha256": "6a10207997e2701bac7040068617c54216d773a0ac1a7b46eb048eda1e6eccc7",
+   "where": "small.tar"
+  },
+  "Particle_41.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793518618710419000,
+   "sha256": "9b82381464418fd7fe5ed36853a485794ab0973b3da4332a99891d6862bc0c8d",
+   "where": "small.tar"
+  },
+  "Particle_42.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793519335115004000,
+   "sha256": "ea712d1c258bf12c0955da5479ecec64d7ca356654d8f6179ec0d2cea0358d92",
+   "where": "small.tar"
+  },
+  "Particle_43.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793520058926805000,
+   "sha256": "71faa93cf9d7c120b0bfa07ab1ba347b724d317bec85757a95be039c6b8ab80f",
+   "where": "small.tar"
+  },
+  "Particle_44.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793520786500918000,
+   "sha256": "49a5964bf12032b69593528a4800b6ec4ed0271377111de5412b139c476f03b1",
+   "where": "small.tar"
+  },
+  "Particle_45.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793521500704216000,
+   "sha256": "d8c6979389e52784823fad9a4b9dded9e0617a9bdf490c2d621b60485d29cc3d",
+   "where": "small.tar"
+  },
+  "Particle_46.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793522207510732000,
+   "sha256": "8f20f298c0565b32050a7f3567ce5b33d4f3a9af740c2dcb4ada25d11a08a432",
+   "where": "small.tar"
+  },
+  "Particle_47.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793522907303683000,
+   "sha256": "1744328697e8d9492cf16f669598cbe842834635b21596e9cb8058886532c6ab",
+   "where": "small.tar"
+  },
+  "Particle_48.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793523609747981000,
+   "sha256": "bc03585a90608e126f0f754308ce7d974233a6d96ce3e7c5d35abe9f0c46a173",
+   "where": "small.tar"
+  },
+  "Particle_49.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793524317244824000,
+   "sha256": "a924fdf90bb64d4de9f2cff945bd8a13361d30509d16ac3b893c78817e1bd98a",
+   "where": "small.tar"
+  },
+  "Particle_5.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793496510741925000,
+   "sha256": "93835aa76ee2a0eb481367d5182e2520cb6a4a907b7294e61cab7e3603edb45d",
+   "where": "small.tar"
+  },
+  "Particle_50.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793525039338265000,
+   "sha256": "f13395a9aad4f8d367bb4da87651912a9d5654210af0e0cb93dd13ac392d7581",
+   "where": "small.tar"
+  },
+  "Particle_51.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793525758677828000,
+   "sha256": "b5957ab310c8fca4c1901b04f71c94cd5d9809b2ffa628143543e45ffe0d235a",
+   "where": "small.tar"
+  },
+  "Particle_52.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793526477369357000,
+   "sha256": "23040d3f737960365f54ebb25d76232b600ad482004fe1d7076ec9b5ebdd6ae0",
+   "where": "small.tar"
+  },
+  "Particle_53.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793527180050020000,
+   "sha256": "a04e6f0fc7c9693972711409b84cc7d608bfa860ff6e03d5f81fd614bfad2f47",
+   "where": "small.tar"
+  },
+  "Particle_54.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793527915782252000,
+   "sha256": "ce2c9093df229cb2839eafe9414741f1db09feda1964ea7bce354bb2d785d17a",
+   "where": "small.tar"
+  },
+  "Particle_55.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793528627018091000,
+   "sha256": "2418b1dfbb4ba737e32ed7f5e4ab32e73331867dad0d3a9c8c015830659e7204",
+   "where": "small.tar"
+  },
+  "Particle_56.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793529346962510000,
+   "sha256": "d7be838a9848a8f5dff57a0d8b8d1985ead7f051470f5c1ef78e571abdd5b1f5",
+   "where": "small.tar"
+  },
+  "Particle_57.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793530064634149000,
+   "sha256": "01dd79df147c7dccdf6e7999ba05870895cd8e6d79019cee445e3ae3df84f55c",
+   "where": "small.tar"
+  },
+  "Particle_58.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793530778026356000,
+   "sha256": "2f242fed5b1cff874b3944bd8077ecfbc2c81f6344ee402d37a3be6b1acdc29c",
+   "where": "small.tar"
+  },
+  "Particle_59.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793531481555956000,
+   "sha256": "8149f1a70aa1ed0f85852c23874a2940fa38ab6f44ef59dfd38a5b5b16f8471a",
+   "where": "small.tar"
+  },
+  "Particle_6.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793497108742270000,
+   "sha256": "ccac5dd5785c8baeb7cf36c8f15de243a72909293352a87f3f066a5be847d542",
+   "where": "small.tar"
+  },
+  "Particle_60.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793532163293856000,
+   "sha256": "f8b522c4f84988294603a90c18920a61ffb4bb2ba0ff7f15504b4944cb8e21b7",
+   "where": "small.tar"
+  },
+  "Particle_61.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793532843419696000,
+   "sha256": "3a36da96273508808d624b21ab7328021b569cef34543c7181881ccf425af925",
+   "where": "small.tar"
+  },
+  "Particle_62.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793533526982039000,
+   "sha256": "cea956502e69dccce20ca7e7bfcb4ccd09fab796cfba245283a7d1fe4ccc39be",
+   "where": "small.tar"
+  },
+  "Particle_63.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793534207755880000,
+   "sha256": "b3db3fd72ca9279b6615f2316c52cfa091d34386acf042aac6ae3bbc6a0f0a86",
+   "where": "small.tar"
+  },
+  "Particle_64.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793534891847420000,
+   "sha256": "3277e9fc10dd331792732f135b5cbfafc706a160ac2cb07d21cac511acd9f858",
+   "where": "small.tar"
+  },
+  "Particle_65.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793535612534115000,
+   "sha256": "9dbe1819eda2c66b25806bbbbb3de9936b350399d66084764c81273f75f72369",
+   "where": "small.tar"
+  },
+  "Particle_66.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793536284014813000,
+   "sha256": "f99aa9179de3ff45647f8e53d6a4561b7de894189c9c630dac213cc6f04f7638",
+   "where": "small.tar"
+  },
+  "Particle_67.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793536937518469000,
+   "sha256": "fef4c07b4f4d26e21526e244da40a6065f357b423afb0efde3c35aa1eef3052c",
+   "where": "small.tar"
+  },
+  "Particle_68.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793537588928298000,
+   "sha256": "45eb22a2c06e9d5adf2c3e2de69583cbd6b8d29c5c7afa2361158a29bced22c6",
+   "where": "small.tar"
+  },
+  "Particle_69.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793538259511492000,
+   "sha256": "9a7a580d852c9203c801e79d5fd9b52b24eee5ece93cdb97b0a1686f553700b9",
+   "where": "small.tar"
+  },
+  "Particle_7.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793497697834062000,
+   "sha256": "66713f66b4c674986f3995e5d22919a2c5d47808f3386a95ae368e178c8fa75c",
+   "where": "small.tar"
+  },
+  "Particle_70.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793538915980962000,
+   "sha256": "260180be48cd8c11dfe8d49d53a52b971ee3cde62cb2925622c05000781f939e",
+   "where": "small.tar"
+  },
+  "Particle_71.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793539558365777000,
+   "sha256": "0f3335cf301a64b7cd8f2287e4dc2121cdbb4879d463f453b569fdbf517b0fff",
+   "where": "small.tar"
+  },
+  "Particle_72.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793540199050401000,
+   "sha256": "06eca0354168cf0f7584995dd6f65ada488f0574d022b5d337eba9a4523cbb91",
+   "where": "small.tar"
+  },
+  "Particle_73.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793540824874664000,
+   "sha256": "13555cc00dd40633c5a97c8c0e72247781706cc733e6cae2193710daaa60f4fe",
+   "where": "small.tar"
+  },
+  "Particle_74.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793541439284143000,
+   "sha256": "91ac34506fec27df5e6b424caa7d7f3bcfa6c3ca1a1624ba4298e9c4691e7e4a",
+   "where": "small.tar"
+  },
+  "Particle_75.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793542038707970000,
+   "sha256": "882f643e43afa06055bf2e68cf9773a312912e937946b08b5672c2f2fef0c7e8",
+   "where": "small.tar"
+  },
+  "Particle_76.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793542632390968000,
+   "sha256": "6285493aae0de0e8701123bc3044b91b115d2ea1fe269fb5a39aa7c4db546dec",
+   "where": "small.tar"
+  },
+  "Particle_77.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793543229180298000,
+   "sha256": "ab02f23e5128e6c220a0812d205292794401f86df7138569b39401fb03776b2e",
+   "where": "small.tar"
+  },
+  "Particle_78.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793543829270901000,
+   "sha256": "698b3d319018c49e8154de6960acc1d9b1c328a518d98bb19062c9fccdb6f796",
+   "where": "small.tar"
+  },
+  "Particle_79.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793544422721883000,
+   "sha256": "9a0d96719b94d52931d3ea38b08831919dacdf86f39b1071b6cd2f7eb1f8fccc",
+   "where": "small.tar"
+  },
+  "Particle_8.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793498278632548000,
+   "sha256": "020fb786624dddf60ff055b8ede16773c8931f15fb85dfd716ec4c027cefc753",
+   "where": "small.tar"
+  },
+  "Particle_80.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793545019440897000,
+   "sha256": "fd3a849085ebcba7b86e3175c2061111183cb7314bbe6950a6fced0d3ed56e18",
+   "where": "small.tar"
+  },
+  "Particle_81.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793545608773841000,
+   "sha256": "3621edce226081e457a718f9f4bdb8fecf72d20f982a442127892a862d225d56",
+   "where": "small.tar"
+  },
+  "Particle_82.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793546199848401000,
+   "sha256": "76a20ea9c707a1b5a9243a87edd4f50aad81f862367f94aab7b1931afac83ba8",
+   "where": "small.tar"
+  },
+  "Particle_83.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793546803591649000,
+   "sha256": "371ee205da5f836bdb0e74dd3ebeb06e9e95d00d9155ac8439b39de52e636bbb",
+   "where": "small.tar"
+  },
+  "Particle_9.h5": {
+   "kind": "file",
+   "size": 14368,
+   "mtime_ns": 1793498858859769000,
+   "sha256": "5fce79803a8d9533ba94eefd0283944ff02295164dde9497a8b96fb0197590b2",
+   "where": "small.tar"
+  },
+  "Resume_0.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793486911368145000,
+   "sha256": "583139b052a6fcd26438fbb941588b5ef528e57f65d2cdd1f263ebebee74d679",
+   "where": "object"
+  },
+  "Resume_1.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793493171995884000,
+   "sha256": "daf7fdf2897747c52a0b8876160fa3518e145abdf58b4dddab1bd86d5f258776",
+   "where": "object"
+  },
+  "Resume_10.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793499421704737000,
+   "sha256": "597bd088f45fafbe2fe79d0e6fb916f4d5eaf904572f45a15839fc583b7ba203",
+   "where": "object"
+  },
+  "Resume_11.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793499984302024000,
+   "sha256": "5d3115fac7fda279b55b76654d54a18403285a2d061ed4d71d765b98bbb5abf3",
+   "where": "object"
+  },
+  "Resume_12.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793500551059378000,
+   "sha256": "5342d3d5448c6c5115c53b566681461ed0b5c4da3f486b46a954f57580379375",
+   "where": "object"
+  },
+  "Resume_13.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793501125522787000,
+   "sha256": "027d5db1877ee1a88566cb5bc99870eb9977570a128c480b60beeecdf7748039",
+   "where": "object"
+  },
+  "Resume_14.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793501699267331000,
+   "sha256": "648e8abb0f56a54f3bb44abf0a3719c74be36c36467fd1ab2f21663cdae49d41",
+   "where": "object"
+  },
+  "Resume_15.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793502276947504000,
+   "sha256": "1cb466f8c4cc68d9d515a0b0df2f4145cf80a32505a87d1647020cd47ef1ffb7",
+   "where": "object"
+  },
+  "Resume_16.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793502847754342000,
+   "sha256": "98a7cf92370b555e0bfd5d86222874dd92541b1f1476a5c84c75d19bb7fd2168",
+   "where": "object"
+  },
+  "Resume_17.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793503406931107000,
+   "sha256": "c82e0456b45f9bb7e2c7ce7bd9ef0de88039bc55126013434a15bf6eebca8d07",
+   "where": "object"
+  },
+  "Resume_18.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793503959232488000,
+   "sha256": "f5548768fe345619a549016fc074f71c355aec335443fe9b5c95762a71207373",
+   "where": "object"
+  },
+  "Resume_19.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793504499704457000,
+   "sha256": "1bd51124a18433564f88bc57ac94ae9d576211c0f8d481b9f1dbcaa1a22c96a9",
+   "where": "object"
+  },
+  "Resume_2.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793494346485179000,
+   "sha256": "97b67ee75ed7cba731528d1299474307e4067bf7a6f764d9f4f019689920c012",
+   "where": "object"
+  },
+  "Resume_20.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793505057878151000,
+   "sha256": "1cc5b2e2ba4b0c4dd8e6cb5bdba0cb2e1ea5f355a235774d9932c9166a4293ae",
+   "where": "object"
+  },
+  "Resume_21.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793505627681950000,
+   "sha256": "4d98a77f7be28d14ac3a6bb7beac624b2099dabb8e243fd6fda75176c80e0049",
+   "where": "object"
+  },
+  "Resume_22.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793506203267724000,
+   "sha256": "2fde4a6b770429c62262f58d14005af25ef4a483388009990326ac3d7428cc8e",
+   "where": "object"
+  },
+  "Resume_23.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793506829633561000,
+   "sha256": "89c3fdfe8770ed6ee34394964d75f8601032ff4eebe76d72a1271ee3d1d6c35f",
+   "where": "object"
+  },
+  "Resume_24.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793507409994897000,
+   "sha256": "49672fcadc3dceab2d3bdfd405552465b3498b628e311ead312013621b4a0a2d",
+   "where": "object"
+  },
+  "Resume_25.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793507988649140000,
+   "sha256": "27eefa3f7037c04c0ebe824cb4d57f76e7f6c8bd52021ea1588a2eff7da85004",
+   "where": "object"
+  },
+  "Resume_26.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793508574301878000,
+   "sha256": "06f3cefed427104d19e1c254b4ee3525d0f7163fc862d79492325d11075c9ad7",
+   "where": "object"
+  },
+  "Resume_27.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793509169456919000,
+   "sha256": "7fc08e79ac3fd457939aebfeaffbe3bbd1a4057271e1b619ee4ea7813478f62b",
+   "where": "object"
+  },
+  "Resume_28.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793509776518103000,
+   "sha256": "6723a5a4f01d05e649e3f3491cd04af669a48052062a811795ced31423c04fbd",
+   "where": "object"
+  },
+  "Resume_29.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793510383664747000,
+   "sha256": "831ec9044b544bc1a8151dd99f464d342b447501413405e6102675b83544b538",
+   "where": "object"
+  },
+  "Resume_3.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793495185333127000,
+   "sha256": "50ea8eb45929184ba5d676dd80541692fcf0f35b5886653e76cc6fad4826110b",
+   "where": "object"
+  },
+  "Resume_30.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793511003826009000,
+   "sha256": "6f577786c7c305066fcc943f3a0b8c8cc7f0405467e1f126bc2397e37f77dee8",
+   "where": "object"
+  },
+  "Resume_31.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793511667004714000,
+   "sha256": "a0d316e4462e802ba4737009e3503901560b37e2ea54f2f9efed8227bc17c5cd",
+   "where": "object"
+  },
+  "Resume_32.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793512331964988000,
+   "sha256": "38981b3ea3ec0abe8000361a6deec8c38e1cefd739103b6327e81f4e8e779e86",
+   "where": "object"
+  },
+  "Resume_33.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793513004290410000,
+   "sha256": "b08ab4d0199d504904b3f9207ec78ef436ff569170ee99532051996bb9c68572",
+   "where": "object"
+  },
+  "Resume_34.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793513682088580000,
+   "sha256": "0da7de978767821a995a706edd1f826be0cefdfb61e687590e5e7efad4e6a346",
+   "where": "object"
+  },
+  "Resume_35.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793514370514708000,
+   "sha256": "4524a716ee30fcd751ea7d9b7481088565508214c7ab3088bd125fad15e0f75c",
+   "where": "object"
+  },
+  "Resume_36.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793515064748184000,
+   "sha256": "e1a5a779bdfcb48d44fa0c53caafd8e7857a2c0f19cd1b0a195762fa90456e27",
+   "where": "object"
+  },
+  "Resume_37.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793515755911400000,
+   "sha256": "e69d179de0ed11c3666db52ecc17ccb1d8ba7d8d86c9593b985f41a284f7a77a",
+   "where": "object"
+  },
+  "Resume_38.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793516463340481000,
+   "sha256": "498e5dad6f2e6bd8d7d4c1544d505e66d86aa04e6130ef26ac5409349b12c732",
+   "where": "object"
+  },
+  "Resume_39.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793517219476706000,
+   "sha256": "fa2dabc3ed06de14a03a352a439cfca1ef9d635e01209dcc8cab511d24465149",
+   "where": "object"
+  },
+  "Resume_4.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793495876761792000,
+   "sha256": "b793248dcbde5112e32fb3f1c9bdd4e4a32933a124a3a21961c89c36c5f83ed7",
+   "where": "object"
+  },
+  "Resume_40.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793517914239012000,
+   "sha256": "fe36e9fc732904aabb0d09a28bed5fe95b33e4f58868d9e2e6c941582135c7d8",
+   "where": "object"
+  },
+  "Resume_41.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793518617078944000,
+   "sha256": "907a46bbdd5350ba163896b51251934b7760cd895fddbb10d1b9bd2caa584d88",
+   "where": "object"
+  },
+  "Resume_42.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793519332788808000,
+   "sha256": "a45a3f31ca9c8022051cce704ab2012f1b42f4da4df5d3e1184af231e8fb4010",
+   "where": "object"
+  },
+  "Resume_43.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793520056664549000,
+   "sha256": "fb9bb64605a6fefae5c354053db07b5d4031c69950bd3fc75b904142d2988c85",
+   "where": "object"
+  },
+  "Resume_44.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793520782844722000,
+   "sha256": "fdb6c82a06ca4059d2f6c78aa6be255404470ad320833dac291ac8a7cdad8c2c",
+   "where": "object"
+  },
+  "Resume_45.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793521499357934000,
+   "sha256": "d3cc0525d4f9f29ebf39202bdaaa395f6b336732f891f95a13b22cdfc7b3ba09",
+   "where": "object"
+  },
+  "Resume_46.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793522205816165000,
+   "sha256": "6dec57c5bfdff07b1c85f225c99be1d67f7afa3ed50743c94ab94f8633e1aa0d",
+   "where": "object"
+  },
+  "Resume_47.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793522905668064000,
+   "sha256": "b98e53b9d21182d5935011fe1d7573b353f0261a4cdd849846aaddc5e7abaf0d",
+   "where": "object"
+  },
+  "Resume_48.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793523608540900000,
+   "sha256": "60b4db9a704bf1ee8b4c6464624358058fe7da3c4b6c763214f7547f5564e038",
+   "where": "object"
+  },
+  "Resume_49.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793524315757596000,
+   "sha256": "bdf860f49b718827055cda1a0c964fc5e982805e581332ceed6ba245b4f7df06",
+   "where": "object"
+  },
+  "Resume_5.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793496509389183000,
+   "sha256": "a4829ef8b90388bfa7eec1c31efb62906ee8f585de4241b2de36040bf2e92727",
+   "where": "object"
+  },
+  "Resume_50.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793525038103522000,
+   "sha256": "18cac974ccba80dc63079411bd6d0181daacd6ee7ba2b934d81458d5fb84aa10",
+   "where": "object"
+  },
+  "Resume_51.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793525757380547000,
+   "sha256": "b7ab995859609c68cb2b35076f2e4325f574799f335809f19d9e02ad95b129ff",
+   "where": "object"
+  },
+  "Resume_52.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793526473577458000,
+   "sha256": "779c87ab690b46278e51e17af56c6fb39309bcbc0386bd97dfaa1cc3379f2e5d",
+   "where": "object"
+  },
+  "Resume_53.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793527178767114000,
+   "sha256": "0eb3b5f5d3780d5fb60979f5ebf01516805363b2fba0fc11006631eb31b1829f",
+   "where": "object"
+  },
+  "Resume_54.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793527914528029000,
+   "sha256": "b42edec41069e43e6254b1e79e37d98b9bfc2d3668c5e74d8b3b43674b273d33",
+   "where": "object"
+  },
+  "Resume_55.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793528624195987000,
+   "sha256": "c227f7a0420287dbd7344380adcec8a652acb4ae916dffc4920ddd0cbae750ed",
+   "where": "object"
+  },
+  "Resume_56.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793529345496852000,
+   "sha256": "651a3d9982f6887ee3189eb20372574a0c7e65dbbf612dbc0bb72c770442311c",
+   "where": "object"
+  },
+  "Resume_57.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793530061398037000,
+   "sha256": "5718023f1910c5455441c60539c6ffaf20d19a160e37f4da53935569040dbd2e",
+   "where": "object"
+  },
+  "Resume_58.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793530776827066000,
+   "sha256": "dd4a26e35e3b03b6b6be9a95b64c9e6cd08691d48516faf7b69578c582103ff5",
+   "where": "object"
+  },
+  "Resume_59.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793531478788994000,
+   "sha256": "af2c315f637083a734e6ba7b11d0cf9ba73b8fedef721950b02e4e19575518b0",
+   "where": "object"
+  },
+  "Resume_6.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793497107341069000,
+   "sha256": "0ab7c57ae55f8d1de8c654653bc4981b9630f81ed0cbea4ba4ecab71342c05bf",
+   "where": "object"
+  },
+  "Resume_60.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793532161710305000,
+   "sha256": "aa41d79465b001d5187bb5bc8ccf32a13f149a796912a8594b86c9c5300c0e8c",
+   "where": "object"
+  },
+  "Resume_61.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793532840567831000,
+   "sha256": "10257d2ba4e391e4fc2e2f5fef41721e94d8bfff7ec7e2efd25bd026d2d2645e",
+   "where": "object"
+  },
+  "Resume_62.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793533525108240000,
+   "sha256": "c7cff38b5bc227a110c599ba195568bd92e8cd3d5a7cad42a245755d49d01e12",
+   "where": "object"
+  },
+  "Resume_63.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793534206533074000,
+   "sha256": "3ae2d480e36129fea3487c2cfb66e4e8f6717a3d0e01bb7d168ef87fd49a1576",
+   "where": "object"
+  },
+  "Resume_64.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793534890385995000,
+   "sha256": "1e0dd425a5cc1b37212ec926b8ae83e8209802858a0e0f9a38a5a2b2cc32cad0",
+   "where": "object"
+  },
+  "Resume_65.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793535609919715000,
+   "sha256": "2c17a63b13044cad5ae22a6f33b532a538141b92379a90418b57a400a2b994b4",
+   "where": "object"
+  },
+  "Resume_66.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793536282563198000,
+   "sha256": "7288254001a3fcf6167ce11ffb03944f6dab4702512e475669afe9005efa924a",
+   "where": "object"
+  },
+  "Resume_67.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793536936096014000,
+   "sha256": "e098f2066085c522874350ac7794d917bc0473d44f529be265510e66cb9dac44",
+   "where": "object"
+  },
+  "Resume_68.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793537585757421000,
+   "sha256": "f64a104ca84df2c0a456a13b3b3ea893f23ff389de6a6520cdd81ae013a90d76",
+   "where": "object"
+  },
+  "Resume_69.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793538258079110000,
+   "sha256": "a75da2b9aab1e3b504d32acc30fcf3224f2a92620ea9038cd5d5b5aa505d92f8",
+   "where": "object"
+  },
+  "Resume_7.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793497696303306000,
+   "sha256": "c4e6c7435adbc0516f6dd8db369480363243af972378db7e4fde38dd64950b61",
+   "where": "object"
+  },
+  "Resume_70.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793538914704594000,
+   "sha256": "39502e0114d92047bea0d80076090357811bae56825fe6605f67c7e10398379d",
+   "where": "object"
+  },
+  "Resume_71.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793539556151955000,
+   "sha256": "3641499ebbd74919224c4cb6d88e61aed9a84913a0e0ea819427ee5b3a7b0bef",
+   "where": "object"
+  },
+  "Resume_72.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793540197446367000,
+   "sha256": "ed14d19160b60b868e6ccf9c38051a98f860b7d796b16b540cb4209b3d130734",
+   "where": "object"
+  },
+  "Resume_73.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793540823289898000,
+   "sha256": "e12080c6289b1dcb71542cbced14c2398007a85a6d35089ab28b80449c5a7570",
+   "where": "object"
+  },
+  "Resume_74.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793541437712192000,
+   "sha256": "b7817bd87014782f1d1882d1e6f06b49311884a4e6dc558aff73de7f4029abb4",
+   "where": "object"
+  },
+  "Resume_75.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793542036558188000,
+   "sha256": "3d9185afef4c7aa2528302cfacdd15a801f2a0aa36af4afbdd0558bae52feaa0",
+   "where": "object"
+  },
+  "Resume_76.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793542628530155000,
+   "sha256": "067c12e73b9a27a885848c1a8c0b9de18a2cd676450f8f71cdf763e4d45c8e62",
+   "where": "object"
+  },
+  "Resume_77.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793543227631720000,
+   "sha256": "d91cc9d16d0bf312b1981123e90959992329b531e3e904656f9a443f3f5f93c3",
+   "where": "object"
+  },
+  "Resume_78.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793543826301744000,
+   "sha256": "aee1e7393ea559c1fcbdce2d63d39638b8644b55b894fd81db477ea81782dc93",
+   "where": "object"
+  },
+  "Resume_79.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793544421156797000,
+   "sha256": "80dd521ea38b50a2c475ec02595ca0587d9591a05256cda4cf4a4b9db6233dda",
+   "where": "object"
+  },
+  "Resume_8.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793498277332701000,
+   "sha256": "3437ff630d66829ce24d19b9ad9e74482907f3f2633a4d975690e3a0d97d3020",
+   "where": "object"
+  },
+  "Resume_80.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793545018026224000,
+   "sha256": "795da486cb622314bc8110acfe944980bfee1178cc41b11f1f44268d679ef768",
+   "where": "object"
+  },
+  "Resume_81.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793545607411377000,
+   "sha256": "f6d1d8c8b60ddae5d12d190505e809f8d17a3c611cb473ea9a957d417cb21ee8",
+   "where": "object"
+  },
+  "Resume_82.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793546198565015000,
+   "sha256": "497f4dc3e9d596e827583a9124ec7d32d692e7c9771f985c37aa5faf394408bf",
+   "where": "object"
+  },
+  "Resume_83.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793546801719059000,
+   "sha256": "4ed34505cafe7a57b4949ad68a12bacf8d17c016d48478e23451c307a7cc3c91",
+   "where": "object"
+  },
+  "Resume_9.h5": {
+   "kind": "file",
+   "size": 4842725416,
+   "mtime_ns": 1793498855726333000,
+   "sha256": "b02aad3dbf4980dc1bdfc0fa2e4d6e7fafad7bc9a8eaa8c91e677a21525dde9a",
+   "where": "object"
+  },
+  "case.json": {
+   "kind": "file",
+   "size": 7268,
+   "mtime_ns": 1793486830055703000,
+   "sha256": "0c204a9c24f33fa0d66facfc286344cdab0ca22c59cbeaca1bb07ef7ae06d4ed",
+   "where": "small.tar"
+  },
+  "case_label.txt": {
+   "kind": "file",
+   "size": 96,
+   "mtime_ns": 1793486830642427265,
+   "sha256": "a3eaeca1283bcee52fe94999f41815ff8f8af6455279c305476160aa4043f398",
+   "where": "small.tar"
+  },
+  "cellgrid.dat": {
+   "kind": "file",
+   "size": 56385,
+   "mtime_ns": 1793486837040786003,
+   "sha256": "e2ffa7335a5fd6c167629347b6e22a17a4e6ff3cda477f0f7378cd80ce308cdf",
+   "where": "small.tar"
+  },
+  "dpdx_history.dat": {
+   "kind": "file",
+   "size": 398769,
+   "mtime_ns": 1793546833865495813,
+   "sha256": "0a60ac3408895b5b62b6f56ade8e899ba221541a6213e47391eb594ffcdf015a",
+   "where": "small.tar"
+  },
+  "dthistory.dat": {
+   "kind": "file",
+   "size": 164150,
+   "mtime_ns": 1793546817718594006,
+   "sha256": "3ed15fc42a6c789f910ebfdb9a7ff7bc38f4ccbeea9a0cb5a3b8bae0c56c6125",
+   "where": "small.tar"
+  },
+  "ecco_profiles.csv": {
+   "kind": "file",
+   "size": 77886176,
+   "mtime_ns": 1793546833880244474,
+   "sha256": "471422ea7ac763a0ac7a56a3607789a2edcd9dba1af6895e5a0532fa1bc0221c",
+   "where": "small.tar"
+  },
+  "grid_info.dat": {
+   "kind": "file",
+   "size": 85546,
+   "mtime_ns": 1793486837120276052,
+   "sha256": "7aa2a67287e3d7a43fa7427fa8def36d82daa519a48582bbdda54586c483ec06",
+   "where": "small.tar"
+  },
+  "invgrid_info.dat": {
+   "kind": "file",
+   "size": 82907,
+   "mtime_ns": 1793486837039303520,
+   "sha256": "2fd52aeab768b030eb91426a72ddc6bb71f6c28fd62b7045fd6bc177322a246b",
+   "where": "small.tar"
+  },
+  "job_21795500.sh": {
+   "kind": "file",
+   "size": 2190,
+   "mtime_ns": 1793486830635157783,
+   "sha256": "6942d4e76a77ecd3901c24804d746b78e4fb2859fe8b7d90db2daca72b13987e",
+   "where": "small.tar"
+  },
+  "mobile.dat": {
+   "kind": "file",
+   "size": 525345,
+   "mtime_ns": 1793546817710430600,
+   "sha256": "475f07fda77464059ed05fb1437efbfe08c5395efe9159f45af4d14e955e43bb",
+   "where": "small.tar"
+  },
+  "outofbounds_stat0.dat": {
+   "kind": "file",
+   "size": 1677649,
+   "mtime_ns": 1793546826798797230,
+   "sha256": "3c29f8b274a834654f7312282ba7b63db25e53c1e7c53e10616da4a2fe09f8ca",
+   "where": "small.tar"
+  },
+  "outofbounds_stat1.dat": {
+   "kind": "file",
+   "size": 1638639,
+   "mtime_ns": 1793546826844981002,
+   "sha256": "5b0dc4fb201fd45eea90667452e7248e3abf38f6c14b032c365180f63d9e1d3d",
+   "where": "small.tar"
+  },
+  "outofbounds_stat2.dat": {
+   "kind": "file",
+   "size": 1638639,
+   "mtime_ns": 1793546826891714238,
+   "sha256": "5b0dc4fb201fd45eea90667452e7248e3abf38f6c14b032c365180f63d9e1d3d",
+   "where": "small.tar"
+  },
+  "p_fixed.inp": {
+   "kind": "file",
+   "size": 2,
+   "mtime_ns": 1793486830052855894,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "where": "small.tar"
+  },
+  "p_mobile.inp": {
+   "kind": "file",
+   "size": 20,
+   "mtime_ns": 1793486830051894784,
+   "sha256": "320fa5473f66dcfd5cb471c4190fce090c85da7667176110b3fd8e53ea0ed1b5",
+   "where": "small.tar"
+  },
+  "parties": {
+   "kind": "file",
+   "size": 1149024,
+   "mtime_ns": 1793486830630693945,
+   "sha256": "ea6dd0980620d7686e44375c4df00f29d5ca960d5eaed51236ee0c523b2e5e6b",
+   "where": "small.tar"
+  },
+  "parties.inp": {
+   "kind": "file",
+   "size": 2966,
+   "mtime_ns": 1793486830050759766,
+   "sha256": "152ed4616d60c89bd2339fcd69bef8dfd898a152f2b7387ab73ffb241795189c",
+   "where": "small.tar"
+  },
+  "plan.json": {
+   "kind": "file",
+   "size": 851,
+   "mtime_ns": 1793486830057881189,
+   "sha256": "d555862ff3dee455ef7758c9f48982c6ad2e2a6ec9b33eba658849bca2f51ba9",
+   "where": "small.tar"
+  },
+  "proc_info.dat": {
+   "kind": "file",
+   "size": 90930,
+   "mtime_ns": 1793486837034472451,
+   "sha256": "2c3d2e5059165fb1db17c1516014aaf37a045868fc1a4a5cc7a177d3466878db",
+   "where": "small.tar"
+  },
+  "run.log": {
+   "kind": "file",
+   "size": 9229442,
+   "mtime_ns": 1793546835329981791,
+   "sha256": "577be10def652ec30657693d8bcc7491eb8544102f8524f93481888578068523",
+   "where": "small.tar"
+  },
+  "run.sha256": {
+   "kind": "file",
+   "size": 622,
+   "mtime_ns": 1793486830648936496,
+   "sha256": "477bc33814b320ffd67f85927de5cc38acd7bb55b4d33fb5a1c67805244d2452",
+   "where": "small.tar"
+  },
+  "slurm_start.txt": {
+   "kind": "file",
+   "size": 1896,
+   "mtime_ns": 1793486832200371042,
+   "sha256": "6d995c7419c45dee47702cc8c29f25decb8bd5445951f740d62fd8bd9dda8955",
+   "where": "small.tar"
+  },
+  "stop.inp": {
+   "kind": "file",
+   "size": 2,
+   "mtime_ns": 1793486830053703651,
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "where": "small.tar"
+  },
+  "timesteps.dat": {
+   "kind": "file",
+   "size": 756,
+   "mtime_ns": 1793546803601632709,
+   "sha256": "1c59e9d71027be06a5b8472609ac5c4372d020c071f272879839625667fb1f5e",
+   "where": "small.tar"
+  },
+  "Resume.h5": {
+   "kind": "link",
+   "size": 12,
+   "mtime_ns": 1793546801729839000,
+   "target": "Resume_83.h5",
+   "where": "small.tar"
+  }
+ }
+}

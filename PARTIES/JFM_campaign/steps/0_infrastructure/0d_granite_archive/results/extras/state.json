@@ -1,0 +1,36 @@
+{
+ "build_jfm_v6": {
+  "src": "/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign/builds/build_jfm_v6",
+  "dst": "/nsf/access/bkhy/mjalabert/JFM_campaign/builds/build_jfm_v6",
+  "files": 7,
+  "entries": 7,
+  "bytes": 1876571,
+  "tar_sha256": "78cbdd943c0b601efbc387ebcf085c175156d35bd222e36c1f28e4aaac125501",
+  "sha": {
+   "build_jfm_v6.tar": "78cbdd943c0b601efbc387ebcf085c175156d35bd222e36c1f28e4aaac125501",
+   "MANIFEST.json": "5bf656a095700f3a042dcb4d90269a7d41f37c00d600b67c8a7afcd0eb6cf421",
+   "SHA256SUMS": "037efdfb5c3bb95984e9a54b31e866e9ba83239f97901e899103e16435dd0376"
+  },
+  "task": "d09136ee-f339-11f1-845c-0affc602d875",
+  "recall_task": "d6d8f74a-f339-11f1-be1d-02ffe3faed53",
+  "recall_members": 7,
+  "verified_utc": "2026-12-08T19:02:04Z"
+ },
+ "p1b_archive_control": {
+  "src": "/anvil/projects/x-phy250167/NASA-JPL/ECCO_StageB3/P1_Attempts/P1b_shelf/archive_control",
+  "dst": "/nsf/access/bkhy/mjalabert/JFM_campaign/steps/0_infrastructure/0b_reduction/raw/p1b_archive_control",
+  "files": 78,
+  "entries": 86,
+  "bytes": 5396580,
+  "tar_sha256": "60d9f89c71643c25c50d1cc23f1984c9d81ecb3361feae7ff348477f45dfe522",
+  "sha": {
+   "p1b_archive_control.tar": "60d9f89c71643c25c50d1cc23f1984c9d81ecb3361feae7ff348477f45dfe522",
+   "MANIFEST.json": "5048e9b7bdc0016ba593ae5311675468467da39df7454bb773022856927ea8ea",
+   "SHA256SUMS": "d803772d6256132448533db1efa673885ac029306f86c11de6f129cb603893ff"
+  },
+  "task": "d09136ee-f339-11f1-845c-0affc602d875",
+  "recall_task": "d6d8f74a-f339-11f1-be1d-02ffe3faed53",
+  "recall_members": 86,
+  "verified_utc": "2026-12-08T19:02:04Z"
+ }
+}

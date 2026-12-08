@@ -3,8 +3,7 @@
 **Plan:** `JFM_campaign/PLAN.md` §7 (step 0), §6.6–6.8 (storage, Granite).
 **Inputs:** 0b (the raw cut pair on project, its reduced products, the
 registry rows); the P1b `archive_control/SHA256SUMS` (2026-11-29, one sha256
-for every raw file). **State:** P1, plan written 2026-12-08; waiting for
-approval.
+for every raw file). **State:** P8, accepted 2026-12-08; details in State at the end.
 
 ## Goal
 
@@ -154,3 +153,28 @@ archived before it is 14 days old (PLAN §7, 0d), so by about **2026-12-21**.
 - 2026-12-08: Granite set-up §6.8 steps 1–5 done (CLI login and consents
   checked with `globus ls` on both collections). Plan written; **waiting for
   approval** (the hybrid layout, C1–C7).
+- 2026-12-08: **approved** (hybrid layout); plan committed (d1eb8ea0).
+  Probes on Granite (`…/0d_granite_archive/probe/`): SHA256 is supported; a
+  wrong `--external-checksum` fails the task at once
+  (`EXTERNAL_CHECKSUM_MISMATCH`); with **any `--sync-level`** Granite records
+  **SHA1** instead of SHA256, so the tool sends without one (and a resend
+  uses `submit --again`, not a sync).
+- 2026-12-08: strips `R0_n24_ctrl`, `R0_n32_ctrl` archived and recalled
+  (small.tar 42/42 members + SHA256SUMS bit-identical), **ARCHIVED_OK**.
+  Their first tasks (4ec9caa7…, 4fc322d0…) recorded SHA1 and were resent
+  (817b7c37…, 82562f63…).
+- 2026-12-08 18:20Z: `R0_n24` task `1128c882-f334-11f1-a4d5-0affc602d875`,
+  `R0_n32` task `1218ed6a-f334-11f1-b6f1-0effc68fde15` submitted (171 objects
+  each). Next: `jfm_archive.py verify R0_n24 --recall Resume_41.h5 small.tar`,
+  `verify R0_n32 --recall Data_83.h5 small.tar`, then REPORT. Tool state:
+  scratch `…/0d_granite_archive/work/archive/<case>_<jobid>/state.json`.
+- 2026-12-08 18:44Z: both tasks SUCCEEDED (693 / 926 MB/s; 1 transient
+  CONNECT_FAILED each, retried). Layer 2 PASS (342/342 SHA256). Recall:
+  `R0_n24` Resume_41, Data_18, small.tar; `R0_n32` Data_83, Data_11,
+  small.tar: all bit-identical. **ARCHIVED_OK ×4**; registry rows
+  `archived`; recall copies deleted. REPORT written → **user review**
+  (decisions §8: project raw deletion, build + archive_control, probes).
+- 2026-12-08: user decisions: keep the raw pair on project; archive the
+  build + P1b archive_control (done, recall OK); delete the probes +
+  test.txt (done). REPORT §8 updated → waiting for acceptance, then commit.
+- 2026-12-08: **accepted** by the user; committed and pushed.

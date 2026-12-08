@@ -1,0 +1,3 @@
+/nsf/access/bkhy/mjalabert/JFM_campaign/steps/0_infrastructure/0b_reduction/raw/R0_n24_21795499/Resume_41.h5 /anvil/scratch/x-mjalabert/JFM_campaign/steps/0_infrastructure/0d_granite_archive/work/archive/R0_n24_21795499/recall/Resume_41.h5
+/nsf/access/bkhy/mjalabert/JFM_campaign/steps/0_infrastructure/0b_reduction/raw/R0_n24_21795499/Data_18.h5 /anvil/scratch/x-mjalabert/JFM_campaign/steps/0_infrastructure/0d_granite_archive/work/archive/R0_n24_21795499/recall/Data_18.h5
+/nsf/access/bkhy/mjalabert/JFM_campaign/steps/0_infrastructure/0b_reduction/raw/R0_n24_21795499/small.tar /anvil/scratch/x-mjalabert/JFM_campaign/steps/0_infrastructure/0d_granite_archive/work/archive/R0_n24_21795499/recall/small.tar

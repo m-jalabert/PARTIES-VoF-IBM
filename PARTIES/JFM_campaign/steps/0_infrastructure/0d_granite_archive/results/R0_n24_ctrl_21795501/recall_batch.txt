@@ -1,0 +1,2 @@
+/nsf/access/bkhy/mjalabert/JFM_campaign/steps/0_infrastructure/0b_reduction/raw/R0_n24_ctrl_21795501/small.tar /anvil/scratch/x-mjalabert/JFM_campaign/steps/0_infrastructure/0d_granite_archive/work/archive/R0_n24_ctrl_21795501/recall/small.tar
+/nsf/access/bkhy/mjalabert/JFM_campaign/steps/0_infrastructure/0b_reduction/raw/R0_n24_ctrl_21795501/SHA256SUMS /anvil/scratch/x-mjalabert/JFM_campaign/steps/0_infrastructure/0d_granite_archive/work/archive/R0_n24_ctrl_21795501/recall/SHA256SUMS

@@ -1,0 +1,608 @@
+{
+ "name": "p1b_archive_control",
+ "source": "/anvil/projects/x-phy250167/NASA-JPL/ECCO_StageB3/P1_Attempts/P1b_shelf/archive_control",
+ "granite": "a6444820-30dd-4cf0-bb6b-4b2acc0bf62d:/nsf/access/bkhy/mjalabert/JFM_campaign/steps/0_infrastructure/0b_reduction/raw/p1b_archive_control",
+ "created_utc": "2026-12-08T19:01:45Z",
+ "tool": "steps/0_infrastructure/0d_granite_archive/scripts/archive_extras.py",
+ "tar": {
+  "file": "p1b_archive_control.tar",
+  "sha256": "60d9f89c71643c25c50d1cc23f1984c9d81ecb3361feae7ff348477f45dfe522",
+  "size": 5560320
+ },
+ "entries": {
+  "reproduction_check": {
+   "kind": "dir",
+   "size": 4096,
+   "mtime_ns": 1795988529748044000,
+   "ino": 4258532198
+  },
+  "before_path_update": {
+   "kind": "dir",
+   "size": 4096,
+   "mtime_ns": 1795988517579398000,
+   "ino": 4258523976
+  },
+  "__pycache__": {
+   "kind": "dir",
+   "size": 4096,
+   "mtime_ns": 1795983235389392000,
+   "ino": 4376116388
+  },
+  "rsync_submit_cut_pair_20261030.log": {
+   "kind": "file",
+   "size": 3056,
+   "mtime_ns": 1795987443555031425,
+   "ino": 4377894873,
+   "sha256": "619a49919c878440dabc6ecb4a9cd9e810921a4fb14d6dbc406370cc638b05ea"
+  },
+  "slurm_22472249.err": {
+   "kind": "file",
+   "size": 0,
+   "mtime_ns": 1795987439586937000,
+   "ino": 3981889037,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "rsync_run_cut32_21795500.log": {
+   "kind": "file",
+   "size": 197309,
+   "mtime_ns": 1795987443511154246,
+   "ino": 4376116395,
+   "sha256": "4b774243b50c1f5d9eb3fe81cbb9018bea7d24f5a4ca27626f2bb1079bbe50e8"
+  },
+  "transfer_then_release.sh": {
+   "kind": "file",
+   "size": 262,
+   "mtime_ns": 1795983235326430864,
+   "ino": 4376116387,
+   "sha256": "6814711cbb0afbb6c0c565e4ef2390b7a616deb94c75e5a84aa9fd914cfa217b"
+  },
+  "rsync_run_strip24c_21795501.log": {
+   "kind": "file",
+   "size": 4114,
+   "mtime_ns": 1795987443530113456,
+   "ino": 4377820841,
+   "sha256": "d7b87972dff21d51399e142eefdd70b4bf7783fc2bf655a77082ac0011d35bfb"
+  },
+  "reproduction_check.log": {
+   "kind": "file",
+   "size": 3706,
+   "mtime_ns": 1795988529748572740,
+   "ino": 4258532199,
+   "sha256": "9d34d85547e9933f8a8198d9f54ef0b7c67db13189c84c9fee163361daa42a6e"
+  },
+  "ancillary_manifest.json": {
+   "kind": "file",
+   "size": 152763,
+   "mtime_ns": 1795988536794067000,
+   "ino": 4258548646,
+   "sha256": "c5ec1633680ad695d3c5f711a086384586005f9f3e91e70ca19388d6466ed922"
+  },
+  "archive_runs.sbatch": {
+   "kind": "file",
+   "size": 622,
+   "mtime_ns": 1795982973987315586,
+   "ino": 4375861457,
+   "sha256": "3b2e21cc92f93eaafd3dde8e2737c3293c0f072b8a195b6e2e217183151ff517"
+  },
+  "rsync_run_strip32c_21795502.log": {
+   "kind": "file",
+   "size": 4168,
+   "mtime_ns": 1795987443540212083,
+   "ino": 4377829077,
+   "sha256": "32121e35117288075266f814da098f803add062ee9a91ea20a25f620861ef3fa"
+  },
+  "source_inventory.json": {
+   "kind": "file",
+   "size": 114133,
+   "mtime_ns": 1795987443311861000,
+   "ino": 3981889039,
+   "sha256": "24901095c130ddaa3554b6d9a73089f7943be1d18752a137df113d49975faee9"
+  },
+  "verified_manifest.json": {
+   "kind": "file",
+   "size": 216269,
+   "mtime_ns": 1795988492451309000,
+   "ino": 1813428830,
+   "sha256": "8cd7e776d959bcf3dd32c9d368ab4060f101ed07523a82be2d65f905fd4de85d"
+  },
+  "transfer.pid": {
+   "kind": "file",
+   "size": 7,
+   "mtime_ns": 1795983250346205924,
+   "ino": 4376116391,
+   "sha256": "feab9294a0cd51e4ec7bda11f87094271daf60027a9721f6418d911a11cfe781"
+  },
+  "rsync_build_v6.log": {
+   "kind": "file",
+   "size": 17540,
+   "mtime_ns": 1795987443655624749,
+   "ino": 4377845505,
+   "sha256": "3198722aba628bfe48d794591e951e2e660804a6102f0d424fb6faa15ef52f60"
+  },
+  "verification.jsonl": {
+   "kind": "file",
+   "size": 176030,
+   "mtime_ns": 1795988492304450941,
+   "ino": 3981889041,
+   "sha256": "ca3168e297b7d3fb84818d13542723341edcca0a5ef5915f4c4381b107614d17"
+  },
+  "finalize_archive.py": {
+   "kind": "file",
+   "size": 9426,
+   "mtime_ns": 1795982959760894000,
+   "ino": 4376025920,
+   "sha256": "490a793923a20924c30a56388e003a7deaeb1e6357c0333a1376dd800c6aa296"
+  },
+  "archive_complete.json": {
+   "kind": "file",
+   "size": 355,
+   "mtime_ns": 1795988536797797156,
+   "ino": 4258548649,
+   "sha256": "c6240653d966d7c7805731601842f9266d70226446418e53aeaccce5e13e1a21"
+  },
+  "rsync_run_cut24_21795499.log": {
+   "kind": "file",
+   "size": 121618,
+   "mtime_ns": 1795987443502323430,
+   "ino": 4376116394,
+   "sha256": "e8242b83004dd23885442d0f041a6b232fa0f9fc4a218bcdd49ad8d48736e24b"
+  },
+  "archive_runs.py": {
+   "kind": "file",
+   "size": 5970,
+   "mtime_ns": 1795983235325534000,
+   "ino": 4375861456,
+   "sha256": "6b393bb53aa63e68a32abb9b4b2dad5447f21c6bdcc2ab40b253ea94e1e27cf0"
+  },
+  "slurm_22472249.out": {
+   "kind": "file",
+   "size": 216392,
+   "mtime_ns": 1795988536798203272,
+   "ino": 3981889034,
+   "sha256": "d0391ac09a8a9f8442d314d0b39db45752d5bf2dc868333fff8fc2a070203a4f"
+  },
+  "SHA256SUMS": {
+   "kind": "file",
+   "size": 84161,
+   "mtime_ns": 1795988517434449000,
+   "ino": 4258523973,
+   "sha256": "4e964e6ba5bd140064de5288747c388742496efdbb0b8fb1821d81732cc2fa90"
+  },
+  "transfer.log": {
+   "kind": "file",
+   "size": 4053,
+   "mtime_ns": 1795987059126482807,
+   "ino": 4376116390,
+   "sha256": "eb0b0b403b224f06e14ffa54b538cac78b5ca8d9e001ddcfd40e7e5bf7190af5"
+  },
+  "status.json": {
+   "kind": "file",
+   "size": 722,
+   "mtime_ns": 1795988517435226425,
+   "ino": 4258523975,
+   "sha256": "83e567f8e1ef4ab764759f8191c234de9842bac1951ec99e67391ab766ad83ce"
+  },
+  "reproduction_check/publication_settling_24.csv": {
+   "kind": "file",
+   "size": 126863,
+   "mtime_ns": 1795988526921654000,
+   "ino": 4258540436,
+   "sha256": "c9a8f286bb3b33921316a329a6d1a284e13d03047db35b95371cf2ca9acd8c63"
+  },
+  "reproduction_check/publication_penetration_6d.csv": {
+   "kind": "file",
+   "size": 90040,
+   "mtime_ns": 1795988521346318000,
+   "ino": 4258532211,
+   "sha256": "f5e6aedd8c88320d10f60fa4f744b72e0134aa40a6876049bebac6bdcc369e3a"
+  },
+  "reproduction_check/publication_flux_vtracer_4d_24.csv": {
+   "kind": "file",
+   "size": 27200,
+   "mtime_ns": 1795988523242500000,
+   "ino": 4258532223,
+   "sha256": "e99a5d8520572f169acdb159f1f9ab2b20aa8123ed6e680612ff296385919679"
+  },
+  "reproduction_check/Publication_02_meltwater_transport.pdf": {
+   "kind": "file",
+   "size": 26156,
+   "mtime_ns": 1795988523199101000,
+   "ino": 4258532218,
+   "sha256": "fbfb52037259fb9aa6beab1ad301b3fe05e4e2640c450f4598c9f61a2f54cd13"
+  },
+  "reproduction_check/Publication_05_settling_and_dissipation.png": {
+   "kind": "file",
+   "size": 343730,
+   "mtime_ns": 1795988527766865000,
+   "ino": 4258540442,
+   "sha256": "8938cbe2519d2e138821319db658edeade731da054700c2ba56346ebec090d8e"
+  },
+  "reproduction_check/publication_flux_vS_4d_32.csv": {
+   "kind": "file",
+   "size": 35668,
+   "mtime_ns": 1795988523233462000,
+   "ino": 4258532222,
+   "sha256": "37cd6652c2aae1036fc71a0284c8c1e03e658ff79a22a61b46c7c2aca56c7916"
+  },
+  "reproduction_check/Publication_01_ice_melting.png": {
+   "kind": "file",
+   "size": 464380,
+   "mtime_ns": 1795988520309110000,
+   "ino": 4258532206,
+   "sha256": "e14ac2cae83ee70b07330dcb7167bca2d87fc9171a7d882b40833d437e985787"
+  },
+  "reproduction_check/publication_flux_vtracer_4d_32.csv": {
+   "kind": "file",
+   "size": 36280,
+   "mtime_ns": 1795988523262685000,
+   "ino": 4258540416,
+   "sha256": "b55cc99cfdac3eacb4f6ce2484005db33b7b6221e4e561ab070d5fef7ec03089"
+  },
+  "reproduction_check/publication_flux_vS_4d_24.csv": {
+   "kind": "file",
+   "size": 26791,
+   "mtime_ns": 1795988523228793000,
+   "ino": 4258532221,
+   "sha256": "dc46b160678042b83ad4f62acc3efe465f7811aa8c5cd64238b5fa6291813c62"
+  },
+  "reproduction_check/Publication_01_ice_melting.pdf": {
+   "kind": "file",
+   "size": 23435,
+   "mtime_ns": 1795988521302761000,
+   "ino": 4258532207,
+   "sha256": "1ffd70e4560ad95d5e46cf012670d87571705a1e88a179ea0d1b7929e5f588fc"
+  },
+  "reproduction_check/Publication_06_conservation_and_resolution.pdf": {
+   "kind": "file",
+   "size": 22260,
+   "mtime_ns": 1795988529583766000,
+   "ino": 4258548640,
+   "sha256": "c8e79200fbac45ad37a2c10ab5657b67c37a0a115d9def1a82001b8b4db4fefe"
+  },
+  "reproduction_check/publication_salt_budget_24.csv": {
+   "kind": "file",
+   "size": 13210,
+   "mtime_ns": 1795988528497579000,
+   "ino": 4258540445,
+   "sha256": "a200e62417258f6ccb4909faf9738c82ec9f564b5c0b810f1febec6af86e167a"
+  },
+  "reproduction_check/publication_manifest.json": {
+   "kind": "file",
+   "size": 24648,
+   "mtime_ns": 1795988529748318000,
+   "ino": 4258548645,
+   "sha256": "a3709e19ce42c45473f0e2e46e437e6ed12e8492051eca5f66872b536fc49cb8"
+  },
+  "reproduction_check/publication_flux_vtracer_12d_32.csv": {
+   "kind": "file",
+   "size": 36054,
+   "mtime_ns": 1795988523317165000,
+   "ino": 4258540426,
+   "sha256": "a4789123ad9e6a7c7236ecf0bea40a93f9498794b1a5e10a4e6547e6d2716ba3"
+  },
+  "reproduction_check/publication_flux_vS_12d_32.csv": {
+   "kind": "file",
+   "size": 35677,
+   "mtime_ns": 1795988523303451000,
+   "ino": 4258540423,
+   "sha256": "b14186f0de4a340059816903155b3b02b4faeff9c5e317be502f765635322f7a"
+  },
+  "reproduction_check/publication_penetration_4d.csv": {
+   "kind": "file",
+   "size": 90040,
+   "mtime_ns": 1795988521340676000,
+   "ino": 4258532209,
+   "sha256": "c8c718fc4c5d38c69ebc2b0ab22786cc7e0b575a00d845d015e345735377bed9"
+  },
+  "reproduction_check/publication_salt_budget_32.csv": {
+   "kind": "file",
+   "size": 25986,
+   "mtime_ns": 1795988528499788000,
+   "ino": 4258540446,
+   "sha256": "d4c2eb3b03f6d638c4b55c40d584e7432877acba34b88da409d629b8f6825c89"
+  },
+  "reproduction_check/Publication_02_meltwater_transport.png": {
+   "kind": "file",
+   "size": 371329,
+   "mtime_ns": 1795988522326354000,
+   "ino": 4258532217,
+   "sha256": "fa853ec6b63e95a5110396e00b44b75c5c397896210466101726887d5c75dc85"
+  },
+  "reproduction_check/publication_captions_and_methods.txt": {
+   "kind": "file",
+   "size": 4765,
+   "mtime_ns": 1795988529585114000,
+   "ino": 4258548641,
+   "sha256": "3170fc74b0d02aabec7d1711472bc9583ae01655652f8325d0f0920d1bad0ad4"
+  },
+  "reproduction_check/publication_flux_vS_12d_24.csv": {
+   "kind": "file",
+   "size": 26781,
+   "mtime_ns": 1795988523298653000,
+   "ino": 4258540422,
+   "sha256": "24fd2c58a5f09cdb18cdab8344a7ad08343ed4c44c1c4be7b1c6a8f0be8bb3a1"
+  },
+  "reproduction_check/publication_final_tracer_profile_24.csv": {
+   "kind": "file",
+   "size": 26617,
+   "mtime_ns": 1795988521363681000,
+   "ino": 4258532215,
+   "sha256": "2bbdaad553ec5cb98780ff35d0953255438d3b20b78b8dc6377cefd65b20d41c"
+  },
+  "reproduction_check/Publication_04_stratification.png": {
+   "kind": "file",
+   "size": 418472,
+   "mtime_ns": 1795988526126027000,
+   "ino": 4258540434,
+   "sha256": "078e16cbb812a1fc192aee3354e6283451a373d2ee6d2a6ba17095141547bd5b"
+  },
+  "reproduction_check/publication_penetration_12d.csv": {
+   "kind": "file",
+   "size": 90040,
+   "mtime_ns": 1795988521358163000,
+   "ino": 4258532214,
+   "sha256": "b2d05c2e48f057e0f49fff03e56032aea6e12b3e81b0286556d234730c356363"
+  },
+  "reproduction_check/Publication_05_settling_and_dissipation.pdf": {
+   "kind": "file",
+   "size": 27762,
+   "mtime_ns": 1795988528484667000,
+   "ino": 4258540444,
+   "sha256": "207baa110129c0c7bc7000db192c94d41d0dddb3e764c928f5895be9cadcd3ab"
+  },
+  "reproduction_check/publication_dissipation_32.csv": {
+   "kind": "file",
+   "size": 33780,
+   "mtime_ns": 1795988526935463000,
+   "ino": 4258540441,
+   "sha256": "83729b506309dd89c40e0d5dae95bdbd4ecdb5e0871b010f66e6171ce06cafcf"
+  },
+  "reproduction_check/publication_results.txt": {
+   "kind": "file",
+   "size": 2647,
+   "mtime_ns": 1795988529585678615,
+   "ino": 4258548643,
+   "sha256": "1da7bbd3c233cc179afb0ca02148713255e894be7ff5f2c36b945aa535d85c55"
+  },
+  "reproduction_check/publication_melt_rate_24.csv": {
+   "kind": "file",
+   "size": 786,
+   "mtime_ns": 1795988519249044965,
+   "ino": 4258532202,
+   "sha256": "075ca724deb1230d3c077af5072be33e6791ed138939e46daea7ed02a75041df"
+  },
+  "reproduction_check/publication_final_tracer_profile_32.csv": {
+   "kind": "file",
+   "size": 35481,
+   "mtime_ns": 1795988521366021000,
+   "ino": 4258532216,
+   "sha256": "3fe947512052768962ee098801a1415e0ea189a0750c4f822ef9aaf4c6c000cc"
+  },
+  "reproduction_check/publication_flux_vtracer_12d_24.csv": {
+   "kind": "file",
+   "size": 27056,
+   "mtime_ns": 1795988523312352000,
+   "ino": 4258540424,
+   "sha256": "81550ca397534c1ee925943640358b9bdfbbc53e611579346b2c9f7336619edd"
+  },
+  "reproduction_check/Publication_03_advective_mixing_fluxes.png": {
+   "kind": "file",
+   "size": 342670,
+   "mtime_ns": 1795988524257383000,
+   "ino": 4258540427,
+   "sha256": "b68f6a69078b21063fbef745ebd2a383c0994fa552a794d6ae73905a0af3412b"
+  },
+  "reproduction_check/publication_settling_32.csv": {
+   "kind": "file",
+   "size": 251363,
+   "mtime_ns": 1795988526933584000,
+   "ino": 4258540439,
+   "sha256": "93af9ef14b03af143164d490d7e3b70d67b1876f3f6422b2ddefd0aa193d5453"
+  },
+  "reproduction_check/publication_final_mean_T_32.csv": {
+   "kind": "file",
+   "size": 31946,
+   "mtime_ns": 1795988525125070000,
+   "ino": 4258540433,
+   "sha256": "28c0e256f209f4f885ec5182b35500ee5982031069f9de69ea4c0bfcc7cb9960"
+  },
+  "reproduction_check/publication_penetration_8d.csv": {
+   "kind": "file",
+   "size": 90040,
+   "mtime_ns": 1795988521352347000,
+   "ino": 4258532212,
+   "sha256": "048a60d4310b0dd3b16d2763c7f819b0cc27e50707af69685917f88971424dfd"
+  },
+  "reproduction_check/publication_flux_vS_8d_24.csv": {
+   "kind": "file",
+   "size": 26776,
+   "mtime_ns": 1795988523271502000,
+   "ino": 4258540417,
+   "sha256": "a0d6ccdfd56cfed2e280fbc24bfc9bcdeb80a230feebefa44ed6e090c5ebadb3"
+  },
+  "reproduction_check/Publication_06_conservation_and_resolution.png": {
+   "kind": "file",
+   "size": 253355,
+   "mtime_ns": 1795988529078583000,
+   "ino": 4258540447,
+   "sha256": "d6a090d63f628b6c25b7d3afda378903bf4d34293e2f02faa35c8fb86cce4bcd"
+  },
+  "reproduction_check/publication_dissipation_24.csv": {
+   "kind": "file",
+   "size": 17180,
+   "mtime_ns": 1795988526923000000,
+   "ino": 4258540438,
+   "sha256": "066ab5081ef836e9527df9298d5d22fd649208b187aa56f483aa5ddb1828db88"
+  },
+  "reproduction_check/Publication_03_advective_mixing_fluxes.pdf": {
+   "kind": "file",
+   "size": 30494,
+   "mtime_ns": 1795988525063352000,
+   "ino": 4258540428,
+   "sha256": "76b1245a507fef648507787caf65deed01c477eb363b088ea943ec25e053424c"
+  },
+  "reproduction_check/Publication_04_stratification.pdf": {
+   "kind": "file",
+   "size": 25326,
+   "mtime_ns": 1795988526895923000,
+   "ino": 4258540435,
+   "sha256": "573d3ac81d4acf9736265aec66048462ba7d951445b2907f74d58c077bbcf7be"
+  },
+  "reproduction_check/publication_summary.json": {
+   "kind": "file",
+   "size": 3418,
+   "mtime_ns": 1795988529586304034,
+   "ino": 4258548644,
+   "sha256": "0444a07b79f5da5b87fba68993e23ceed5882db6ba9b0b827bd8ec9717b04ad3"
+  },
+  "reproduction_check/publication_melt_rate_32.csv": {
+   "kind": "file",
+   "size": 786,
+   "mtime_ns": 1795988519253277779,
+   "ino": 4258532205,
+   "sha256": "3f6a3449db9ede974a9b306bae53ac034d5a616d4b936c8f19652226261cc96e"
+  },
+  "reproduction_check/publication_melting_32.csv": {
+   "kind": "file",
+   "size": 42200,
+   "mtime_ns": 1795988519252573000,
+   "ino": 4258532204,
+   "sha256": "727fa7be487fb165a28678c62190f9a9e869d2717ff2ff83bbda8ee72daa9f32"
+  },
+  "reproduction_check/publication_final_mean_S_32.csv": {
+   "kind": "file",
+   "size": 32008,
+   "mtime_ns": 1795988525102532000,
+   "ino": 4258540431,
+   "sha256": "e2130e4728a9ea6c5f1ceb381929e25aad49f76e8b2e85fa78982c4f008f023f"
+  },
+  "reproduction_check/publication_penetration_2d.csv": {
+   "kind": "file",
+   "size": 90156,
+   "mtime_ns": 1795988521335033000,
+   "ino": 4258532208,
+   "sha256": "65fd1e44a93e3348c402ec73d789b21f7ba3bc1ae370429924b0c835ec677538"
+  },
+  "reproduction_check/publication_final_mean_S_24.csv": {
+   "kind": "file",
+   "size": 24077,
+   "mtime_ns": 1795988525095864000,
+   "ino": 4258540429,
+   "sha256": "46d79e563ee6a1e682ae118443e8f157c4f549874c45f8335bcc5c5ab6c33034"
+  },
+  "reproduction_check/publication_flux_vtracer_8d_24.csv": {
+   "kind": "file",
+   "size": 27173,
+   "mtime_ns": 1795988523285500000,
+   "ino": 4258540419,
+   "sha256": "f9c07ae0f115d7e386ee678ac68863c78bf321620682a91c4ff81db659e20c44"
+  },
+  "reproduction_check/publication_flux_vtracer_8d_32.csv": {
+   "kind": "file",
+   "size": 36254,
+   "mtime_ns": 1795988523290130000,
+   "ino": 4258540421,
+   "sha256": "60e95ed7be940b08de80694c876ac10a8fbc9a5f8f8efb65db4c71c7a8415ff2"
+  },
+  "reproduction_check/publication_flux_vS_8d_32.csv": {
+   "kind": "file",
+   "size": 35681,
+   "mtime_ns": 1795988523276751000,
+   "ino": 4258540418,
+   "sha256": "3c433ffa4c3dcba993d29b30370dbe843a27ef9bac7a8943d3096238ec598c09"
+  },
+  "reproduction_check/publication_melting_24.csv": {
+   "kind": "file",
+   "size": 21448,
+   "mtime_ns": 1795988519248317000,
+   "ino": 4258532201,
+   "sha256": "9cbcb05c8fa551f010861828b21c4493159e0a3831d601d7abe3e7466c2be9eb"
+  },
+  "reproduction_check/publication_final_mean_T_24.csv": {
+   "kind": "file",
+   "size": 23996,
+   "mtime_ns": 1795988525118284000,
+   "ino": 4258540432,
+   "sha256": "30a41668f467f48b2fd0aabc772df49f18a9d17c6da516a0a2bed2bfa127a988"
+  },
+  "before_path_update/media": {
+   "kind": "dir",
+   "size": 4096,
+   "mtime_ns": 1795988517576372000,
+   "ino": 4258523983
+  },
+  "before_path_update/results": {
+   "kind": "dir",
+   "size": 4096,
+   "mtime_ns": 1795988517568170000,
+   "ino": 4258523978
+  },
+  "before_path_update/scripts": {
+   "kind": "dir",
+   "size": 4096,
+   "mtime_ns": 1795988517580134000,
+   "ino": 4258523988
+  },
+  "before_path_update/media/cut_pair_24_32": {
+   "kind": "dir",
+   "size": 4096,
+   "mtime_ns": 1795988517587788000,
+   "ino": 4258523985
+  },
+  "before_path_update/media/cut_pair_24_32/publication_manifest.json": {
+   "kind": "file",
+   "size": 24650,
+   "mtime_ns": 1795463047779652030,
+   "ino": 4258523994,
+   "sha256": "01be70c6c64af8382b24f1917b6131c7b34c24d0d2a2010ab29f686fa452d2ff"
+  },
+  "before_path_update/media/cut_pair_24_32/presentation.md": {
+   "kind": "file",
+   "size": 41040,
+   "mtime_ns": 1794858362178695056,
+   "ino": 4258523991,
+   "sha256": "2516a818568dc3005bf01a4510ef193c984d9113a0ae79e770ebed82cc904c43"
+  },
+  "before_path_update/media/cut_pair_24_32/plot_publication_curves.py": {
+   "kind": "file",
+   "size": 29396,
+   "mtime_ns": 1795463037883305000,
+   "ino": 4258523986,
+   "sha256": "9618af3fb739bf44fcb5b74dd2150ffdf8eae4d00b645b9d385d29e90be9e539"
+  },
+  "before_path_update/media/cut_pair_24_32/README.md": {
+   "kind": "file",
+   "size": 8286,
+   "mtime_ns": 1795022471852483989,
+   "ino": 4258523992,
+   "sha256": "33c2e07671ec3aed70e5c50092faef32290397271203c1165f8cce058b49b4c7"
+  },
+  "before_path_update/results/cut_pair_20261030": {
+   "kind": "dir",
+   "size": 4096,
+   "mtime_ns": 1795988517569222000,
+   "ino": 4258523980
+  },
+  "before_path_update/results/cut_pair_20261030/repair_summary.json": {
+   "kind": "file",
+   "size": 9904,
+   "mtime_ns": 1793574412841650677,
+   "ino": 4258523982,
+   "sha256": "aa9f3c824a6059e96ce3f99adb777934341bb0bf4aa6cefb95fd0adcc2aaa735"
+  },
+  "before_path_update/scripts/make_full_domain_videos.py": {
+   "kind": "file",
+   "size": 18626,
+   "mtime_ns": 1795022035682367185,
+   "ino": 4258523989,
+   "sha256": "de358f3e13f91fcaa9d4c4f927538588ae0b782818d04e33d26061534abc4be8"
+  },
+  "__pycache__/archive_runs.cpython-313.pyc": {
+   "kind": "file",
+   "size": 11721,
+   "mtime_ns": 1795983235389188000,
+   "ino": 4376116389,
+   "sha256": "2d6d4e66fa379cb89ea01280eb4c1e8eb9cdfb98f5cc01f979c2bf5c9ac9f26a"
+  }
+ }
+}

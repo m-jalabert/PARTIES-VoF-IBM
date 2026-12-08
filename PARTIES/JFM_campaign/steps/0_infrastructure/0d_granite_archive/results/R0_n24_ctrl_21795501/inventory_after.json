@@ -1,0 +1,255 @@
+{
+"invgrid_info.dat": {
+"kind": "file",
+"size": 36667,
+"mtime_ns": 1793406544412489989,
+"ino": 4377829060
+},
+"cellgrid.dat": {
+"kind": "file",
+"size": 25609,
+"mtime_ns": 1793406544413219161,
+"ino": 4377820863
+},
+"job_21795501.sh": {
+"kind": "file",
+"size": 2190,
+"mtime_ns": 1793406543739038035,
+"ino": 4377829061
+},
+"Resume_4.h5": {
+"kind": "file",
+"size": 1388136,
+"mtime_ns": 1793406583552374330,
+"ino": 4377820860
+},
+"Data_0.h5": {
+"kind": "file",
+"size": 3097424,
+"mtime_ns": 1793406544456387821,
+"ino": 4377820846
+},
+"Resume_0.h5": {
+"kind": "file",
+"size": 1388136,
+"mtime_ns": 1793406544474195990,
+"ino": 4377820856
+},
+"dpdx_history.dat": {
+"kind": "file",
+"size": 201229,
+"mtime_ns": 1793406585074541127,
+"ino": 4377829056
+},
+"outofbounds_stat2.dat": {
+"kind": "file",
+"size": 826899,
+"mtime_ns": 1793406585070824474,
+"ino": 4377829065
+},
+"slurm_start.txt": {
+"kind": "file",
+"size": 1862,
+"mtime_ns": 1793406543777285285,
+"ino": 4377829074
+},
+"stop.inp": {
+"kind": "file",
+"size": 2,
+"mtime_ns": 1793406543728541655,
+"ino": 4377829075
+},
+"Resume_2.h5": {
+"kind": "file",
+"size": 1388136,
+"mtime_ns": 1793406564097072115,
+"ino": 4377820858
+},
+"case.json": {
+"kind": "file",
+"size": 7268,
+"mtime_ns": 1793406543728980000,
+"ino": 4377820861
+},
+"proc_info.dat": {
+"kind": "file",
+"size": 1034,
+"mtime_ns": 1793406544411478887,
+"ino": 4377829071
+},
+"Particle_1.h5": {
+"kind": "file",
+"size": 6424,
+"mtime_ns": 1793406554974611092,
+"ino": 4377820852
+},
+"Data_1.h5": {
+"kind": "file",
+"size": 3097424,
+"mtime_ns": 1793406554951831929,
+"ino": 4377820847
+},
+"plan.json": {
+"kind": "file",
+"size": 851,
+"mtime_ns": 1793406543730000049,
+"ino": 4377829070
+},
+"p_fixed.inp": {
+"kind": "file",
+"size": 2,
+"mtime_ns": 1793406543728192297,
+"ino": 4377829066
+},
+"dthistory.dat": {
+"kind": "file",
+"size": 82810,
+"mtime_ns": 1793406585049457929,
+"ino": 4377829057
+},
+"mobile.dat": {
+"kind": "file",
+"size": 0,
+"mtime_ns": 1793406544483057000,
+"ino": 4377829062
+},
+"parties.inp": {
+"kind": "file",
+"size": 2991,
+"mtime_ns": 1793406543726793846,
+"ino": 4377829069
+},
+"grid_info.dat": {
+"kind": "file",
+"size": 969,
+"mtime_ns": 1793406544414020209,
+"ino": 4377829059
+},
+"Particle_0.h5": {
+"kind": "file",
+"size": 6424,
+"mtime_ns": 1793406544482099803,
+"ino": 4377820851
+},
+"Resume.h5": {
+"kind": "link",
+"size": 11,
+"mtime_ns": 1793406583553971000,
+"ino": 4377820843,
+"target": "Resume_4.h5"
+},
+"timesteps.dat": {
+"kind": "file",
+"size": 45,
+"mtime_ns": 1793406583561715667,
+"ino": 4377829076
+},
+"Data_4.h5": {
+"kind": "file",
+"size": 3097424,
+"mtime_ns": 1793406583537337616,
+"ino": 4377820850
+},
+".simulation.lock": {
+"kind": "file",
+"size": 0,
+"mtime_ns": 1793406543739672000,
+"ino": 4377820844
+},
+"Resume_1.h5": {
+"kind": "file",
+"size": 1388136,
+"mtime_ns": 1793406554968404553,
+"ino": 4377820857
+},
+"outofbounds_stat1.dat": {
+"kind": "file",
+"size": 826899,
+"mtime_ns": 1793406585070442475,
+"ino": 4377829064
+},
+"run.log": {
+"kind": "file",
+"size": 4403965,
+"mtime_ns": 1793406585124346464,
+"ino": 4377829072
+},
+"Data_2.h5": {
+"kind": "file",
+"size": 3097424,
+"mtime_ns": 1793406564082308184,
+"ino": 4377820848
+},
+"Particle_3.h5": {
+"kind": "file",
+"size": 6424,
+"mtime_ns": 1793406573824362744,
+"ino": 4377820854
+},
+"outofbounds_stat0.dat": {
+"kind": "file",
+"size": 836665,
+"mtime_ns": 1793406585070014409,
+"ino": 4377829063
+},
+"Boundary.scenario.h": {
+"kind": "file",
+"size": 38739,
+"mtime_ns": 1793406543729463000,
+"ino": 4377820845
+},
+"ecco_profiles.csv": {
+"kind": "file",
+"size": 23042577,
+"mtime_ns": 1793406585077203196,
+"ino": 4377829058
+},
+"Data_3.h5": {
+"kind": "file",
+"size": 3097424,
+"mtime_ns": 1793406573802690143,
+"ino": 4377820849
+},
+"p_mobile.inp": {
+"kind": "file",
+"size": 2,
+"mtime_ns": 1793406543727867957,
+"ino": 4377829067
+},
+"case_label.txt": {
+"kind": "file",
+"size": 99,
+"mtime_ns": 1793406543745173861,
+"ino": 4377820862
+},
+"parties": {
+"kind": "file",
+"size": 1149024,
+"mtime_ns": 1793406543734449251,
+"ino": 4377829068
+},
+"Particle_2.h5": {
+"kind": "file",
+"size": 6424,
+"mtime_ns": 1793406564104298462,
+"ino": 4377820853
+},
+"Particle_4.h5": {
+"kind": "file",
+"size": 6424,
+"mtime_ns": 1793406583560339187,
+"ino": 4377820855
+},
+"run.sha256": {
+"kind": "file",
+"size": 622,
+"mtime_ns": 1793406543751235988,
+"ino": 4377829073
+},
+"Resume_3.h5": {
+"kind": "file",
+"size": 1388136,
+"mtime_ns": 1793406573817371589,
+"ino": 4377820859
+}
+}

@@ -34,7 +34,7 @@ def rows():
 
 SCRATCH = '/anvil/scratch/x-mjalabert/JFM_campaign'
 PROJECT = '/anvil/projects/x-phy250167/NASA-JPL/JFM_campaign'
-GRANITE = '/granite/nsf/access/<project-code>/JFM_campaign'   # set once the allocation exists
+GRANITE = '/nsf/access/bkhy/mjalabert/JFM_campaign'   # Globus collection "NCSA Granite" a6444820-30dd-4cf0-bb6b-4b2acc0bf62d (0d)
 
 
 def aliases(r):

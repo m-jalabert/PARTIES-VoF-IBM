@@ -1,0 +1,86 @@
+{
+ "name": "R0_n32_21795500",
+ "planned_utc": "2026-12-08T18:20:37Z",
+ "dst": "/nsf/access/bkhy/mjalabert/JFM_campaign/steps/0_infrastructure/0b_reduction/raw/R0_n32_21795500",
+ "objects": 171,
+ "bytes": 1314338040545,
+ "meta_sha256": {
+  "small.tar": "55d501a1baa17fba8657fc5d0e0dcd4dd2e6a29758d77cbd1deb10c886142363",
+  "MANIFEST.json": "77753cf98e03bb938b3ac56ad2ce89f752aa91f7f664e702bb165bb6799b01f0",
+  "SHA256SUMS": "2619a3c48aa03ee63830fa53377a80d220523f9c6081d64a5f0835420bf2c5e4"
+ },
+ "task": "1218ed6a-f334-11f1-b6f1-0effc68fde15",
+ "submitted_utc": "2026-12-08T18:20:40Z",
+ "verify": {
+  "layer2": {
+   "task": "1218ed6a-f334-11f1-b6f1-0effc68fde15",
+   "task_info": {
+    "status": "SUCCEEDED",
+    "nice_status": null,
+    "files": 171,
+    "files_transferred": 171,
+    "files_skipped": 0,
+    "bytes_transferred": 1314338347163,
+    "faults": 1,
+    "effective_bytes_per_second": 925525448,
+    "request_time": "2026-12-08T18:20:40+00:00",
+    "completion_time": "2026-12-08T18:44:20+00:00",
+    "fatal_error": null
+   },
+   "objects_expected": 171,
+   "successful_transfers": 171,
+   "objects_on_granite": 171,
+   "checksum_mismatch": [],
+   "size_mismatch": [],
+   "extra_on_granite": [],
+   "ok": true
+  },
+  "source_unchanged": true,
+  "layer3": {
+   "task": "a0ac2b95-f337-11f1-987c-02ffe3faed53",
+   "task_info": {
+    "status": "SUCCEEDED",
+    "nice_status": null,
+    "files": 3,
+    "files_transferred": 3,
+    "files_skipped": 0,
+    "bytes_transferred": 21702141680,
+    "faults": 1,
+    "effective_bytes_per_second": 96571098,
+    "request_time": "2026-12-08T18:46:08+00:00",
+    "completion_time": "2026-12-08T18:49:52+00:00",
+    "fatal_error": null
+   },
+   "files": {
+    "Data_83.h5": {
+     "sha256": "ae31499e552b4fef1d230802fa0ea3d11cd6464295a182a355bcd6451f64e189",
+     "ok": true,
+     "members": null
+    },
+    "Data_11.h5": {
+     "sha256": "58917db8417560539d167e438827c89eeb394903ee9c677e268e22b6a02acecb",
+     "ok": true,
+     "members": null
+    },
+    "small.tar": {
+     "sha256": "55d501a1baa17fba8657fc5d0e0dcd4dd2e6a29758d77cbd1deb10c886142363",
+     "ok": true,
+     "members": {
+      "checked": 111,
+      "bad": []
+     }
+    }
+   },
+   "recall_delay_s": 224.0,
+   "ok": true
+  }
+ },
+ "recall_task": "a0ac2b95-f337-11f1-987c-02ffe3faed53",
+ "recall_list": [
+  "Data_83.h5",
+  "Data_11.h5",
+  "small.tar"
+ ],
+ "recall_submitted_utc": "2026-12-08T18:46:07Z",
+ "archived_ok": "2026-12-08T18:51:02Z"
+}

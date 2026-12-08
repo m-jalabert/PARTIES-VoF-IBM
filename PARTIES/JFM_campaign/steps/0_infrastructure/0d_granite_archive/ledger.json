@@ -1,0 +1,146 @@
+{
+  "0d.archived.R0_n24.bytes": {
+    "value": 556192521306,
+    "uncertainty": null,
+    "unit": "B",
+    "definition": "raw bytes of R0_n24 archived on Granite (all regular files)",
+    "source": "results/R0_n24_21795499/MANIFEST.json",
+    "substep": "0d"
+  },
+  "0d.archived.R0_n24.objects": {
+    "value": 171,
+    "uncertainty": null,
+    "unit": "",
+    "definition": "Granite objects of R0_n24 (large files + small.tar + MANIFEST.json + SHA256SUMS)",
+    "source": "/nsf/access/bkhy/mjalabert/JFM_campaign/steps/0_infrastructure/0b_reduction/raw/R0_n24_21795499",
+    "substep": "0d"
+  },
+  "0d.archived.R0_n24.globus_task": {
+    "value": "1128c882-f334-11f1-a4d5-0affc602d875",
+    "uncertainty": null,
+    "unit": "",
+    "definition": "Globus task that archived R0_n24",
+    "source": "results/R0_n24_21795499/state.json",
+    "substep": "0d"
+  },
+  "0d.archived.R0_n32.bytes": {
+    "value": 1314338040545,
+    "uncertainty": null,
+    "unit": "B",
+    "definition": "raw bytes of R0_n32 archived on Granite (all regular files)",
+    "source": "results/R0_n32_21795500/MANIFEST.json",
+    "substep": "0d"
+  },
+  "0d.archived.R0_n32.objects": {
+    "value": 171,
+    "uncertainty": null,
+    "unit": "",
+    "definition": "Granite objects of R0_n32 (large files + small.tar + MANIFEST.json + SHA256SUMS)",
+    "source": "/nsf/access/bkhy/mjalabert/JFM_campaign/steps/0_infrastructure/0b_reduction/raw/R0_n32_21795500",
+    "substep": "0d"
+  },
+  "0d.archived.R0_n32.globus_task": {
+    "value": "1218ed6a-f334-11f1-b6f1-0effc68fde15",
+    "uncertainty": null,
+    "unit": "",
+    "definition": "Globus task that archived R0_n32",
+    "source": "results/R0_n32_21795500/state.json",
+    "substep": "0d"
+  },
+  "0d.archived.R0_n24_ctrl.bytes": {
+    "value": 53948940,
+    "uncertainty": null,
+    "unit": "B",
+    "definition": "raw bytes of R0_n24_ctrl archived on Granite (all regular files)",
+    "source": "results/R0_n24_ctrl_21795501/MANIFEST.json",
+    "substep": "0d"
+  },
+  "0d.archived.R0_n24_ctrl.objects": {
+    "value": 3,
+    "uncertainty": null,
+    "unit": "",
+    "definition": "Granite objects of R0_n24_ctrl (large files + small.tar + MANIFEST.json + SHA256SUMS)",
+    "source": "/nsf/access/bkhy/mjalabert/JFM_campaign/steps/0_infrastructure/0b_reduction/raw/R0_n24_ctrl_21795501",
+    "substep": "0d"
+  },
+  "0d.archived.R0_n24_ctrl.globus_task": {
+    "value": "817b7c37-f333-11f1-a637-02ffe3faed53",
+    "uncertainty": null,
+    "unit": "",
+    "definition": "Globus task that archived R0_n24_ctrl",
+    "source": "results/R0_n24_ctrl_21795501/state.json",
+    "substep": "0d"
+  },
+  "0d.archived.R0_n32_ctrl.bytes": {
+    "value": 103370419,
+    "uncertainty": null,
+    "unit": "B",
+    "definition": "raw bytes of R0_n32_ctrl archived on Granite (all regular files)",
+    "source": "results/R0_n32_ctrl_21795502/MANIFEST.json",
+    "substep": "0d"
+  },
+  "0d.archived.R0_n32_ctrl.objects": {
+    "value": 3,
+    "uncertainty": null,
+    "unit": "",
+    "definition": "Granite objects of R0_n32_ctrl (large files + small.tar + MANIFEST.json + SHA256SUMS)",
+    "source": "/nsf/access/bkhy/mjalabert/JFM_campaign/steps/0_infrastructure/0b_reduction/raw/R0_n32_ctrl_21795502",
+    "substep": "0d"
+  },
+  "0d.archived.R0_n32_ctrl.globus_task": {
+    "value": "82562f63-f333-11f1-9093-02ffe3faed53",
+    "uncertainty": null,
+    "unit": "",
+    "definition": "Globus task that archived R0_n32_ctrl",
+    "source": "results/R0_n32_ctrl_21795502/state.json",
+    "substep": "0d"
+  },
+  "0d.archived_bytes": {
+    "value": 1870687881210,
+    "uncertainty": null,
+    "unit": "B",
+    "definition": "raw bytes of the cut pair (4 runs) archived on Granite",
+    "source": "results/*/MANIFEST.json",
+    "substep": "0d"
+  },
+  "0d.objects": {
+    "value": 348,
+    "uncertainty": null,
+    "unit": "",
+    "definition": "Granite objects of the cut pair",
+    "source": "results/*/state.json",
+    "substep": "0d"
+  },
+  "0d.files": {
+    "value": 638,
+    "uncertainty": null,
+    "unit": "",
+    "definition": "source regular files of the cut pair, all in MANIFEST.json and checked against archive_control/SHA256SUMS (2026-11-29)",
+    "source": "results/*/MANIFEST.json",
+    "substep": "0d"
+  },
+  "0d.recall_ok": {
+    "value": "10/10 objects, 306/306 small.tar members",
+    "uncertainty": null,
+    "unit": "",
+    "definition": "objects copied back from Granite and re-hashed, bit-identical",
+    "source": "results/*/state.json",
+    "substep": "0d"
+  },
+  "0d.rate_MBps.R0_n32": {
+    "value": 926,
+    "uncertainty": null,
+    "unit": "MB/s",
+    "definition": "Globus effective rate Anvil project -> Granite, R0_n32 (1.31 TB)",
+    "source": "results/R0_n32_21795500/state.json",
+    "substep": "0d"
+  },
+  "0d.su_used": {
+    "value": 0,
+    "uncertainty": null,
+    "unit": "SU",
+    "definition": "Slurm SU used by 0d",
+    "source": "login node + Globus only",
+    "substep": "0d"
+  }
+}

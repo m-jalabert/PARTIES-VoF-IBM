@@ -58,7 +58,7 @@ sediment** a co-headline with **meltwater drag-down**.
 |---|---|---|
 | Allocation `phy250167`, Anvil CPU | 399,998 SU | Not the limit. Plan ≈ 210k, keep ≥ 100k for the referees |
 | Unexchanged ACCESS credits | 398,728 before the Granite exchange; ≈ 348.7k after it | More Anvil SU or storage can be exchanged later. A new exchange can only be requested once the pending one has been processed |
-| **NCSA Granite** (tape archive) | **50 TB**, 50,000 credits, exchange submitted 2026-12-06, **awaiting approval** | **Permanent home for raw output** (§6.6). Globus only; no login, no mount, slow recall |
+| **NCSA Granite** (tape archive) | **50 TB**, 50,000 credits, exchange approved 2026-12-07; project `bkhy`, set up 2026-12-08 (0d) | **Permanent home for raw output** (§6.6). Globus only; no login, no mount, slow recall |
 | Project `/anvil/projects/x-phy250167` | 4.7 / 5.0 TB (268 GB free); NASA-JPL 2.4 TB, of which the cut pair is 1.7 TB; `simulations/2D` 2.0 TB; JCP 0.4 TB | Holds only reduced products (≈ 0.6 TB for the campaign). The cut pair moves to Granite |
 | Scratch `/anvil/scratch/x-mjalabert` | 3.6 / 100 TB, 1 M files | Working disk for raw fields. **Purged 30 days after last access** (Anvil documentation, confirmed); not backed up |
 | Cost basis (measured) | 24/d: 14.2 SU per M cells per unit t*, i.e. 276 SU/t* for the 8×22×8 box. 32/d: 1,286 SU/t* (4.65× 24/d) | Every estimate below uses these numbers. The first pilot of each group re-measures them |
@@ -449,7 +449,7 @@ tier's path, and analysis scripts never hard-code a path.
 ├── stage/<case>_<UTC stamp>/   decks + binary as staged
 ├── runs/<case>_<jobid>/        raw output; deleted only with REDUCED_OK + ARCHIVED_OK + the user's OK
 ├── logs/<case>_<jobid>.out|.err
-└── work/                       temporary: tar parts before transfer, analysis scratch
+└── work/                       temporary: small.tar before transfer, recall checks, analysis scratch
 ```
 
 **Project (permanent; read by every analysis)**
@@ -459,11 +459,14 @@ tier's path, and analysis scripts never hard-code a path.
 └── steps/<N>_<step>/<id>_<slug>/reduced/<case>_<jobid>/   reduced product + REDUCED_OK + manifest
 ```
 
-**Granite (permanent, cold; Globus collection "NCSA Granite")**
+**Granite (permanent, cold; Globus collection "NCSA Granite" `a6444820-30dd-4cf0-bb6b-4b2acc0bf62d`)**
 ```
-/granite/nsf/access/<project-code>/JFM_campaign/steps/<N>_<step>/<id>_<slug>/raw/<case>_<jobid>/
-    part_000.tar …  SHA256SUMS  MANIFEST.json
+/nsf/access/bkhy/mjalabert/JFM_campaign/steps/<N>_<step>/<id>_<slug>/raw/<case>_<jobid>/
+    <every file ≥ 100 MB, as it is>  small.tar  SHA256SUMS  MANIFEST.json
 ```
+(Hybrid layout, approved in 0d on 2026-12-08: files ≥ 100 MB go as they are,
+so one file can be recalled alone; files < 100 MB and symlinks go into one
+`small.tar`. The runs average ~500 files per TB, far below the limit.)
 
 The cut pair (cut24, cut32 and their strips) stays in its archived P1b folder
 on project. Sub-step 0b writes its reduced products under
@@ -481,7 +484,7 @@ directory adds the job id, so a rerun never overwrites an earlier run (the
 - build sha, the parameters as JSON, the key nondimensional groups;
 - T_END, SU estimated, SU used, wall time;
 - scratch path, project path, sha256 of the reduced manifest;
-- Granite path, the Globus task id, number of tar parts, archived bytes, the
+- Granite path, the Globus task id, number of Granite objects (column `tar_parts`), archived bytes, the
   date of verification;
 - the date of the health check, notes.
 
@@ -505,17 +508,18 @@ directory adds the job id, so a rerun never overwrites an earlier run (the
    published Figure 01, 02 and 05 numbers exactly. Those two runs become the
    first campaign members.
 5. **`jfm_archive.py`.** Archives a finished run to Granite:
-   - packs the run directory into tar parts of 100–500 GB each, in staging;
-     files are never split across parts;
-   - writes `SHA256SUMS` (tar parts) and `MANIFEST.json` (every member file,
-     its size and sha256, and which part holds it);
-   - submits a Globus transfer from "ACCESS Anvil" to "NCSA Granite" with
-     `--verify-checksum`;
-   - when the task succeeds, compares the Granite listing (names, sizes) with
-     the manifest, then marks the run `ARCHIVED_OK` and empties staging.
+   (as built in 0d, hybrid layout: see §6.1 and the 0d REPORT)
+   - `plan`: inventory, sha256 of every file (or the existing reference),
+     `small.tar` (files < 100 MB + symlinks), `MANIFEST.json`, `SHA256SUMS`;
+   - `submit`: one Globus task "ACCESS Anvil" → "NCSA Granite" per run, every
+     object with `--external-checksum` (SHA256) and `--verify-checksum`;
+     no `--sync-level` (with one, Granite records SHA1);
+   - `verify`: destination SHA256 of every object = manifest, Granite listing
+     = manifest, chosen objects recalled and re-hashed, source unchanged →
+     `ARCHIVED_OK` in the reduced folder and the registry row `archived`.
 
-   It never deletes run data. **Acceptance:** archive the cut pair, recall one
-   tar part and check its members against `run.sha256`.
+   It never deletes run data. **Acceptance (0d):** the cut pair archived and
+   recalled bit for bit.
 6. **`jfm_lib/` + `analyze_<group>.py`.** Shared readers and diagnostics D1–D9
    (ported from `compare_repair_p2.py` and `plot_publication_curves.py`), and
    one script per group that draws the plots of §4 from reduced products
@@ -656,10 +660,10 @@ exception: it is already on project, moved into `steps/0_infrastructure/0b_reduc
 
 | Topic | What applies |
 |---|---|
-| Access | Globus only: collection **"NCSA Granite"**, allocation path `/granite/nsf/access/<project-code>`. No login node, no shell, no mount, no SSH key. S3 is available on request and behaves like AWS Deep Glacier |
+| Access | Globus only: collection **"NCSA Granite"** (`a6444820-30dd-4cf0-bb6b-4b2acc0bf62d`), allocation path `/nsf/access/bkhy/mjalabert/`. No login node, no shell, no mount, no SSH key. S3 is available on request and behaves like AWS Deep Glacier |
 | Identity | An **NCSA account** (Kerberos), separate from ACCESS, plus **NCSA Duo** |
 | Transfer from Anvil | Globus CLI `/usr/local/bin/globus` (3.41) on the Anvil login nodes, source collection "ACCESS Anvil". The user runs `globus login --no-local-server` once (and any `globus session consent` it asks for); Claude never handles the tokens |
-| File count | Enforced limit of 10,000 files per TB according to NCSA's quota page (another page says 25,000). Tar parts keep us at a few hundred files |
+| File count | Enforced limit of 10,000 files per TB according to NCSA's quota page (another page says 25,000). Raw runs are ~500 files per TB; with `small.tar` ~300 objects per TB |
 | File size | Average ≥ 100 MB required. Bundle **before** the transfer: nothing can be bundled on Granite |
 | Recall | From tape: slow, with no published delay. Not for routine analysis |
 | Jobs | Not reachable from inside a Slurm job. Archiving runs on a login node or in a background session |
@@ -669,12 +673,12 @@ exception: it is already on project, moved into `steps/0_infrastructure/0b_reduc
 
 | Step | Status |
 |---|---|
-| 1. Exchange 50 TB (50,000 credits) | **Submitted 2026-12-06, awaiting approval** |
-| 2. NCSA account. Wait for the approval email first: the account may be created from the allocation. Otherwise use the Granite join link https://identity.ncsa.illinois.edu/join/ETGX7ICQAX or write to help@ncsa.illinois.edu | Waiting on step 1 |
-| 3. Password at identity.ncsa.illinois.edu; NCSA Duo via "Manage DUO" (the Duo Mobile app) | — |
-| 4. Globus web: link the NCSA identity; open "NCSA Granite" and "ACCESS Anvil" once | — |
-| 5. On Anvil: `globus login --no-local-server` | — |
-| 6. Claude: `jfm_archive.py` + the cut-pair acceptance test | After step 5 |
+| 1. Exchange 50 TB (50,000 credits) | Done (approved 2026-12-07) |
+| 2. NCSA account. Wait for the approval email first: the account may be created from the allocation. Otherwise use the Granite join link https://identity.ncsa.illinois.edu/join/ETGX7ICQAX or write to help@ncsa.illinois.edu | Done 2026-12-08 (project `bkhy`) |
+| 3. Password at identity.ncsa.illinois.edu; NCSA Duo via "Manage DUO" (the Duo Mobile app) | Done 2026-12-08 |
+| 4. Globus web: link the NCSA identity; open "NCSA Granite" and "ACCESS Anvil" once | Done 2026-12-08 |
+| 5. On Anvil: `globus login --no-local-server` + `globus session consent` (data_access, both collections) | Done 2026-12-08 |
+| 6. Claude: `jfm_archive.py` + the cut-pair acceptance test | Sub-step 0d |
 
 ### 6.9 Approval points (summary)
 
