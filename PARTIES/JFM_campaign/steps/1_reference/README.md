@@ -70,3 +70,10 @@ were resubmitted on 2026-12-08 with their output on scratch, `<sub-step>/reduced
 The first submission targeted project; it was cancelled and its partial strip products (315 MB) removed.
 Raw and reduced products both go to Granite with `tools/jfm_archive.py` (≤ 14 d); the scratch purge
 (30 d after last access) then only touches copies.
+
+## Reductions in flight (2026-12-08)
+
+Jobs 22613044–22613054 (shared) write `<sub-step>/reduced/<case>_<jobid>/` on scratch; each run is
+ready when its `REDUCED_OK` exists. The conversation that submitted them watches them and records
+the result here. A sub-step conversation (1a…) can boot now. It must not resubmit them: it waits for
+`REDUCED_OK` on its own runs (`ls /anvil/scratch/x-mjalabert/JFM_campaign/steps/1_reference/*/reduced/*/REDUCED_OK`).
