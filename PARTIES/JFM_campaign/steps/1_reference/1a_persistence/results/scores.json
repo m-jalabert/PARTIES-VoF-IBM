@@ -1,0 +1,62 @@
+{
+ "C1_R1_n24": "PASS",
+ "C1_R1_n24_ctrl": "PASS",
+ "C2": "FAIL",
+ "C3": "PASS",
+ "C3_detail": {
+  "mobile.dat": {
+   "rows": 1691,
+   "identical": true
+  },
+  "ecco_profiles.csv": {
+   "common_steps": 170,
+   "rows": 89760,
+   "identical": true,
+   "ref_only_steps": [
+    "1692"
+   ]
+  }
+ },
+ "C4": "PASS",
+ "C4_rows": 89760,
+ "C5": "PASS",
+ "C5_detail": {
+  "t": 10.9690127,
+  "y_rest": 0.5039222987545375,
+  "gap_rest": 0.003922298754537534,
+  "gap_min": 0.003674190439715397,
+  "depth_rest": 19.49607770124546,
+  "x_rest": [
+   4.000000704206452,
+   4.000052142784174
+  ],
+  "v_stored_after_rest": -0.008510744844804076,
+  "rebound": 0.00024810831482213747,
+  "solver_failure": false,
+  "t_last": 30.0040127
+ },
+ "O1": {
+  "rate_83": 0.0005108990832358395,
+  "rate_late": 0.0003217915595045075,
+  "ratio": 0.6298534682552231,
+  "drop_from_max": 0.0,
+  "class_": "growing",
+  "enh_peak_pct": 1.9645511871951202,
+  "enh_peak_t": 16.599012696470414
+ },
+ "O2": {
+  "mean_S": {
+   "tau_exp": 55.42456424981861,
+   "tau_asym": 12.714084576077402,
+   "asym_fraction": 0.6207495885400778,
+   "exp_rel_resid": 0.034230364794208566
+  },
+  "mean_T": {
+   "tau_exp": 86.19208756667953,
+   "tau_asym": 24.514301817947988,
+   "asym_fraction": 0.6319483710249666,
+   "exp_rel_resid": 0.007846622395375825
+  }
+ },
+ "D3_identity_max": 2.1722400309289756e-06
+}

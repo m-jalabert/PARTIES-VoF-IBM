@@ -68,3 +68,14 @@ avoids a second restart path.
 - 2026-12-07: the user chose to run R1 from t = 0 (no restart). `R1_n24` = job 22601212 (5 × 20 h, ≈ 8.3k SU).
   C2 stays recorded as FAIL (an unresolved restart deficiency of build_jfm_v6, noted for later continuations).
   **Next:** first-hour health; at completion, C3 (bit-identical to cut24 up to 8.3), then reduce.
+- 2026-12-08: R1_n24 22601212 done (11.5 h, 7357 SU), health PASS. Reductions held (their `--verify` needs the
+  Granite sha256). **Deviation (user, 2026-12-08): 1a analyses the RAW runs instead of waiting for REDUCED_OK.**
+  `jfm_lib.io.Run` gained an opt-in raw fallback (`JFM_ALLOW_RAW=1`; reduced products still preferred; 0c
+  regression C1 61/61 bit-identical, C2 0 raw opened) and `Run.scales` now reads the campaign `case.json` schema
+  (it only knew the P1b one). The ice maps come from `tools/jfm_icemap_raw.py` (jfm_reduce's own `ice()`), cached in
+  scratch `1a_persistence/work/R1_n24_22601212/ice_thickness.h5` (job 22614118). Scripts: `scripts/_setup.py`,
+  `fig06_excess_ice_R1.py`, `fig10_strat_R1.py`, `fig02_footprint_R1.py`, `build_ledger.py`.
+  **Next:** footprint figure once the ice map exists → ledger → REPORT.md → user review.
+- 2026-12-08: the queued ice-map job was cancelled; the map was built on the login node (29 s, 1 core).
+  Footprint, ledger (25 keys, `ledger.py --check` 0 problems) and REPORT.md drafted. C3, C4, C5 PASS;
+  O1 growing (late-rate ratio 0.63); O2 not determined within t* = 30. **Next:** user review → commit and push.

@@ -4,6 +4,13 @@ Every analysis opens runs through `Run(case)`. It finds the run with
 `registry.find()` and reads only its reduced product (the folder holding
 `REDUCED_OK`); it never opens a raw `Data_*.h5`.
 
+Raw fallback (opt-in, 1a, user 2026-12-08): with `JFM_ALLOW_RAW=1` in the
+environment (or `io.ALLOW_RAW = True`, or `Run(case, raw=True)`), a run with no
+`REDUCED_OK` is read from its raw scratch folder instead. Time series are read
+in place; `ice_map()` reads the cache written by `tools/jfm_icemap_raw.py`
+(same definition and code as `jfm_reduce.py`). A reduced product is always
+preferred when it exists. `r.is_raw` says which was used.
+
     from jfm_lib.io import Run
     r = Run('R0_n24')          # or an alias: Run('cut24')
     P = r.profiles()           # dict: t (nt,), y (ny,), and every profile field (nt, ny)
@@ -17,6 +24,7 @@ the left cell faces: u[i] at x_c[i] - h/2 (checked in 0c from the discrete
 divergence of a snapshot: 1e-6 against 3 for the other convention).
 """
 import json
+import os
 import sys
 from functools import cached_property
 from pathlib import Path
@@ -29,6 +37,14 @@ if str(TOOLS) not in sys.path:
 from registry import find  # noqa: E402
 
 VG = np.pi / 6            # grain volume in d^3
+SA_M = 34.85             # mixed-layer salinity = salinity scale (jfm_case.py)
+ALLOW_RAW = os.environ.get('JFM_ALLOW_RAW', '') == '1'
+
+
+def raw_icemap_path(row):
+    """Cache of the raw ice map: <step scratch>/work/<case>_<jobid>/ice_thickness.h5."""
+    run = Path(row['paths']['scratch'])
+    return run.parents[1] / 'work' / run.name / 'ice_thickness.h5'
 
 
 def parse_deck(path):
@@ -45,16 +61,24 @@ def parse_deck(path):
 class Run:
     """One reduced run. `case` is a campaign case or an alias (e.g. cut24)."""
 
-    def __init__(self, case):
-        rows = [r for r in find(case) if (Path(r['paths']['reduced']) / 'REDUCED_OK').exists()]
+    def __init__(self, case, raw=None):
+        allow = ALLOW_RAW if raw is None else raw
+        found = find(case)
+        rows = [r for r in found if (Path(r['paths']['reduced']) / 'REDUCED_OK').exists()]
+        self.is_raw = False
+        if not rows and allow:
+            rows = [r for r in found if r.get('status') == 'done'
+                    and (Path(r['paths']['scratch']) / 'ecco_profiles.csv').exists()]
+            self.is_raw = bool(rows)
         if not rows:
-            raise FileNotFoundError(f'{case}: no registered run with REDUCED_OK')
+            raise FileNotFoundError(f'{case}: no registered run with REDUCED_OK'
+                                    + ('' if not allow else ' nor a finished raw run'))
         self.row = rows[0]
         self.case, self.jobid = self.row['case'], self.row['jobid']
-        self.root = Path(self.row['paths']['reduced'])
+        self.root = Path(self.row['paths']['scratch' if self.is_raw else 'reduced'])
 
     def __repr__(self):
-        return f'Run({self.case}_{self.jobid})'
+        return f'Run({self.case}_{self.jobid}{", raw" if self.is_raw else ""})'
 
     # -- files -----------------------------------------------------------
     def path(self, name):
@@ -96,10 +120,18 @@ class Run:
         """Dimensional scales; the deck and case.json give the same Re (checked)."""
         c = self.case_json
         s = c['scaling']
-        out = dict(d_m=c['physical']['d_m'], U_m_s=s['U_ref_m_s'], t_s=s['t_ref_s'],
-                   S_ref_g_kg=s['S_ref_g_kg'], DeltaT_K=s['DeltaT_K'], T_ref_C=s['T_ref_C'],
-                   Re=float(self.deck['Re']), Ga=s.get('Ga'), rho_s=s.get('rho_s'),
-                   w_SN=s.get('w_s_over_Uref'))
+        if 'physical' in c:      # P1b schema (cut pair, 0b)
+            out = dict(d_m=c['physical']['d_m'], U_m_s=s['U_ref_m_s'], t_s=s['t_ref_s'],
+                       S_ref_g_kg=s['S_ref_g_kg'], DeltaT_K=s['DeltaT_K'], T_ref_C=s['T_ref_C'],
+                       Re=float(self.deck['Re']), Ga=s.get('Ga'), rho_s=s.get('rho_s'),
+                       w_SN=s.get('w_s_over_Uref'))
+        else:                    # campaign schema (tools/jfm_case.py): T_ref = CT_b, DeltaT = CT_M - CT_b, S_ref = SA_M
+            g, te, pa = c['groups'], c['three_equation'], c['parameters']
+            out = dict(d_m=pa['d_mm'] * 1e-3, U_m_s=s['U_ref_mm_s'] * 1e-3, t_s=s['t_ref_ms'] * 1e-3,
+                       S_ref_g_kg=SA_M, DeltaT_K=pa['CT_M_C'] - te['CT_interface'], T_ref_C=te['CT_interface'],
+                       Re=float(self.deck['Re']), Ga=g.get('Ga'), rho_s=g.get('rho_s'),
+                       w_SN=g.get('w_s_over_Uref'))
+            s = dict(Re=g['Re'])
         pe = [float(x) for x in self.deck['Pe'].strip('{}').split(',')]
         out.update(Pe_T=pe[0], Pe_S=pe[1], Pe_c=pe[2])
         assert abs(out['Re'] - s['Re']) <= 1e-12 * s['Re'], 'deck Re differs from case.json'
@@ -143,11 +175,17 @@ class Run:
     # -- gridded products --------------------------------------------------
     def h5(self, name):
         import h5py
+        if self.is_raw and name in ('near_ice_plane.h5', 'grain_crop.h5', 'midplanes.h5'):
+            raise FileNotFoundError(f'{self}: {name} exists only in a reduced product')
         return h5py.File(self.root / name, 'r')
 
     def ice_map(self):
         """h_I(x,z) at every output: dict time, output, h [nt,nz,nx], xc, zc, grain_x."""
-        with self.h5('ice_thickness.h5') as f:
+        import h5py
+        p = raw_icemap_path(self.row) if self.is_raw else self.root / 'ice_thickness.h5'
+        if not p.exists():
+            raise FileNotFoundError(f'{self}: {p} missing (run tools/jfm_icemap_raw.py)')
+        with h5py.File(p, 'r') as f:
             return dict(time=f['time'][:], output=f['output'][:], h=f['h_ice'][:],
                         xc=f['grid/xc'][:], zc=f['grid/zc'][:],
                         grain_x=f['grain_x'][:] if 'grain_x' in f else None)

@@ -38,7 +38,7 @@ Each sub-step edits **only its own row**. States: `planned`,
 | 0c | **done** | 2026-12-07 | [REPORT](steps/0_infrastructure/0c_analysis_lib/REPORT.md) | jfm_lib + JFM style + ledger; C1 bit-identical (61/61); D3 core–ring footprint, D8 Sh_ex ≈ 18; 0 SU; accepted |
 | 0d | **done** | 2026-12-08 | [REPORT](steps/0_infrastructure/0d_granite_archive/REPORT.md) | Cut pair + build + P1b archive_control on Granite (1.87 TB), C1–C7 PASS, 10/10 recalled bit-identical; 0 SU; tape recall test at ≥ 7 d (1a); accepted |
 | 0e | done | 2026-12-07 | [REPORT](steps/0_infrastructure/0e_article_methods/REPORT.md) | `article/` compiles (JFM class); §2, §3, Table 1, App. A drafted; 0 numerals outside the ledger; 22 verified refs; 0 SU |
-| 1a | running | 2026-12-07 | | Batch submitted 2026-12-07 ([Step 1](steps/1_reference/README.md)); restart gate first, then R1 |
+| 1a | review | 2026-12-08 | [REPORT](steps/1_reference/1a_persistence/REPORT.md) | Analysed from raw (reductions held); C3–C5 PASS; O1 growing (enh. 1.85% at t*=30); 7386 SU |
 | 1b | running | 2026-12-07 | | Batch submitted 2026-12-07; R4, R5 queued |
 | 1c | running | 2026-12-07 | | Batch submitted 2026-12-07; R2, R3, R6 queued |
 | 2a | planned | | | |

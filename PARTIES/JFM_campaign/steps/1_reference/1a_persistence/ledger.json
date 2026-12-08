@@ -1,0 +1,194 @@
+{
+ "1a.su_used": {
+  "value": 7386.1,
+  "uncertainty": null,
+  "unit": "SU",
+  "definition": "SU charged to the 1a runs (gate, R1, control); analysis jobs < 5 SU not included",
+  "source": "steps/1_reference/1a_persistence/runs.csv",
+  "substep": "1a"
+ },
+ "R1.class": {
+  "value": "growing",
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1 class: decaying if Delta V_I(30) is > 2.1% below its maximum; else saturating if |late_rate_ratio| < 0.10; else growing",
+  "source": "steps/1_reference/1a_persistence/scripts/build_ledger.py",
+  "substep": "1a"
+ },
+ "R1.dissipation.accumulated_t30": {
+  "value": 1018.4002039341435,
+  "uncertainty": null,
+  "unit": "U^2 d^3 / V_g",
+  "definition": "time integral of the liquid-weighted dissipation of the grain run to t* = 30, per grain volume (D7)",
+  "source": "steps/1_reference/1a_persistence/figdata/fig10_strat_R1.npz",
+  "substep": "1a"
+ },
+ "R1.enhancement_pct.peak": {
+  "value": 1.9645511871951202,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "maximum of the enhancement over 0.1 <= t* <= 30",
+  "source": "steps/1_reference/1a_persistence/figdata/fig06_excess_ice_R1.npz",
+  "substep": "1a"
+ },
+ "R1.enhancement_pct.peak_t": {
+  "value": 16.599012696470414,
+  "uncertainty": null,
+  "unit": "t*",
+  "definition": "time of R1.enhancement_pct.peak",
+  "source": "steps/1_reference/1a_persistence/figdata/fig06_excess_ice_R1.npz",
+  "substep": "1a"
+ },
+ "R1.enhancement_pct.t30": {
+  "value": 1.854235957695589,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "100 Delta V_I / V_I,control at t* = 30, grain run - area-scaled control (R1_n24_ctrl) at equal time",
+  "source": "steps/1_reference/1a_persistence/figdata/fig06_excess_ice_R1.npz",
+  "substep": "1a"
+ },
+ "R1.excess_ice_loss.t10": {
+  "value": 0.007767684661691865,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "excess ice loss Delta V_I / V_g at t* = 10, grain run - area-scaled control (R1_n24_ctrl) at equal time",
+  "source": "steps/1_reference/1a_persistence/figdata/fig06_excess_ice_R1.npz",
+  "substep": "1a"
+ },
+ "R1.excess_ice_loss.t15": {
+  "value": 0.012278559291868807,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "excess ice loss Delta V_I / V_g at t* = 15, grain run - area-scaled control (R1_n24_ctrl) at equal time",
+  "source": "steps/1_reference/1a_persistence/figdata/fig06_excess_ice_R1.npz",
+  "substep": "1a"
+ },
+ "R1.excess_ice_loss.t20": {
+  "value": 0.01625058698578003,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "excess ice loss Delta V_I / V_g at t* = 20, grain run - area-scaled control (R1_n24_ctrl) at equal time",
+  "source": "steps/1_reference/1a_persistence/figdata/fig06_excess_ice_R1.npz",
+  "substep": "1a"
+ },
+ "R1.excess_ice_loss.t30": {
+  "value": 0.02281676458408619,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "excess ice loss Delta V_I / V_g at t* = 30, grain run - area-scaled control (R1_n24_ctrl) at equal time",
+  "source": "steps/1_reference/1a_persistence/figdata/fig06_excess_ice_R1.npz",
+  "substep": "1a"
+ },
+ "R1.footprint.core_pct.t15": {
+  "value": -41.84766580444253,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "azimuthal-mean extra loss in the innermost annulus (r < 1 cell) over the control mean thinning; negative = less melting than the control; t0 = 0, ice map nearest t* = 15",
+  "source": "steps/1_reference/1a_persistence/figdata/fig02_footprint_R1.npz",
+  "substep": "1a"
+ },
+ "R1.footprint.core_pct.t30": {
+  "value": -28.296555288910945,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "azimuthal-mean extra loss in the innermost annulus (r < 1 cell) over the control mean thinning; negative = less melting than the control; t0 = 0, ice map nearest t* = 30",
+  "source": "steps/1_reference/1a_persistence/figdata/fig02_footprint_R1.npz",
+  "substep": "1a"
+ },
+ "R1.footprint.ring_pct.t15": {
+  "value": 4.671779966830747,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "maximum azimuthal-mean extra loss over the control mean thinning (outer ring); t0 = 0, ice map nearest t* = 15",
+  "source": "steps/1_reference/1a_persistence/figdata/fig02_footprint_R1.npz",
+  "substep": "1a"
+ },
+ "R1.footprint.ring_pct.t30": {
+  "value": 4.173296949352387,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "maximum azimuthal-mean extra loss over the control mean thinning (outer ring); t0 = 0, ice map nearest t* = 30",
+  "source": "steps/1_reference/1a_persistence/figdata/fig02_footprint_R1.npz",
+  "substep": "1a"
+ },
+ "R1.footprint.zero_radius.t15": {
+  "value": 1.731121211882064,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "radius where the azimuthal-mean extra loss changes sign (d); t0 = 0, ice map nearest t* = 15",
+  "source": "steps/1_reference/1a_persistence/figdata/fig02_footprint_R1.npz",
+  "substep": "1a"
+ },
+ "R1.footprint.zero_radius.t30": {
+  "value": 1.781733499762853,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "radius where the azimuthal-mean extra loss changes sign (d); t0 = 0, ice map nearest t* = 30",
+  "source": "steps/1_reference/1a_persistence/figdata/fig02_footprint_R1.npz",
+  "substep": "1a"
+ },
+ "R1.landing.gap_d": {
+  "value": 0.003922298754537534,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "grain surface to bottom wall gap at rest, y_c - d/2, at t* = 30",
+  "source": "steps/1_reference/1a_persistence/scripts/build_ledger.py",
+  "substep": "1a"
+ },
+ "R1.landing.gap_min_d": {
+  "value": 0.003674190439715397,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "minimum grain surface to bottom wall gap over the run",
+  "source": "steps/1_reference/1a_persistence/scripts/build_ledger.py",
+  "substep": "1a"
+ },
+ "R1.landing.t": {
+  "value": 10.9690127,
+  "uncertainty": null,
+  "unit": "t*",
+  "definition": "first time the grain downward speed falls below 1% of its maximum",
+  "source": "steps/1_reference/1a_persistence/scripts/build_ledger.py",
+  "substep": "1a"
+ },
+ "R1.late_rate_ratio": {
+  "value": 0.6298534682552231,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "excess-loss rate d(Delta V_I)/dt, linear fit over 25 <= t* <= 30, over its linear fit over 7.8 <= t* <= 8.8 (criterion O1)",
+  "source": "steps/1_reference/1a_persistence/scripts/build_ledger.py",
+  "substep": "1a"
+ },
+ "R1.restrat_timescale.S": {
+  "value": 55.42456424981861,
+  "uncertainty": null,
+  "unit": "t*",
+  "definition": "O2: e-folding time of the L1 depth integral (0.3-20 d) of the grain - control mean S anomaly, log-linear fit over 11 <= t* <= 30 (after landing); longer than the fit window: an extrapolation",
+  "source": "steps/1_reference/1a_persistence/figdata/fig10_strat_R1.npz",
+  "substep": "1a"
+ },
+ "R1.restrat_timescale.T": {
+  "value": 86.19208756667953,
+  "uncertainty": null,
+  "unit": "t*",
+  "definition": "O2: e-folding time of the L1 depth integral (0.3-20 d) of the grain - control mean T anomaly, log-linear fit over 11 <= t* <= 30 (after landing); longer than the fit window: an extrapolation",
+  "source": "steps/1_reference/1a_persistence/figdata/fig10_strat_R1.npz",
+  "substep": "1a"
+ },
+ "R1.restrat_timescale_asym.S": {
+  "value": 12.714084576077402,
+  "uncertainty": null,
+  "unit": "t*",
+  "definition": "as R1.restrat_timescale.S but fitted as c + b exp(-(t-11)/tau); the plateau c is 62% of the anomaly at t* = 11",
+  "source": "steps/1_reference/1a_persistence/figdata/fig10_strat_R1.npz",
+  "substep": "1a"
+ },
+ "R1.restrat_timescale_asym.T": {
+  "value": 24.514301817947988,
+  "uncertainty": null,
+  "unit": "t*",
+  "definition": "as R1.restrat_timescale.T but fitted as c + b exp(-(t-11)/tau); the plateau c is 63% of the anomaly at t* = 11",
+  "source": "steps/1_reference/1a_persistence/figdata/fig10_strat_R1.npz",
+  "substep": "1a"
+ }
+}
