@@ -13,7 +13,7 @@ wall change the reference numbers by less than the declared screens
 | Case | Job | Change from R0 n24 (checked by diff) | t_D16 | SU used | Health |
 |---|---|---|---|---|---|
 | `R2_n24` (+ctrl 22598700) | 22598695 | `max_dt` 0.005 → 0.0025, `cfl` 0.3 → 0.15 (median dt 0.0025 vs 0.005, `dthistory.dat`) | 8.29 | 5570.7 | PASS |
-| `R3_n32` (+ctrl 22598701) | 22598696 | 32 cells/d, Cahn number of the 24/d deck (`--cn-from 24`) | 8.19 | 12131.8 | PASS |
+| `R3_n32` (+ctrl 22598701) | 22598696 | 32 cells/d, Cahn number of the 24/d deck (`--cn-from 24`); the builder also sets `max_dt` 0.0025 at 32/d, as in R0 n32 | 8.19 | 12131.8 | PASS |
 | `R6_n24` (+ctrl 22598703) | 22598697 | H = 30 d (box 8 × 30 × 8, interface at y = 28 d) | 8.17 | 4767.9 | PASS |
 
 **Total 22470 SU** (`1c.su_used`; estimate 20.5k, cap 26k; R6 used 4.8k
@@ -49,6 +49,7 @@ against 3.4k estimated). Analysis on the login node, 0 SU.
 | **R6** to 12 d (C7) | 2e-5 | −7e-5 | −3e-5 | −2e-4 | −3e-4 | −2e-5 | 8e-4 |
 | R6 at D16 (wall effect, not scored) | +0.009 | −7e-5 | −3e-5 | −0.002 | −0.009 | 3e-5 | +0.02 |
 | R0 n32 vs n24 (context) | −0.13 | −1.44 | +0.22 | +1.51 | −1.73 | −0.04 | −0.34 |
+| R3 vs R2: grid at fixed dt = 0.0025 and fixed Cn (added after review, not scored) | +1.16 | −2.77 | −2.79 | −6.45 | −2.34 | −0.03 | +4.24 |
 
 | # | Verdict |
 |---|---|
@@ -72,12 +73,18 @@ against 3.4k estimated). Analysis on the login node, 0 SU.
    exchange Sh_ex drops 4.4 %, in line with the lower grain speed. The order
    of the error is unknown from two dt; if it is first order, the dt → 0
    speed is a further ≈ 1.3 % lower than R2.
-2. **The grid is converged at a fixed band width.** R3 is within 1.7 % of
-   R0 n24 on every quantity (speed 0.13 %). The R0 24/32 agreement of
-   0c (ΔV_I −1.7 %) is partly a cancellation: refining the grid at a fixed
-   band raises ΔV_I by 1.7 %, and thinning the band lowers it by 3.5 %
-   (R3 vs n32). The band width, not the grid, sets the melt uncertainty, and
-   both are inside the 5 % screen.
+2. **Corrected after the first review: the 24/32 agreement is a
+   cancellation of a dt error and a grid error.** Every 32/d deck (R0 n32,
+   R3) already runs at dt = 0.0025, R2's timestep. So R3 vs R0 n24 changes
+   both h and dt, and does *not* show grid convergence. At fixed dt (R3 vs
+   R2) the finer grid makes the grain 1.2 % faster, while at fixed grid (R2
+   vs R0 n24) the smaller dt makes it 1.3 % slower; the two nearly cancel
+   between R0 n24 and R0 n32 (−0.13 %). The same holds for the drag-down
+   (grid −2.8 / −2.8 / −6.5 %, dt +4.0 / +3.5 / +8.6 % for M_2 / M_4 / M_8)
+   and the ice loss (−2.3 %, +4.1 %). The band width at fixed h and dt
+   (R3 vs R0 n32) changes ΔV_I by 3.5 % and the rest by ≤ 2.6 %.
+   The 0c screens, built on the 24/32 pair, therefore understate each
+   error taken alone by a factor of up to ~5 (speed).
 3. **The bottom wall is immaterial.** Down to 12 d, R6 equals R0 to
    ≤ 1e-3 %. Only in the last ≈ 2 d does the wall (4 d below the grain in R0)
    slow the R0 grain, by 0.17 % at D16; all scored quantities at D16 change
@@ -110,8 +117,11 @@ python build_ledger.py` (≈ 1 min).
 ## 8. Decision and consequences (proposed; the user decides)
 
 - **Quoted uncertainties (Appendix B):** timestep: settling 1.3 %,
-  drag-down 4 % (M_2, M_4) and 9 % (M_8), ice loss 4 %; grid/band: ≤ 3.5 %;
-  bottom wall: none. The melt headline (Q2: ΔV_I, enhancement) is credible
+  drag-down 4 % (M_2, M_4) and 9 % (M_8), ice loss 4 %; grid at fixed dt:
+  settling 1.2 %, drag-down 3–6.5 %, ice loss 2.3 %; band width: ≤ 3.5 %;
+  bottom wall: none. The dt and grid errors have opposite signs, so the
+  production pair (24/d at 0.005, 32/d at 0.0025) agrees better than either
+  error alone. The melt headline (Q2: ΔV_I, enhancement) is credible
   within 5 % on every axis. The drag-down headline (Q1) carries a dt
   uncertainty of 4–9 %, in one direction (a smaller dt gives more
   drag-down).
@@ -123,9 +133,11 @@ python build_ledger.py` (≈ 1 min).
      the dt effect. Cost: 0 SU.
   2. Measure the order: one short run at dt/4 to D8 (≈ 5 k SU), then quote
      a Richardson-extrapolated value.
-  3. Run all later groups at dt/2: ≈ 2.2 × the SU of every grain run
-     (R2 used 5.6 k against 2.5 k), which the 400 k budget could carry only
-     by dropping groups.
+  3. Run all later 24/d groups at dt/2: ≈ 2.2 × the SU of every 24/d grain
+     run (R2 used 5.6 k against 2.5 k). Steps 2–8 (139 k planned) would
+     grow to ≈ 250–300 k, more than the 25 % contingency and the ≥ 100 k
+     referee reserve allow within the 365 k left. It would also not converge
+     the result: at dt/2 the grid error (1.2 %) is no longer offset.
 - **Group order (§9 item 2):** no change. H = 22 d stays.
 - **Housekeeping:** the Granite archive of the 1c runs is due by
   2026-12-21; then `REDUCED_OK` and a rerun without raw.

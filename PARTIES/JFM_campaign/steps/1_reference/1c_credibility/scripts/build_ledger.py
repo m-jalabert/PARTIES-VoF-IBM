@@ -28,6 +28,7 @@ comparisons = {  # label: (run, ref, end depth, scored?)
     'R6': ('R6', 'R0_24', 'D12', True),
     'R6.wall_effect.D16': ('R6', 'R0_24', 'D16', False),
     'R0_32.vs_n24': ('R0_32', 'R0_24', 'D16', False),        # baseline, same definitions
+    'R3.vs_R2': ('R3', 'R2', 'D16', False),                  # grid at fixed dt (0.0025) and fixed Cn
 }
 DEF = {'settling': 'mean grain speed over grain depth 4 d..{e}, relative difference',
        'dragdown.D2': 'peak excess meltwater below 2 d (to {e}), relative difference',
@@ -43,6 +44,8 @@ for label, (run, ref, end, scored) in comparisons.items():
     key = f'{label}.diff_pct' if not label.startswith('R6.wall') else label
     if label in ('R3.vs_n24', 'R3.vs_n32'):
         key = f'R3.diff_pct.{label.split(".")[1]}'
+    if label == 'R3.vs_R2':
+        key = '1c.grid_at_fixed_dt.R3_vs_R2'
     if label == 'R0_32.vs_n24':
         key = '1c.baseline.R0_n32_vs_n24'
     w = '12-16 d' if end == 'D16' else '8-12 d'

@@ -55,6 +55,62 @@
   "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
   "substep": "1c"
  },
+ "1c.grid_at_fixed_dt.R3_vs_R2.dragdown.D2": {
+  "value": -2.766553583993292,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R2: peak excess meltwater below 2 d (to D16), relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "1c.grid_at_fixed_dt.R3_vs_R2.dragdown.D4": {
+  "value": -2.7889633041817685,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R2: peak excess meltwater below 4 d (to D16), relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "1c.grid_at_fixed_dt.R3_vs_R2.dragdown.D8": {
+  "value": -6.449266683636756,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R2: peak excess meltwater below 8 d (to D16), relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "1c.grid_at_fixed_dt.R3_vs_R2.ice_loss": {
+  "value": -2.3422177039031156,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R2: excess ice loss Delta V_I at D16, relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "1c.grid_at_fixed_dt.R3_vs_R2.late_enh": {
+  "value": -0.03207201856708375,
+  "uncertainty": null,
+  "unit": "pp",
+  "definition": "R3 vs R2: late melt-rate enhancement (last of ten intervals of [0, t_D16]), difference in percentage points; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "1c.grid_at_fixed_dt.R3_vs_R2.settling": {
+  "value": 1.1638486121271496,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R2: mean grain speed over grain depth 4 d..D16, relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "1c.grid_at_fixed_dt.R3_vs_R2.sh": {
+  "value": 4.243581989200429,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R2: meltwater exchange Sherwood number Sh_ex on r = 0.75 d, mean over grain depth 12-16 d, relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
  "1c.su_used": {
   "value": 22470.4,
   "uncertainty": null,

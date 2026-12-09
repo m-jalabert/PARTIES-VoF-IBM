@@ -262,6 +262,48 @@
    }
   }
  },
+ "R3.vs_R2": {
+  "ref": "R2",
+  "end": "D16",
+  "scored": false,
+  "items": {
+   "settling": {
+    "value": 1.1638486121271496,
+    "screen": 1.0,
+    "pass_": false
+   },
+   "dragdown.D2": {
+    "value": -2.766553583993292,
+    "screen": 3.0,
+    "pass_": true
+   },
+   "dragdown.D4": {
+    "value": -2.7889633041817685,
+    "screen": 3.0,
+    "pass_": true
+   },
+   "dragdown.D8": {
+    "value": -6.449266683636756,
+    "screen": 3.0,
+    "pass_": false
+   },
+   "ice_loss": {
+    "value": -2.3422177039031156,
+    "screen": 5.0,
+    "pass_": true
+   },
+   "late_enh": {
+    "value": -0.03207201856708375,
+    "screen": 0.5,
+    "pass_": true
+   },
+   "sh": {
+    "value": 4.243581989200429,
+    "screen": 10.0,
+    "pass_": true
+   }
+  }
+ },
  "C2": {
   "R2": false,
   "R3.vs_n24": true,
