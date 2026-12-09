@@ -1,0 +1,370 @@
+{
+ "1c.baseline.R0_n32_vs_n24.dragdown.D2": {
+  "value": -1.4420284084642243,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R0_32 vs R0_24: peak excess meltwater below 2 d (to D16), relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "1c.baseline.R0_n32_vs_n24.dragdown.D4": {
+  "value": 0.21976518096658015,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R0_32 vs R0_24: peak excess meltwater below 4 d (to D16), relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "1c.baseline.R0_n32_vs_n24.dragdown.D8": {
+  "value": 1.5068200280706545,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R0_32 vs R0_24: peak excess meltwater below 8 d (to D16), relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "1c.baseline.R0_n32_vs_n24.ice_loss": {
+  "value": -1.7321532899262082,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R0_32 vs R0_24: excess ice loss Delta V_I at D16, relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "1c.baseline.R0_n32_vs_n24.late_enh": {
+  "value": -0.0382256137786019,
+  "uncertainty": null,
+  "unit": "pp",
+  "definition": "R0_32 vs R0_24: late melt-rate enhancement (last of ten intervals of [0, t_D16]), difference in percentage points; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "1c.baseline.R0_n32_vs_n24.settling": {
+  "value": -0.13302677938653584,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R0_32 vs R0_24: mean grain speed over grain depth 4 d..D16, relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "1c.baseline.R0_n32_vs_n24.sh": {
+  "value": -0.3398134754151072,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R0_32 vs R0_24: meltwater exchange Sherwood number Sh_ex on r = 0.75 d, mean over grain depth 12-16 d, relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "1c.su_used": {
+  "value": 22470.4,
+  "uncertainty": null,
+  "unit": "SU",
+  "definition": "SU charged to the 1c runs (R2, R3, R6 and their controls); analysis on the login node, 0 SU",
+  "source": "steps/1_reference/1c_credibility/runs.csv",
+  "substep": "1c"
+ },
+ "R2.diff_pct.dragdown.D2": {
+  "value": 3.968695346690043,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R2 vs R0_24: peak excess meltwater below 2 d (to D16), relative difference; screen 3.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R2.diff_pct.dragdown.D4": {
+  "value": 3.537423498829839,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R2 vs R0_24: peak excess meltwater below 4 d (to D16), relative difference; screen 3.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R2.diff_pct.dragdown.D8": {
+  "value": 8.595245433153199,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R2 vs R0_24: peak excess meltwater below 8 d (to D16), relative difference; screen 3.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R2.diff_pct.ice_loss": {
+  "value": 4.103208720883722,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R2 vs R0_24: excess ice loss Delta V_I at D16, relative difference; screen 5.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R2.diff_pct.late_enh": {
+  "value": 0.054801274565436486,
+  "uncertainty": null,
+  "unit": "pp",
+  "definition": "R2 vs R0_24: late melt-rate enhancement (last of ten intervals of [0, t_D16]), difference in percentage points; screen 0.5",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R2.diff_pct.settling": {
+  "value": -1.275048653722155,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R2 vs R0_24: mean grain speed over grain depth 4 d..D16, relative difference; screen 1.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R2.diff_pct.sh": {
+  "value": -4.379028333111135,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R2 vs R0_24: meltwater exchange Sherwood number Sh_ex on r = 0.75 d, mean over grain depth 12-16 d, relative difference; screen 10.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R2.t_D16": {
+  "value": 8.289468604914427,
+  "uncertainty": null,
+  "unit": "t*",
+  "definition": "time at which the grain of R2 reaches 16 d",
+  "source": "steps/1_reference/1c_credibility/figdata/metrics_1c.json",
+  "substep": "1c"
+ },
+ "R3.diff_pct.vs_n24.dragdown.D2": {
+  "value": 1.092345679345108,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R0_24: peak excess meltwater below 2 d (to D16), relative difference; screen 3.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R3.diff_pct.vs_n24.dragdown.D4": {
+  "value": 0.649802751352202,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R0_24: peak excess meltwater below 4 d (to D16), relative difference; screen 3.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R3.diff_pct.vs_n24.dragdown.D8": {
+  "value": 1.5916484494192806,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R0_24: peak excess meltwater below 8 d (to D16), relative difference; screen 3.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R3.diff_pct.vs_n24.ice_loss": {
+  "value": 1.6648849358919637,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R0_24: excess ice loss Delta V_I at D16, relative difference; screen 5.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R3.diff_pct.vs_n24.late_enh": {
+  "value": 0.022729255998352738,
+  "uncertainty": null,
+  "unit": "pp",
+  "definition": "R3 vs R0_24: late melt-rate enhancement (last of ten intervals of [0, t_D16]), difference in percentage points; screen 0.5",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R3.diff_pct.vs_n24.settling": {
+  "value": -0.12603967765529855,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R0_24: mean grain speed over grain depth 4 d..D16, relative difference; screen 1.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R3.diff_pct.vs_n24.sh": {
+  "value": -0.321274001556604,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R0_24: meltwater exchange Sherwood number Sh_ex on r = 0.75 d, mean over grain depth 12-16 d, relative difference; screen 10.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R3.diff_pct.vs_n32.dragdown.D2": {
+  "value": 2.571455202337991,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R0_32: peak excess meltwater below 2 d (to D16), relative difference; screen 3.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R3.diff_pct.vs_n32.dragdown.D4": {
+  "value": 0.42909456992752393,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R0_32: peak excess meltwater below 4 d (to D16), relative difference; screen 3.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R3.diff_pct.vs_n32.dragdown.D8": {
+  "value": 0.08356918414464953,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R0_32: peak excess meltwater below 8 d (to D16), relative difference; screen 3.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R3.diff_pct.vs_n32.ice_loss": {
+  "value": 3.4569173331340908,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R0_32: excess ice loss Delta V_I at D16, relative difference; screen 5.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R3.diff_pct.vs_n32.late_enh": {
+  "value": 0.060954869776954634,
+  "uncertainty": null,
+  "unit": "pp",
+  "definition": "R3 vs R0_32: late melt-rate enhancement (last of ten intervals of [0, t_D16]), difference in percentage points; screen 0.5",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R3.diff_pct.vs_n32.settling": {
+  "value": 0.006996408828574552,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R0_32: mean grain speed over grain depth 4 d..D16, relative difference; screen 1.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R3.diff_pct.vs_n32.sh": {
+  "value": 0.018602688300140002,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R3 vs R0_32: meltwater exchange Sherwood number Sh_ex on r = 0.75 d, mean over grain depth 12-16 d, relative difference; screen 10.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R3.t_D16": {
+  "value": 8.18857004311086,
+  "uncertainty": null,
+  "unit": "t*",
+  "definition": "time at which the grain of R3 reaches 16 d",
+  "source": "steps/1_reference/1c_credibility/figdata/metrics_1c.json",
+  "substep": "1c"
+ },
+ "R6.diff_pct.dragdown.D2": {
+  "value": -7.229277815268276e-05,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R6 vs R0_24: peak excess meltwater below 2 d (to D12), relative difference; screen 3.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R6.diff_pct.dragdown.D4": {
+  "value": -3.355899408363783e-05,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R6 vs R0_24: peak excess meltwater below 4 d (to D12), relative difference; screen 3.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R6.diff_pct.dragdown.D8": {
+  "value": -0.00022671494417370042,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R6 vs R0_24: peak excess meltwater below 8 d (to D12), relative difference; screen 3.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R6.diff_pct.ice_loss": {
+  "value": -0.00029421056715328575,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R6 vs R0_24: excess ice loss Delta V_I at D12, relative difference; screen 5.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R6.diff_pct.late_enh": {
+  "value": -1.919193993416002e-05,
+  "uncertainty": null,
+  "unit": "pp",
+  "definition": "R6 vs R0_24: late melt-rate enhancement (last of ten intervals of [0, t_D12]), difference in percentage points; screen 0.5",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R6.diff_pct.settling": {
+  "value": 2.4696173084315376e-05,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R6 vs R0_24: mean grain speed over grain depth 4 d..D12, relative difference; screen 1.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R6.diff_pct.sh": {
+  "value": 0.0007714011727166792,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R6 vs R0_24: meltwater exchange Sherwood number Sh_ex on r = 0.75 d, mean over grain depth 8-12 d, relative difference; screen 10.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R6.t_D16": {
+  "value": 8.174973196360538,
+  "uncertainty": null,
+  "unit": "t*",
+  "definition": "time at which the grain of R6 reaches 16 d",
+  "source": "steps/1_reference/1c_credibility/figdata/metrics_1c.json",
+  "substep": "1c"
+ },
+ "R6.wall_effect.D16.dragdown.D2": {
+  "value": -7.229277815268276e-05,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R6 vs R0_24: peak excess meltwater below 2 d (to D16), relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R6.wall_effect.D16.dragdown.D4": {
+  "value": -3.2506015035238534e-05,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R6 vs R0_24: peak excess meltwater below 4 d (to D16), relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R6.wall_effect.D16.dragdown.D8": {
+  "value": -0.001743233611417594,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R6 vs R0_24: peak excess meltwater below 8 d (to D16), relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R6.wall_effect.D16.ice_loss": {
+  "value": -0.008908841885180152,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R6 vs R0_24: excess ice loss Delta V_I at D16, relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R6.wall_effect.D16.late_enh": {
+  "value": 2.7267949812337378e-05,
+  "uncertainty": null,
+  "unit": "pp",
+  "definition": "R6 vs R0_24: late melt-rate enhancement (last of ten intervals of [0, t_D16]), difference in percentage points; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R6.wall_effect.D16.settling": {
+  "value": 0.009018617188294442,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R6 vs R0_24: mean grain speed over grain depth 4 d..D16, relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R6.wall_effect.D16.sh": {
+  "value": 0.020553424433678025,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "R6 vs R0_24: meltwater exchange Sherwood number Sh_ex on r = 0.75 d, mean over grain depth 12-16 d, relative difference; reported, not scored",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ }
+}

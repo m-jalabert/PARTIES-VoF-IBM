@@ -40,7 +40,7 @@ Each sub-step edits **only its own row**. States: `planned`,
 | 0e | done | 2026-12-07 | [REPORT](steps/0_infrastructure/0e_article_methods/REPORT.md) | `article/` compiles (JFM class); §2, §3, Table 1, App. A drafted; 0 numerals outside the ledger; 22 verified refs; 0 SU |
 | 1a | review | 2026-12-08 | [REPORT](steps/1_reference/1a_persistence/REPORT.md) | Analysed from raw (reductions held); C3–C5 PASS; O1 growing (enh. 1.85% at t*=30); 7386 SU |
 | 1b | **done** | 2026-12-09 | [REPORT](steps/1_reference/1b_mechanism_twins/REPORT.md) | Analysed from raw; s_melt ≈ 0 (R4 = R0 to 1e-6); passive drag-down +8–21 %; heat flux +1.9 % without melt; C2 FAIL immaterial; 4989 SU; accepted |
-| 1c | running | 2026-12-07 | | Batch submitted 2026-12-07; R2, R3, R6 queued |
+| 1c | review | 2026-12-09 | [REPORT](steps/1_reference/1c_credibility/REPORT.md) | R3 (grid) and R6 (wall) PASS all; R2 (dt/2) FAIL C2/C3: settling −1.3 %, drag-down +3.5…+8.6 %, ice loss +4.1 %; 22470 SU |
 | 2a | planned | | | |
 | 2b | planned | | | Go/no-go from 2a |
 | 2c | planned | | | |

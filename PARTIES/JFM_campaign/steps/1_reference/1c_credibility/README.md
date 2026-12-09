@@ -1,7 +1,7 @@
 # Sub-step 1c: credibility (R2 timestep, R3 band width, R6 bottom wall)
 
 **Plan:** `PLAN.md` §7 step 1, §4.0 (R2, R3, R6). **Inputs:** 0b, 0c (R0
-24/32 differences). **State:** P4, runs submitted 2026-12-07; see State at the end. Runs are submitted in the joint Step-1 batch
+24/32 differences). **State:** review (2026-12-09); see State at the end. Runs are submitted in the joint Step-1 batch
 ([../README.md](../README.md)).
 
 ## Goal
@@ -58,3 +58,4 @@ a taller box for later groups).
 
 - 2026-12-07: plan written; waiting for approval.
 - 2026-12-07: plan approved; `R2_n24` 22598695 (+ctrl 22598700), `R3_n32` 22598696 (+ctrl 22598701), `R6_n24` 22598697 (+ctrl 22598703) submitted. **Next:** first-hour health, then reduce on completion.
+- 2026-12-09: all six runs done, health PASS (22470 SU). Analysed from raw time series + the reduced grain crops on scratch (D8). C1, C4–C7 PASS; R2 fails C2 (−1.28 %) and C3 (+3.5…+8.6 %). REPORT.md written; **next:** user review, Granite archive by 2026-12-21, then `REDUCED_OK` and a rerun without raw.
