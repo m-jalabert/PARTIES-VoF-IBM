@@ -1,6 +1,6 @@
 # Sub-step 1b: mechanism twins (R4 melting off, R5 passive scalars) — report
 
-**Date:** 2026-12-09. **Status:** draft, awaiting the user's review.
+**Date:** 2026-12-09. **Status:** accepted by the user, 2026-12-09.
 
 ## 1. Goal and questions
 
