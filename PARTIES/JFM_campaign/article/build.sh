@@ -9,6 +9,9 @@ export BSTINPUTS=./jfm//:
 PY=/apps/anvil/external/apps/anaconda/2025.06/bin/python3
 $PY tools/ledger2tex.py
 cp -p ../steps/0_infrastructure/0e_article_methods/figures/figA1_cutcell_validation.pdf figures/
+cp -p ../steps/1_reference/1a_persistence/figures/fig06_excess_ice_R1.pdf \
+      ../steps/1_reference/1b_mechanism_twins/figures/fig06_mechanism_1b.pdf \
+      ../steps/1_reference/1c_credibility/figures/figB1_credibility_1c.pdf figures/
 pdflatex -interaction=nonstopmode -halt-on-error main >/dev/null || { grep -A5 '^!' main.log; exit 1; }
 bibtex main >/dev/null || { cat main.blg; exit 1; }
 pdflatex -interaction=nonstopmode -halt-on-error main >/dev/null

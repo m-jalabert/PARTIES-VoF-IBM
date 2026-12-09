@@ -1,6 +1,6 @@
 # Sub-step 1c: credibility (R2 timestep, R3 grid at fixed band, R6 bottom wall) — report
 
-**Date:** 2026-12-09. **Status:** review.
+**Date:** 2026-12-09. **Status:** accepted by the user, 2026-12-09 (option 1: keep dt = 0.005, quote the R2 and R3−R2 differences as the numerical uncertainty).
 
 ## 1. Goal
 

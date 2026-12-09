@@ -21,7 +21,8 @@ Verification (all three must pass before ARCHIVED_OK is written):
   3. recall: chosen objects are copied back to scratch and re-hashed (small.tar member by member).
 
 Runs on a login node (Globus does the transfer: 0 SU). Paths come only from registry.find().
-It refuses a run without REDUCED_OK and never deletes anything on any tier.
+It refuses a run without REDUCED_OK (unless --before-reduced-ok and a reduced MANIFEST exist)
+and never deletes anything on any tier.
 State of each run: <scratch work>/<case>_<jobid>/state.json.
 """
 import argparse
@@ -128,7 +129,11 @@ def cmd_plan(a):
     for case in a.cases:
         run = resolve(case)
         if not (run['reduced'] / 'REDUCED_OK').exists():
-            sys.exit(f"{run['name']}: no REDUCED_OK in {run['reduced']}; refusing (PLAN §6.6)")
+            # step 1 on: REDUCED_OK needs the archived sha256 (jfm_reduce.py --verify), so the archive
+            # may come first when the reduced product exists (its MANIFEST was written by jfm_reduce.py)
+            if not (a.before_reduced_ok and (run['reduced'] / 'MANIFEST.json').exists()):
+                sys.exit(f"{run['name']}: no REDUCED_OK in {run['reduced']}; refusing (PLAN §6.6; "
+                         "--before-reduced-ok if the reduced product exists)")
         st = load_state(run)
         if st.get('task'):
             sys.exit(f"{run['name']}: already submitted (task {st['task']}); plan is frozen")
@@ -390,6 +395,8 @@ def main():
     q = sp.add_parser('plan')
     q.add_argument('cases', nargs='+')
     q.add_argument('--ref-sums', type=Path, help='existing SHA256SUMS (top folder *_<jobid>/)')
+    q.add_argument('--before-reduced-ok', action='store_true',
+                   help='archive a run whose reduced product exists but has no REDUCED_OK yet (it needs this archive)')
     q = sp.add_parser('submit')
     q.add_argument('cases', nargs='+')
     q.add_argument('--again', action='store_true', help='resend a submitted run (earlier task ids are kept)')

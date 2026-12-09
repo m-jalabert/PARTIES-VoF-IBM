@@ -1,8 +1,8 @@
 # Sub-step 1a: persistence of the melt enhancement (R1)
 
 **Plan:** `PLAN.md` §7 step 1, §4.0 (R1). **Inputs:** 0b (raw + reduced
-cut24), 0c (D1–D9, D3 core/ring). **State:** P4, gate and control
-submitted 2026-12-07; see State at the end. Runs are submitted in the joint Step-1 batch
+cut24), 0c (D1–D9, D3 core/ring). **State:** done, accepted
+2026-12-09; see State at the end. Runs are submitted in the joint Step-1 batch
 ([../README.md](../README.md)).
 
 ## Goal
@@ -83,3 +83,4 @@ avoids a second restart path.
   (login node; 2D from the reduced midplanes + ice map, 3D from raw Data_N every second cell). The 3D render needs
   pyvista 0.49 / vtk 9.7.1: `PYTHONPATH=/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/viz_full_domain_20261118/deps
   VTK_DEFAULT_OPENGL_WINDOW=vtkEGLRenderWindow` (scratch, purgeable: reinstall with `pip install --target`).
+- 2026-12-09: **accepted by the user.** Conclusions in [../README.md](../README.md) (Step-1 conclusions); article §4 / App. B drafted from the ledger; raw runs archived to Granite (see the step README).

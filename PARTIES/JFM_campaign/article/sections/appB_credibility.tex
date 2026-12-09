@@ -1,4 +1,69 @@
-% Plan steps 1c and 9c; App. B of the figure map.
+% Plan steps 1c and 9c; App. B of the figure map. Drafted 2026-12-09 from the 1c REPORT (accepted).
+% Later rows (box size, 32/d confirmations of steps 2-7) are added by those steps.
 \section{Grid, timestep, band width and box size}\label{app:credibility}
 
-[To be written.]
+Three variants of the reference case test the numerical parameters (table~\ref{tab:credibility},
+figure~\ref{fig:credibility}). R2 halves the upper bound of the timestep, from
+$\LG{R0.max_dt.n24}$ to $\LG{R2.max_dt}$ (in $d/U$), which binds almost throughout. R3 uses
+$\LG{numerics.cells_per_d.n32}$ cells per diameter with the Cahn number of the
+$\LG{numerics.cells_per_d.n24}$-cell deck, so that the phase-field band keeps its physical width;
+like every finer deck it also runs at the smaller timestep. R6 has a box of height
+$H=\LG{R6.box_height}\,d$ instead of $\LG{setup.box.Ly}\,d$. Each run has its own control and is
+compared with R0 at equal grain depth.
+
+\para{Timestep.} Halving the timestep slows the grain uniformly, by
+$\LG{R2.diff_pct.settling}\,\%$ over the descent, so the terminal speed itself depends on the
+timestep through the grain coupling. A slower grain leaves more meltwater below each plane at
+equal depth: the drag-down peaks rise by $\LG{R2.diff_pct.dragdown.D2}$,
+$\LG{R2.diff_pct.dragdown.D4}$ and $\LG{R2.diff_pct.dragdown.D8}\,\%$. The melt quantities move
+less: $\Delta V_I$ by $\LG{R2.diff_pct.ice_loss}\,\%$, and the late enhancement by
+$\LG{R2.diff_pct.late_enh}$ percentage points.
+
+\para{Grid and band width.} At the smaller timestep, refining the grid with a fixed band width
+(R3 against R2) speeds the grain up by $\LG{1c.grid_at_fixed_dt.R3_vs_R2.settling}\,\%$ and
+changes $\Delta V_I$ by $\LG{1c.grid_at_fixed_dt.R3_vs_R2.ice_loss}\,\%$. The timestep and grid
+errors have opposite signs, so the two production resolutions agree more closely than either
+error alone (settling $\LG{1c.baseline.R0_n32_vs_n24.settling}\,\%$). Thinning the band at the
+finer grid (R3 against R0 at $\LG{numerics.cells_per_d.n32}$ cells per diameter) changes
+$\Delta V_I$ by $\LG{R3.diff_pct.vs_n32.ice_loss}\,\%$ and the other quantities by less.
+
+\para{Box height.} Down to $\LG{R6.scored_depth}\,d$, R6 reproduces R0 to within
+$\LG{R6.diff_pct.sh}\,\%$ on every quantity. Only in the last diameters of the descent does the
+bottom wall of the reference box slow the grain; at the end depth every quantity changes by less
+than $\LG{R6.wall_effect.D16.sh}\,\%$.
+
+We therefore quote the timestep and grid differences as the numerical uncertainty of the
+reference numbers. The melt enhancement is affected by a few per cent of its value; the
+drag-down, by up to $\LG{R2.diff_pct.dragdown.D8}\,\%$.
+
+\begin{table}
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lccccccc}
+    \toprule
+    Comparison & $w$ & $M_2$ & $M_4$ & $M_8$ & $\Delta V_I$ & late enh. & $\textit{Sh}_{ex}$ \\
+     & (\%) & (\%) & (\%) & (\%) & (\%) & (p.p.) & (\%) \\
+    \midrule
+    R2 -- R0 (timestep) & \LG{R2.diff_pct.settling} & \LG{R2.diff_pct.dragdown.D2} & \LG{R2.diff_pct.dragdown.D4} & \LG{R2.diff_pct.dragdown.D8} & \LG{R2.diff_pct.ice_loss} & \LG{R2.diff_pct.late_enh} & \LG{R2.diff_pct.sh} \\
+    R3 -- R2 (grid) & \LG{1c.grid_at_fixed_dt.R3_vs_R2.settling} & \LG{1c.grid_at_fixed_dt.R3_vs_R2.dragdown.D2} & \LG{1c.grid_at_fixed_dt.R3_vs_R2.dragdown.D4} & \LG{1c.grid_at_fixed_dt.R3_vs_R2.dragdown.D8} & \LG{1c.grid_at_fixed_dt.R3_vs_R2.ice_loss} & \LG{1c.grid_at_fixed_dt.R3_vs_R2.late_enh} & \LG{1c.grid_at_fixed_dt.R3_vs_R2.sh} \\
+    R3 -- R0, fine grid (band) & \LG{R3.diff_pct.vs_n32.settling} & \LG{R3.diff_pct.vs_n32.dragdown.D2} & \LG{R3.diff_pct.vs_n32.dragdown.D4} & \LG{R3.diff_pct.vs_n32.dragdown.D8} & \LG{R3.diff_pct.vs_n32.ice_loss} & \LG{R3.diff_pct.vs_n32.late_enh} & \LG{R3.diff_pct.vs_n32.sh} \\
+    R0, fine -- coarse & \LG{1c.baseline.R0_n32_vs_n24.settling} & \LG{1c.baseline.R0_n32_vs_n24.dragdown.D2} & \LG{1c.baseline.R0_n32_vs_n24.dragdown.D4} & \LG{1c.baseline.R0_n32_vs_n24.dragdown.D8} & \LG{1c.baseline.R0_n32_vs_n24.ice_loss} & \LG{1c.baseline.R0_n32_vs_n24.late_enh} & \LG{1c.baseline.R0_n32_vs_n24.sh} \\
+    R6 -- R0, end depth (wall) & \LG{R6.wall_effect.D16.settling} & \LG{R6.wall_effect.D16.dragdown.D2} & \LG{R6.wall_effect.D16.dragdown.D4} & \LG{R6.wall_effect.D16.dragdown.D8} & \LG{R6.wall_effect.D16.ice_loss} & \LG{R6.wall_effect.D16.late_enh} & \LG{R6.wall_effect.D16.sh} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Relative differences of the reference quantities: mean grain speed over the descent,
+  peak drag-down below three planes, excess ice loss and late melt-rate enhancement at the end
+  depth, and the meltwater exchange Sherwood number near the end of the descent.}
+  \label{tab:credibility}
+\end{table}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{figB1_credibility_1c}
+  \caption{Credibility runs. (\textit{a}) Grain speed over that of R0 at equal depth;
+  (\textit{b}) $M_4$ and (\textit{c}) $M_8$ against grain depth; (\textit{d}) ice-loss
+  enhancement over the matched control against time. The grey line marks the end of the R6
+  scoring window.}
+  \label{fig:credibility}
+\end{figure}

@@ -1,4 +1,91 @@
-% Plan steps 1a--1c (group R) and 10b; candidate figures from 0c.
+% Plan steps 1a--1c (group R) and 10b. Drafted 2026-12-09 from the REPORTs of 0c, 1a, 1b, 1c
+% (all accepted). Figures are the sub-step drafts; the final assembly is plan step 9c.
 \section{The reference case: settling, drag-down and melt enhancement}\label{sec:reference}
 
-[To be written from the reports of the reference sub-steps.]
+The reference grain (R0) starts at rest just below the ice and settles through the meltwater
+layer. All quantities are differences between the grain run and its matched control (the same
+box without a grain, area-scaled), taken at equal time, and every run is stopped when the grain
+centre reaches $\LG{setup.end_depth}\,d$ below the initial interface, at
+$t^*=\LG{R0.t_D16.n24}$. The excess meltwater below a horizontal plane at depth $D$ is written
+$M_D$, in grain volumes $\Vg$; the excess ice loss is $\Delta V_I$.
+
+\subsection{Settling}\label{sec:ref_settling}
+
+The grain reaches a near-terminal speed of $\LG{R0.settling.final_speed.n24}$\,mm\,s$^{-1}$
+($\Rey_p=\LG{R0.settling.Re_p.n24}$), which is $\LG{R0.settling.w_over_wSN.n24}$ of the
+Schiller--Naumann terminal speed of an isolated sphere; the quasi-steady drag is
+$\LG{R0.settling.C_D_over_SN.n24}$ times the correlation. Little of the reduction comes from the
+stratification: with the scalars made passive (R5, no density anomaly) the grain is faster by
+only a factor $\LG{R5.settling_ratio}$ at the end of the descent. The rest is attributed to the
+periodic box (hindered settling), which group C tests.
+
+\subsection{Drag-down of meltwater}\label{sec:ref_dragdown}
+
+The grain carries meltwater down in a shell and a wake. The excess below each plane rises as the
+grain crosses it and then falls back as the light water rises: the peaks are
+$M_2=\LG{R0.dragdown.peak.D2.n24}\,\Vg$, $M_4=\LG{R0.dragdown.peak.D4.n24}\,\Vg$ and
+$M_8=\LG{R0.dragdown.peak.D8.n24}\,\Vg$ (figure~\ref{fig:mechanism}\,\textit{a,b}).
+
+Two twins separate the causes. With melting switched off (R4, Stefan number zero) the drag-down is
+unchanged: the relative change of the peaks is $\LG{R4.melt_share.D2}$, $\LG{R4.melt_share.D4}$
+and $\LG{R4.melt_share.D8}$. The grain drags down the meltwater that is already present; the
+water melted during the descent does not reach it. With the scalar buoyancy switched off (R5),
+the peaks grow by factors $\LG{R5.dragdown_ratio.D2}$, $\LG{R5.dragdown_ratio.D4}$ and
+$\LG{R5.dragdown_ratio.D8}$, and the excess no longer returns upwards. Drag-down is therefore a
+property of the grain and of the existing layer, limited by the buoyancy of the entrained water.
+
+\subsection{Melt enhancement}\label{sec:ref_melt}
+
+When the grain reaches the end depth, the ice has lost an extra
+$\Delta V_I=\LG{R0.melt.excess_ice_loss_gv.n24}\,\Vg$, an enhancement of
+$\LG{R0.melt.enhancement_pct.n24}\,\%$ over the control; over the last tenth of the descent the
+melt rate is $\LG{R0.melt.late_rate_enh_pct.n24}\,\%$ above the control rate. The extra loss is
+not spread evenly. Within $\LG{R0.footprint.zero_radius.n24}\,d$ of the release point the ice
+melts less than in the control (by $\LG{R0.footprint.centre_pct.n24}\,\%$ at the centre), and a
+ring beyond it melts up to $\LG{R0.footprint.ring_pct.n24}\,\%$ more. The net enhancement is thus
+a balance between a suppressed core and a weak outer ring, and depends on the area over which it
+is averaged.
+
+The enhancement does not need melt feedback. With melting off (R4) the grain still raises the heat
+conducted into the ice by $\LG{R4.heatflux_enhancement_pct.D16}\,\%$, close to the ice-loss
+enhancement of R0; the extra melt is the grain's stirring of the heat supply. Without scalar
+buoyancy (R5) the ice-loss enhancement changes by a factor of only $\LG{R5.ice_loss_ratio.D16}$.
+
+\subsection{Persistence}\label{sec:ref_persistence}
+
+Continued past landing (R1; the grain comes to rest at $t^*=\LG{R1.landing.t}$), the excess loss
+keeps growing (figure~\ref{fig:persistence}). The excess rate peaks while the grain is still
+settling and then decays slowly: over the last part of the run it is $\LG{R1.late_rate_ratio}$
+of its value at the end of the descent. The enhancement stays nearly constant, with a maximum of
+$\LG{R1.enhancement_pct.peak}\,\%$ at $t^*=\LG{R1.enhancement_pct.peak_t}$ and
+$\LG{R1.enhancement_pct.t30}\,\%$ at the end of the run, when the excess loss is
+$\LG{R1.excess_ice_loss.t30}\,\Vg$. The suppressed core fills in (from
+$\LG{R1.footprint.core_pct.t15}\,\%$ to $\LG{R1.footprint.core_pct.t30}\,\%$) while the ring stays
+near $\LG{R1.footprint.ring_pct.t30}\,\%$, so the net gain persists because the core deficit
+relaxes. The meltwater anomaly in the layer decays more slowly than the run can resolve.
+
+\subsection{Credibility}\label{sec:ref_credibility}
+
+Appendix~\ref{app:credibility} gives the timestep, grid, band-width and box-height errors. The
+melt quantities change by at most $\LG{R2.diff_pct.ice_loss}\,\%$ on any of these axes; the
+drag-down peaks carry a timestep uncertainty of up to $\LG{R2.diff_pct.dragdown.D8}\,\%$, smaller
+than the buoyancy effect measured with R5.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{fig06_mechanism_1b}
+  \caption{Mechanism twins. Excess meltwater below (\textit{a}) $D=2d$ and (\textit{b}) the
+  next plane down, $M_4$, against grain depth for the reference (R0), melting off (R4) and passive
+  scalars (R5); R4 lies on R0. (\textit{c}) Grain speed over that of R0 at equal depth.
+  (\textit{d}) Enhancement over the matched control: ice loss for R0 and R5, heat conducted into
+  the ice for R4.}
+  \label{fig:mechanism}
+\end{figure}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{fig06_excess_ice_R1}
+  \caption{Persistence (R1): excess ice loss and its enhancement over the control after the grain
+  lands.}
+  \label{fig:persistence}
+\end{figure}

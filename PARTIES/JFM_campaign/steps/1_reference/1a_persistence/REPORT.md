@@ -1,6 +1,6 @@
 # Sub-step 1a: persistence of the melt enhancement (R1) — report
 
-**Date:** 2026-12-08. **Status:** draft, awaiting the user's review.
+**Date:** 2026-12-08. **Status:** accepted by the user, 2026-12-09.
 
 ## 1. Goal and questions
 

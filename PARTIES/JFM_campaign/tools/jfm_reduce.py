@@ -255,7 +255,20 @@ def raw_sha_table(run):
             p = (base / rel.strip()).resolve()
             if p.parent == run:
                 table[p.name] = (h, str(sums))
+    # campaign runs: the Granite archive's SHA256SUMS (tools/jfm_archive.py), trusted only once
+    # ARCHIVED_OK (checksums verified on Granite) sits next to the reduced product
+    arch = Path('/anvil/scratch/x-mjalabert/JFM_campaign/steps/0_infrastructure/0d_granite_archive/work/archive') / run.name
+    if out_ok(run) and (arch / 'SHA256SUMS').exists():
+        for line in (arch / 'SHA256SUMS').read_text().splitlines():
+            h, rel = line.split(None, 1)
+            if '/' not in rel and rel != 'small.tar':
+                table.setdefault(rel, (h, str(arch / 'SHA256SUMS')))
     return table
+
+
+def out_ok(run):
+    """ARCHIVED_OK of a raw run: <step>/reduced/<run name>/ARCHIVED_OK."""
+    return (run.parent.parent / 'reduced' / run.name / 'ARCHIVED_OK').exists()
 
 
 def write_manifest(run, out, ns):
@@ -305,7 +318,10 @@ def verify(run, out, sample=None):
         if p.is_file() and not FIELD_RE.match(p.name) and not p.is_symlink():
             if sha256(p) != sha256(run / p.name):
                 bad.append('copy differs from raw: ' + p.name)
+    late = raw_sha_table(run)      # sha256 archived after the reduction (Granite, ARCHIVED_OK)
     for name, s in m['raw_sources'].items():
+        if s['sha256'] is None and name in late:
+            continue
         if s['sha256'] is None and not name.endswith('.h5'):
             continue
         if s['sha256'] is None:

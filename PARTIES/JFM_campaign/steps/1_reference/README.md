@@ -1,7 +1,7 @@
 # Step 1: reference and mechanism (group R)
 
 **Plan:** `PLAN.md` §7 step 1, §4.0. **Inputs:** 0a (tools), 0b (reduced cut
-pair), 0c (jfm_lib, D1–D9). **State:** P4, the whole batch is submitted (2026-12-07); R1 runs from t = 0.
+pair), 0c (jfm_lib, D1–D9). **State:** **done** — 1a, 1b, 1c accepted by the user on 2026-12-09; conclusions below.
 
 The three sub-steps share **one submission batch** (approved by the user on
 2026-12-07, together with the nested `steps/<N>_<slug>/` layout). Their analyses then run in turn, one conversation each:
@@ -83,3 +83,49 @@ The strip controls were reduced earlier.
 needs the Granite archive (`tools/jfm_archive.py`) first. After archiving, rerun only
 `python tools/jfm_reduce.py --verify RUN_DIR OUT_DIR` (seconds). Until then the analyses read raw
 (`JFM_ALLOW_RAW=1`, see 1a). Check: the reduced R1 `ice_thickness.h5` equals 1a's raw cache bit for bit.
+
+## Conclusions of Step 1 (accepted 2026-12-09)
+
+Total **34.8k SU** (1a 7.4k, 1b 5.0k, 1c 22.5k; plan 29k, batch estimate 34k). Numbers below come
+from the sub-step ledgers; details in each REPORT.
+
+1. **Q2, melt enhancement: robust and persistent (1a).** The grain raises the ice loss by
+   ≈ 1.8 % over the control at D16, and the enhancement stays nearly flat (peak 1.96 % at
+   t* ≈ 17, 1.85 % at t* = 30) after the grain lands at t* ≈ 11: the excess loss keeps growing
+   (late rate 0.63 × the rate at D16). The footprint is a suppressed core (r < 1.6 d, −53 % at D16)
+   plus a weak ring (+4 %); the core fills in with time (−28 % at t* = 30). The net value therefore
+   depends on the averaging area: groups C and H must report core and ring separately.
+2. **The two mechanisms are independent (1b).**
+   - Drag-down (Q1) needs no melting: R4 (stefan = 0) equals R0 to 1e-6. The grain drags the
+     pre-existing layer.
+   - Scalar buoyancy limits it: passive scalars (R5) give +8–21 % drag-down; the grain is 1.6 %
+     faster.
+   - The melt enhancement is a heat-flux effect: without melting the grain still raises the heat
+     conducted into the ice by 1.9 % (R0 ice-loss enhancement 1.8 %).
+   - Q1 and Q2 stay co-equal headlines; group order unchanged (R > H > C > D > S > F > M); group F
+     (layer thickness) gains weight.
+3. **Numerical credibility, with measured errors (1c).**
+   - Bottom wall immaterial (R6 = R0 to 1e-3 % down to 12 d; ≤ 0.02 % at D16): H = 22 d stays.
+   - Timestep (R2, dt/2): settling −1.3 %, drag-down +3.5…+8.6 %, ice loss +4.1 %.
+   - Grid at fixed dt (R3 − R2): settling +1.2 %, drag-down −2.8…−6.5 %, ice loss −2.3 %.
+     The two errors cancel in the 24/32 pair (all 32/d decks run at dt = 0.0025), so the 0c
+     screens understated each error alone.
+   - Band width (R3 vs R0 n32): ΔV_I 3.5 %, the rest ≤ 2.6 %.
+   - **Decision (user, 2026-12-09): keep dt = 0.005** for later groups and quote the timestep and
+     grid differences as the numerical uncertainty (App. B). dt/2 everywhere (≈ 2.2 × SU per 24/d
+     run, ≈ 250–300k for steps 2–8) is not affordable and would not converge the result.
+4. **Consequences for later steps.** Compare runs at the same dt and grid (ratios); report the
+   footprint core and ring; drag-down numbers carry ±4–9 %, melt numbers a few per cent. If a
+   referee asks for the order of the dt error: one 24/d run at dt/4 to 8 d (≈ 5k SU).
+5. **Article.** §4 (reference case) and Appendix B (credibility) drafted from the ledgers
+   (2026-12-09); `check_numbers`: 0 numerals outside the ledger.
+
+## Archive (2026-12-09)
+
+All Step-1 production runs and strips are copied in full to Granite with `tools/jfm_archive.py`
+(`plan --before-reduced-ok`, then `submit`, `verify --recall`); `ARCHIVED_OK` then lets
+`jfm_reduce.py --verify` write `REDUCED_OK`. Tool change (user's request to archive): `jfm_archive.py
+plan` gained `--before-reduced-ok` (needs the reduced MANIFEST), and `jfm_reduce.py --verify` accepts
+the archive SHA256SUMS once `ARCHIVED_OK` exists — the two markers had waited on each other.
+`R1gate_n24` (failed restart gate, a validation run) is not archived and may be deleted with the user's OK.
+

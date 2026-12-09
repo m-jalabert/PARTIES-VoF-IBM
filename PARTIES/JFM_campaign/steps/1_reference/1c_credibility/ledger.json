@@ -119,6 +119,14 @@
   "source": "steps/1_reference/1c_credibility/runs.csv",
   "substep": "1c"
  },
+ "R0.max_dt.n24": {
+  "value": 0.005,
+  "uncertainty": null,
+  "unit": "d/U",
+  "definition": "upper bound of the timestep in R0 n24 (the 32/d decks use R2.max_dt)",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
  "R2.diff_pct.dragdown.D2": {
   "value": 3.968695346690043,
   "uncertainty": null,
@@ -173,6 +181,14 @@
   "unit": "%",
   "definition": "R2 vs R0_24: meltwater exchange Sherwood number Sh_ex on r = 0.75 d, mean over grain depth 12-16 d, relative difference; screen 10.0",
   "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R2.max_dt": {
+  "value": 0.0025,
+  "uncertainty": null,
+  "unit": "d/U",
+  "definition": "upper bound of the timestep in R2 (half that of R0 n24; it binds almost all the time)",
+  "source": "steps/1_reference/1c_credibility/inputs/R2_n24/parties.inp",
   "substep": "1c"
  },
  "R2.t_D16": {
@@ -303,6 +319,14 @@
   "source": "steps/1_reference/1c_credibility/figdata/metrics_1c.json",
   "substep": "1c"
  },
+ "R6.box_height": {
+  "value": 30.0,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "height H of the R6 box (reference: setup.box.Ly)",
+  "source": "steps/1_reference/1c_credibility/inputs/R6_n24/parties.inp",
+  "substep": "1c"
+ },
  "R6.diff_pct.dragdown.D2": {
   "value": -7.229277815268276e-05,
   "uncertainty": null,
@@ -356,6 +380,14 @@
   "uncertainty": null,
   "unit": "%",
   "definition": "R6 vs R0_24: meltwater exchange Sherwood number Sh_ex on r = 0.75 d, mean over grain depth 8-12 d, relative difference; screen 10.0",
+  "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
+  "substep": "1c"
+ },
+ "R6.scored_depth": {
+  "value": 12.0,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "C7: R6 is scored against R0 down to this grain depth; deeper is the wall effect",
   "source": "steps/1_reference/1c_credibility/scripts/build_ledger.py",
   "substep": "1c"
  },

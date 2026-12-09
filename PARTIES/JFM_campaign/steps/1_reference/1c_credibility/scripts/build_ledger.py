@@ -61,6 +61,15 @@ for c, qs in crit.items():
     sc[c] = {lab: all(sc[lab]['items'][q]['pass_'] for q in qs) for lab in ('R2', 'R3.vs_n24', 'R3.vs_n32', 'R6')}
 sc['C7'] = all(it['pass_'] for it in sc['R6']['items'].values())
 
+from jfm_lib import Run  # noqa: E402
+from _setup import D_WALL  # noqa: E402
+L.add('R6.box_height', float(Run('R6_n24').deck['ymax']), unit='d', source='steps/1_reference/1c_credibility/inputs/R6_n24/parties.inp',
+      definition='height H of the R6 box (reference: setup.box.Ly)')
+L.add('R6.scored_depth', D_WALL, unit='d', source=S, definition='C7: R6 is scored against R0 down to this grain depth; deeper is the wall effect')
+L.add('R2.max_dt', float(Run('R2_n24').deck['max_dt']), unit='d/U', source='steps/1_reference/1c_credibility/inputs/R2_n24/parties.inp',
+      definition='upper bound of the timestep in R2 (half that of R0 n24; it binds almost all the time)')
+L.add('R0.max_dt.n24', float(Run('R0_n24').deck['max_dt']), unit='d/U', source=S,
+      definition='upper bound of the timestep in R0 n24 (the 32/d decks use R2.max_dt)')
 rows = list(csv.DictReader(open(STEP / 'runs.csv')))
 L.add('1c.su_used', sum(float(r['su_used'] or 0) for r in rows), unit='SU', source='steps/1_reference/1c_credibility/runs.csv',
       definition='SU charged to the 1c runs (R2, R3, R6 and their controls); analysis on the login node, 0 SU')
