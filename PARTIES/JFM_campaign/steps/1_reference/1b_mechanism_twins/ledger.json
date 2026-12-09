@@ -1,0 +1,162 @@
+{
+ "1b.su_used": {
+  "value": 4989.400000000001,
+  "uncertainty": null,
+  "unit": "SU",
+  "definition": "SU charged to the 1b runs (R4, its control, R5); analysis on the login node, 0 SU",
+  "source": "steps/1_reference/1b_mechanism_twins/runs.csv",
+  "substep": "1b"
+ },
+ "R4.dragdown.peak.D2": {
+  "value": 0.43076482920668435,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "peak over grain depth 2 d..D16 of the excess meltwater below 2 d, R4 (melting off, stefan = 0) - its strip control",
+  "source": "steps/1_reference/1b_mechanism_twins/figdata/fig06_mechanism_1b.npz",
+  "substep": "1b"
+ },
+ "R4.dragdown.peak.D4": {
+  "value": 0.9700407647122928,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "peak over grain depth 2 d..D16 of the excess meltwater below 4 d, R4 (melting off, stefan = 0) - its strip control",
+  "source": "steps/1_reference/1b_mechanism_twins/figdata/fig06_mechanism_1b.npz",
+  "substep": "1b"
+ },
+ "R4.dragdown.peak.D8": {
+  "value": 0.21156391925912607,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "peak over grain depth 2 d..D16 of the excess meltwater below 8 d, R4 (melting off, stefan = 0) - its strip control",
+  "source": "steps/1_reference/1b_mechanism_twins/figdata/fig06_mechanism_1b.npz",
+  "substep": "1b"
+ },
+ "R4.excess_heatflux.D16": {
+  "value": 0.07140468264734189,
+  "uncertainty": null,
+  "unit": "T d^3 / V_g",
+  "definition": "O3: heat conducted into the ice (sum of T_integral over rows above the initial interface, minus t = 0), R4 grain run - area-scaled control, at D16, per grain volume; T = (CT - CT_b)/DeltaT",
+  "source": "steps/1_reference/1b_mechanism_twins/figdata/fig06_mechanism_1b.npz",
+  "substep": "1b"
+ },
+ "R4.heatflux_enhancement_pct.D16": {
+  "value": 1.9054125417849668,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "O3: 100 x R4.excess_heatflux / (area-scaled control heat into the ice) at D16; compare R0 ice-loss enhancement",
+  "source": "steps/1_reference/1b_mechanism_twins/figdata/fig06_mechanism_1b.npz",
+  "substep": "1b"
+ },
+ "R4.melt_share.D2": {
+  "value": -2.337952569320123e-07,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: 1 - peak M_2(R4) / peak M_2(R0); share of the drag-down that needs melting during the run",
+  "source": "steps/1_reference/1b_mechanism_twins/scripts/build_ledger.py",
+  "substep": "1b"
+ },
+ "R4.melt_share.D4": {
+  "value": -8.139364531256632e-07,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: 1 - peak M_4(R4) / peak M_4(R0); share of the drag-down that needs melting during the run",
+  "source": "steps/1_reference/1b_mechanism_twins/scripts/build_ledger.py",
+  "substep": "1b"
+ },
+ "R4.melt_share.D8": {
+  "value": 4.842550811456903e-07,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: 1 - peak M_8(R4) / peak M_8(R0); share of the drag-down that needs melting during the run",
+  "source": "steps/1_reference/1b_mechanism_twins/scripts/build_ledger.py",
+  "substep": "1b"
+ },
+ "R5.dragdown.peak.D2": {
+  "value": 0.5195783709084842,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "peak over grain depth 2 d..D16 of the excess meltwater below 2 d, R5 (passive scalars) - R1_n24_ctrl",
+  "source": "steps/1_reference/1b_mechanism_twins/figdata/fig06_mechanism_1b.npz",
+  "substep": "1b"
+ },
+ "R5.dragdown.peak.D4": {
+  "value": 1.133367425531718,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "peak over grain depth 2 d..D16 of the excess meltwater below 4 d, R5 (passive scalars) - R1_n24_ctrl",
+  "source": "steps/1_reference/1b_mechanism_twins/figdata/fig06_mechanism_1b.npz",
+  "substep": "1b"
+ },
+ "R5.dragdown.peak.D8": {
+  "value": 0.22768366297684656,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "peak over grain depth 2 d..D16 of the excess meltwater below 8 d, R5 (passive scalars) - R1_n24_ctrl",
+  "source": "steps/1_reference/1b_mechanism_twins/figdata/fig06_mechanism_1b.npz",
+  "substep": "1b"
+ },
+ "R5.dragdown_ratio.D2": {
+  "value": 1.2061766819271706,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: peak M_2(R5) / peak M_2(R0); significant if |1 - ratio| > 3 x R0.dragdown.diff_pct.D2",
+  "source": "steps/1_reference/1b_mechanism_twins/scripts/build_ledger.py",
+  "substep": "1b"
+ },
+ "R5.dragdown_ratio.D4": {
+  "value": 1.1683718759560888,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: peak M_4(R5) / peak M_4(R0); significant if |1 - ratio| > 3 x R0.dragdown.diff_pct.D4",
+  "source": "steps/1_reference/1b_mechanism_twins/scripts/build_ledger.py",
+  "substep": "1b"
+ },
+ "R5.dragdown_ratio.D8": {
+  "value": 1.0761927341731945,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: peak M_8(R5) / peak M_8(R0); significant if |1 - ratio| > 3 x R0.dragdown.diff_pct.D8",
+  "source": "steps/1_reference/1b_mechanism_twins/scripts/build_ledger.py",
+  "substep": "1b"
+ },
+ "R5.excess_ice_loss.D16": {
+  "value": 0.0062552798597462385,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "excess ice loss Delta V_I / V_g of R5 (passive scalars) over R1_n24_ctrl, area-scaled, at its D16",
+  "source": "steps/1_reference/1b_mechanism_twins/scripts/build_ledger.py",
+  "substep": "1b"
+ },
+ "R5.ice_loss_ratio.D16": {
+  "value": 1.0418986957482195,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: Delta V_I(R5) / Delta V_I(R0), each at its own D16; significant if |1 - ratio| > 3 x 2.1%",
+  "source": "steps/1_reference/1b_mechanism_twins/scripts/build_ledger.py",
+  "substep": "1b"
+ },
+ "R5.ice_loss_ratio.equal_time": {
+  "value": 1.0671777301784668,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "Delta V_I(R5) / Delta V_I(R0) at R5's D16 time (equal time; supplementary, not scored)",
+  "source": "steps/1_reference/1b_mechanism_twins/scripts/build_ledger.py",
+  "substep": "1b"
+ },
+ "R5.settling_ratio": {
+  "value": 1.015833884868434,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "C3/O2: grain speed of R5 / grain speed of R0, each at its own D16 (near terminal)",
+  "source": "steps/1_reference/1b_mechanism_twins/scripts/build_ledger.py",
+  "substep": "1b"
+ },
+ "R5.settling_ratio.max": {
+  "value": 1.0235567745616767,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "maximum over grain depth 2 d..D16 of w(R5)/w(R0) at equal grain depth",
+  "source": "steps/1_reference/1b_mechanism_twins/figdata/fig06_mechanism_1b.npz",
+  "substep": "1b"
+ }
+}

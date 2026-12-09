@@ -1,7 +1,7 @@
 # Sub-step 1b: mechanism twins (R4 melting off, R5 passive scalars)
 
 **Plan:** `PLAN.md` §7 step 1, §4.0 (R4, R5). **Inputs:** 0b, 0c.
-**State:** P4, runs submitted 2026-12-07; see State at the end. Runs are
+**State:** P7, analysed; REPORT.md awaiting review (2026-12-09); see State at the end. Runs are
 submitted in the joint Step-1 batch ([../README.md](../README.md)).
 **Decision point after 1b:** re-weigh Q1 against Q2 and the group order (§9).
 
@@ -56,3 +56,5 @@ interface). It does not give an ice loss.
 
 - 2026-12-07: plan written; waiting for approval.
 - 2026-12-07: plan approved; `R4_n24` 22598693, `R4_n24_ctrl` 22598699, `R5_n24` 22598694 submitted. **Next:** first-hour health, then reduce on completion.
+- 2026-12-08: runs done, health PASS on all three; reduced on the login node into `reduced/` on scratch (no `REDUCED_OK` yet: Granite archive first).
+- 2026-12-09: analysed from raw (`scripts/`, as 1a): C1 PASS, C2 FAIL as declared (R4 control drift 2.4e-11 > 1e-12; immaterial), C3 PASS; O1 s_melt ≈ 0; O2 drag-down +8…21 % without buoyancy, ice loss +4 % (n.s.); O3 heat into the ice +1.9 % with melting off. O3 method deviation recorded in REPORT §3. **Next:** user review; Granite archive of R4, R4 ctrl, R5 by 2026-12-21; then `REDUCED_OK` and the reduced-product rerun.
