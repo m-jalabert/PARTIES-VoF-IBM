@@ -71,9 +71,15 @@ The first submission targeted project; it was cancelled and its partial strip pr
 Raw and reduced products both go to Granite with `tools/jfm_archive.py` (≤ 14 d); the scratch purge
 (30 d after last access) then only touches copies.
 
-## Reductions in flight (2026-12-08)
+## Reductions (2026-12-08)
 
-Jobs 22613044–22613054 (shared) write `<sub-step>/reduced/<case>_<jobid>/` on scratch; each run is
-ready when its `REDUCED_OK` exists. The conversation that submitted them watches them and records
-the result here. A sub-step conversation (1a…) can boot now. It must not resubmit them: it waits for
-`REDUCED_OK` on its own runs (`ls /anvil/scratch/x-mjalabert/JFM_campaign/steps/1_reference/*/reduced/*/REDUCED_OK`).
+The queued jobs 22613044–22613054 were cancelled (user: one CPU is enough; no queue). All six grain runs
+were reduced on the login node, one core, in sequence, 21:00–21:27 UTC (26 min in all; R3_n32 11 min),
+into `<sub-step>/reduced/<case>_<jobid>/` on scratch; logs `<sub-step>/logs/red_<case>_<jobid>_login.out`.
+The strip controls were reduced earlier.
+
+**No `REDUCED_OK` yet, by design.** `jfm_reduce.py --verify` passes its exact-equality check on every run
+(0.66–1.56 G values each, no mismatch); its only failure is `raw source without archived sha256`, so it
+needs the Granite archive (`tools/jfm_archive.py`) first. After archiving, rerun only
+`python tools/jfm_reduce.py --verify RUN_DIR OUT_DIR` (seconds). Until then the analyses read raw
+(`JFM_ALLOW_RAW=1`, see 1a). Check: the reduced R1 `ice_thickness.h5` equals 1a's raw cache bit for bit.

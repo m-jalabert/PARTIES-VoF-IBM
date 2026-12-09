@@ -79,3 +79,7 @@ avoids a second restart path.
 - 2026-12-08: the queued ice-map job was cancelled; the map was built on the login node (29 s, 1 core).
   Footprint, ledger (25 keys, `ledger.py --check` 0 problems) and REPORT.md drafted. C3, C4, C5 PASS;
   O1 growing (late-rate ratio 0.63); O2 not determined within t* = 30. **Next:** user review → commit and push.
+- 2026-12-08: videos `video/1a_R1_persistence_{2D,3D}.mp4` (+ JSON sidecars) from `scripts/make_videos_1a.py`
+  (login node; 2D from the reduced midplanes + ice map, 3D from raw Data_N every second cell). The 3D render needs
+  pyvista 0.49 / vtk 9.7.1: `PYTHONPATH=/anvil/scratch/x-mjalabert/ECCO_StageB3/P1_Attempts/P1b_shelf/viz_full_domain_20261118/deps
+  VTK_DEFAULT_OPENGL_WINDOW=vtkEGLRenderWindow` (scratch, purgeable: reinstall with `pip install --target`).

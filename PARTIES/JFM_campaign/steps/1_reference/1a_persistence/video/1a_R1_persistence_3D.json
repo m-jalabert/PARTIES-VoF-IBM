@@ -1,0 +1,24 @@
+{
+ "video": "video/1a_R1_persistence_3D.mp4",
+ "bytes": 298996,
+ "frames": 121,
+ "hold": 10,
+ "fps": 10,
+ "seconds": 236.42722129821777,
+ "case": "R1_n24",
+ "sources": {
+  "midplanes": "/anvil/scratch/x-mjalabert/JFM_campaign/steps/1_reference/1a_persistence/reduced/R1_n24_22601212/midplanes.h5",
+  "raw": "/anvil/scratch/x-mjalabert/JFM_campaign/steps/1_reference/1a_persistence/runs/R1_n24_22601212"
+ },
+ "scales": {
+  "meltwater_pct": [
+   0.0,
+   40.0
+  ],
+  "dS_g_kg": 2.0,
+  "footprint_pct": [
+   -60.0,
+   6.0
+  ]
+ }
+}
