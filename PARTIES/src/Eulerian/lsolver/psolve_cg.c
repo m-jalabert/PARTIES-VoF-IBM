@@ -345,6 +345,10 @@ void Pressure_operator_variableCoeff(
 
 
 
+#endif // VOF
+
+/* Pressure_apply_BCs is also used by the single-fluid projection
+ * (Pressure_project_velocity), so it is compiled with or without VOF. */
 /******************************************************************************/
 // Applies physical boundary conditions for the pressure‐correction array `phi`.
 //
@@ -527,7 +531,3 @@ void Pressure_apply_BCs(double ***phi, MAC_grid *grid, Parameters *params)
     }
 #endif // !ZPERIODIC
 }
-
-
-
-#endif // VOF

@@ -740,6 +740,8 @@ void VOF_compute_conservative_momentum_fluxes(Cart3d_bag *data_bag) {
 /******************************************************************************
  * VOF_update_density_viscosity
  ******************************************************************************/
+/* Every caller sits inside #ifdef VOF; without VOF, Cart3d_bag has no 'vof'. */
+#ifdef VOF
 void VOF_update_density_viscosity(Cart3d_bag *data_bag)
 {
 #ifdef VOF_DIFFUSE
@@ -801,6 +803,7 @@ void VOF_update_density_viscosity(Cart3d_bag *data_bag)
     VOF_set_boundary_values(rho_tilde, data_bag);
     VOF_set_boundary_values(mu_tilde, data_bag);
 }
+#endif /* VOF */
 
 
 

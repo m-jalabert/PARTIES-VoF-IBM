@@ -17,6 +17,60 @@
 
 /******************************************************************************/
 /*
+ * Reads one ordinary-mode particle row, "x y z R" or "x y z R rho".
+ *
+ * The row is parsed as a whole line, so an optional fifth column can never
+ * shift the rows that follow.  Blank lines are skipped, as fscanf did.
+ * Returns -1 at end of file, 4 or 5 (the number of columns read) on success,
+ * and 0 for any other line (wrong column count or a non-numeric token).
+ * With 4 columns '*rho' is left untouched (the caller's default).
+ */
+/******************************************************************************/
+static int ParticleInput_read_ordinary_row(FILE *fptr, double *X, double *R,
+		double *rho) {
+
+	char line[1024];
+	char *s, *end;
+	double v[6];
+	int n = 0;
+
+	do {
+		if (fgets(line, sizeof(line), fptr) == NULL)
+			return -1;
+	} while (strspn(line, " \t\r\n") == strlen(line));
+
+	if (strchr(line, '\n') == NULL && !feof(fptr))
+		return 0;  // line longer than the buffer
+
+	s = line;
+	while (n < 6) {
+		while (*s == ' ' || *s == '\t' || *s == '\r' || *s == '\n')
+			s++;
+		if (*s == '\0')
+			break;
+		v[n] = strtod(s, &end);
+		if (end == s)
+			return 0;  // not a number
+		n++;
+		s = end;
+	}
+	if (n != 4 && n != 5)
+		return 0;
+
+	X[0] = v[0];
+	X[1] = v[1];
+	X[2] = v[2];
+	*R   = v[3];
+	if (n == 5)
+		*rho = v[4];
+	return n;
+}
+
+
+
+
+/******************************************************************************/
+/*
  * Read particles from input files P_MOBILE_INPUT_FILE and P_FIXED_INPUT_FILE
  * (macros defined in 'definitions.h')
  */
@@ -37,6 +91,8 @@ void ParticleInput_inp(Particle_list *p_list, MAC_grid *grid, Parameters *params
 	double *ini_rot_theta; // Initial paricle rotation with respect to z-axis in x-y plane
 	double *ini_rot_phi; // Initial paricle rotation with respect to y-axis in z-x plane
 	double *t_part_release; // Time at which the particle is released
+	double *rho_s_in;  // Per-particle density ratio; default [particle] rho_s
+	int N_rho_rows = 0;  // Rows that carried their own density ratio
 
 	// Particle linked lists
 	Particle *p, *p_last;
@@ -174,6 +230,17 @@ int N_read_data = 4;
 	t_part_release = &temp[4 * (Np)];
 #endif
 
+	/*
+	 * Per-particle density ratio.  Every particle defaults to the global
+	 * [particle] rho_s; only an ordinary-mode row with a fifth column
+	 * overrides it.  Swimmer and release rows keep their formats and the
+	 * global value.
+	 */
+	rho_s_in = (double *)malloc((Np > 0 ? Np : 1) * sizeof(double));
+	Memory_check_allocation(rho_s_in);
+	for (i = 0; i < Np; i++)
+		rho_s_in[i] = params->rho_s;
+
 
 	//-------------------------------------------------------------------
 	// Read particle information
@@ -192,11 +259,11 @@ int N_read_data = 4;
 #elif defined PARTICLE_RELEASE
 			count = fscanf(fptr, "%lf %lf %lf %lf %lf", &X[i][0], &X[i][1], &X[i][2], &R[i], &t_part_release[i]);
 #else
-			count = fscanf(fptr, "%lf %lf %lf %lf", &X[i][0], &X[i][1], &X[i][2], &R[i]);
+			// Ordinary mode: "x y z R" (legacy) or "x y z R rho_ratio"
+			count = ParticleInput_read_ordinary_row(fptr, X[i], &R[i], &rho_s_in[i]);
+			if (count == 5)
+				N_rho_rows++;
 #endif
-
-
-
 
 			if (count < 0) {
 				sprintf(message, "Not enough data in %s", filename);
@@ -204,11 +271,30 @@ int N_read_data = 4;
 				break;
 			}
 			else if (count < N_read_data) {
-				sprintf(message, "Incorrect formatting on line %d of %s", i+2, filename);
+				sprintf(message, "Incorrect formatting of particle %d of %s "
+				        "(ordinary rows are 'x y z R' or 'x y z R rho_ratio')",
+				        i, filename);
 				ierr = -5;
 				break;
 			}
+			else if (!isfinite(rho_s_in[i]) || rho_s_in[i] <= 0.0) {
+				sprintf(message, "Particle %d of %s has density ratio %g; "
+				        "it must be finite and positive", i, filename, rho_s_in[i]);
+				ierr = -6;
+				break;
+			}
 		}  // for i
+
+		if (ierr == 0 && N_rho_rows > 0) {
+			double rmin = rho_s_in[0], rmax = rho_s_in[0];
+			for (i = 1; i < Np; i++) {
+				rmin = min(rmin, rho_s_in[i]);
+				rmax = max(rmax, rho_s_in[i]);
+			}
+			printf("  %s: %d of %d rows carry their own density ratio "
+			       "(range %.6g to %.6g; default rho_s = %.6g)\n",
+			       filename, N_rho_rows, Np, rmin, rmax, params->rho_s);
+		}
 
 					
 		if (Np == 1) {
@@ -227,6 +313,7 @@ int N_read_data = 4;
 
 	// Broadcast particle information
 	MPI_Bcast(temp, N_read_data * Np, MPI_DOUBLE, 0, PCW);
+	MPI_Bcast(rho_s_in, Np, MPI_DOUBLE, 0, PCW);
 	MPI_Bcast(&params -> D50, 1, MPI_DOUBLE, 0, PCW);
 
 	// Create local particle linked lists
@@ -349,6 +436,7 @@ int N_read_data = 4;
 			p -> wall_collision = NULL;
 
 			Particle_initialize_nonessential_data(p);
+			p -> rho_s = rho_s_in[i];  // read by Particle_calc_derived_data
 			Particle_calc_derived_data(p, grid, params);
 			Particle_create_internal_arrays(p);
 
@@ -372,6 +460,7 @@ int N_read_data = 4;
 
 	free(p);
 	free(temp);
+	free(rho_s_in);
 	free(X);
 
 	// Set linked list state
@@ -493,6 +582,22 @@ void ParticleInput_h5_data(Particle_list *p_list, hid_t file_id, char *groupname
 			printf("  [release] restart file has no t_released; every grain "
 			       "starts LOCKED and will be re-released by the criterion\n");
 	}
+
+	/*
+	 * Per-particle density ratio.  Files written before it was stored have
+	 * no "rho_s" dataset: every particle then takes the global
+	 * [particle] rho_s, which is what those runs used.
+	 */
+	double **rho_s_data = NULL;
+	{
+		char probe[128];
+		sprintf(probe, "%s/rho_s", groupname);
+		if (H5Lexists(file_id, probe, H5P_DEFAULT) > 0)
+			RESUME_ELEMENT(&rho_s_data, "rho_s", 1);
+		else if (params->rank == 0 && Np_global > 0)
+			printf("  restart file has no %s; every particle takes "
+			       "rho_s = %g\n", probe, params->rho_s);
+	}
 #undef RESUME_ELEMENT
 
 	p_list->start = (Particle *)malloc(sizeof(Particle));
@@ -535,7 +640,10 @@ void ParticleInput_h5_data(Particle_list *p_list, hid_t file_id, char *groupname
 			if (t_rel_data != NULL)
 				p -> t_released = t_rel_data[j][0];
 
-			// Initialize derivative particle data
+			// Initialize derivative particle data (mass and inertia use p->rho_s)
+			p -> rho_s = (rho_s_data != NULL) ? rho_s_data[j][0] : params->rho_s;
+			if (!isfinite(p->rho_s) || p->rho_s <= 0.0)
+				ierr = -2;
 			Particle_calc_derived_data(p, grid, params);
 			Particle_create_internal_arrays(p);
 			Np_local++;
@@ -548,7 +656,7 @@ void ParticleInput_h5_data(Particle_list *p_list, hid_t file_id, char *groupname
 		}  // if
 	}  // for j
 
-	Display_assert_error(ierr, "Particle too large for subdomain!", params, DTRACE("Display_assert_error"));
+	Display_assert_error(ierr, "Restart file holds a nonpositive or nonfinite particle rho_s", params, DTRACE("Display_assert_error"));
 
 	// Set up terminal linked list pointer
 	if (Np_local == 0)
@@ -570,6 +678,7 @@ void ParticleInput_h5_data(Particle_list *p_list, hid_t file_id, char *groupname
 	free(Int_Omega_old_data);
 	free(Fc_data);
 	free(Tc_data);
+	free(rho_s_data);
 
 	// Read collisions
 	ParticleInput_h5_collision(p_list, file_id, groupname, params, DTRACE("ParticleInput_h5_collision"));

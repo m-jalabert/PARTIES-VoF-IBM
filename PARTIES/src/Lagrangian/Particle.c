@@ -665,6 +665,10 @@ void Particle_initialize_nonessential_data(Particle *p) {
  Calculate particle data that can be "derived" from data read from input file
  (e.g. mass and moment of inertia from radius and density)
 
+ The caller sets p->rho_s first: the density ratio is per particle (an
+ optional fifth column of an ordinary particle row, or the "rho_s" dataset of
+ a restart file), and defaults to the global [particle] rho_s.
+
  Assumptions:
      - uniform grid
  */
@@ -673,7 +677,7 @@ void Particle_calc_derived_data(Particle *p, MAC_grid *grid, Parameters *params)
 
 	// External data
 	double R = p -> R;
-	double rho_s = params -> rho_s;
+	double rho_s = p -> rho_s;
 	double rho_prImp = params -> rho_prImp;// density of fixed particles, used only for pressure imposed Couette flow
 
 	// Sphere derived data

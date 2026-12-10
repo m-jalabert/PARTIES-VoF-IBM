@@ -349,6 +349,7 @@ void ParticleOutput_h5_data(Particle_list *p_list, hid_t file_id,
     ParticleOutput_h5_data_element(p_list, Np_local, file_id, groupname, str, dataSize, \
                                    params, DTRACE("ParticleOutput_h5_data_element"))
 	OUTPUT_ELEMENT("R", 1);
+	OUTPUT_ELEMENT("rho_s", 1);  // per-particle density ratio (read on restart)
 	OUTPUT_ELEMENT("X", 3);
 	//OUTPUT_ELEMENT("X_old", 3);
 	OUTPUT_ELEMENT("Rotn", 9);
@@ -521,6 +522,12 @@ void ParticleOutput_h5_data_element(Particle_list *p_list, int Np_local,
 	else if (strcmp(element, "Omega") == 0) {
 		for (j = 0; j < Np_local; j++) {
 			FORI3 data[j][i] = p -> Omega[i];
+			p = p -> next;
+		}
+	}
+	else if (strcmp(element, "rho_s") == 0) {
+		for (j = 0; j < Np_local; j++) {
+			data[j][0] = p -> rho_s;
 			p = p -> next;
 		}
 	}
