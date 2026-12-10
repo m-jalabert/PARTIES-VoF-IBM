@@ -535,12 +535,12 @@ The user opens a conversation with, for example, *"let's move with sub-step
 | P0 Boot | Read the memory card → the status table in `README.md` → the sub-step's entry in §7 → the REPORT.md of every sub-step listed as input. Check the queue, the allocation and storage (`mybalance`, `myquota`) | — |
 | P1 Sub-step plan | Write `steps/<N>_<step>/<id>_<slug>/README.md` and present it: runs and their deck differences from the reference, SU and storage estimates, **declared criteria** (written before any result), the figures to produce (IDs from §4/§5), the ledger entries expected | **The user approves, or we adjust slightly** |
 | P2 Generate | `jfm_case.py` decks and controls. For new physics, a 1-D gate and/or a smoke run on the debug partition | Gate/smoke pass |
-| P3 Submit | `jfm_submit.py`; rows in `runs.csv`; status `running` in `README.md`. **Commit** the README and the inputs (a record of what was submitted) | — |
+| P3 Submit | `jfm_submit.py`; rows in `runs.csv`; status `running` in `README.md`. **Commit** the README and the inputs (a record of what was submitted) | **The user reviews the staged changes** (rule below) |
 | P4 Monitor | `jfm_health.py` while the runs go. Stop and report on any FAIL | Health PASS |
 | P5 Reduce + archive | `jfm_reduce.py` → project (≤ 7 days after a job ends); `jfm_archive.py` → Granite (≤ 14 days) | `REDUCED_OK`, `ARCHIVED_OK` |
 | P6 Analyse | Scripts in `steps/<N>_<step>/<id>_<slug>/scripts/`, reading reduced products only. Write `figdata/` first, then render `figures/` with the JFM style. Write `ledger.json` | Declared criteria scored |
 | P7 Report | `REPORT.md` from the template (below) | **The user reviews**; iterate |
-| P8 Close | Status row → `done`. **Commit + push** (below). Propose deleting scratch for runs carrying both markers | **The user confirms the deletion** |
+| P8 Close | Status row → `done`. **Commit + push** (below). Propose deleting scratch for runs carrying both markers | **The user reviews the staged changes** before the commit and the push; **the user confirms the deletion** |
 
 **Waiting for the queue.** A sub-step can last days. The README's **State**
 section always says what has been submitted, which job ids, what remains,
@@ -578,12 +578,19 @@ sub-step 2a"*) can pick up from P0 + State.
   (pushing to `origin` is disabled).
 - Commit at P3 (plan + inputs) and P8 (scripts, REPORT.md, runs.csv,
   ledger.json, figdata, figures).
+- **Review before every commit and push (user, 2026-12-09).** Right before
+  any commit, Claude stages the paths and shows the user `git status`,
+  `git diff --cached --stat` and a short note of what changed in each file
+  (the full diff of any file on request), then waits for the user's OK. It
+  does the same before every push (the commits to be pushed:
+  `git log public/PhaseChange-ECCO..HEAD`). No commit or push without
+  that OK, at P3, at P8 or anywhere else.
 - Stage the sub-step's own paths explicitly. **Never** `git add -A`: the
   tree holds unrelated uncommitted work and local-only settings. Use
   `git add -f` for paths in `.git/info/exclude`.
 - Size limits: figdata ≤ 20 MB and each figure file ≤ 5 MB. Anything larger
   stays on project, with a pointer file committed instead.
-- Commit message `JFM <id>: <title>` + the attribution line.
+- Commit message `JFM <id>: <title>`, with no Claude attribution line (user, 2026-12-07).
 
 **Parallel conversations** are allowed when they work on different
 sub-steps. Each one writes only its own `steps/<N>_<step>/<id>_<slug>/` folder and its own
