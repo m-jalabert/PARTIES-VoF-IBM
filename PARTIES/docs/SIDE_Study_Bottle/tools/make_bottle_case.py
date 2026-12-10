@@ -23,6 +23,9 @@ Cases
     P3_single        only the 0.9 sphere
     P4_full_short    the proof-of-concept case, short
     POC_3D_01        the proof-of-concept case, t = 30
+    S1_rho09/05/02   one D=0.5 sphere alone at rho 0.9/0.5/0.2, t = 3
+    R_test           POC case, releases (rho 0.2) at t = 1, 2, to t = 3
+    POC_3D_02        POC case, a release (rho 0.2) every 6, to t = 60
 """
 import argparse
 import hashlib
@@ -122,7 +125,41 @@ def case_setup(case):
         return dict(simulation=dict(time_max=1.0)), rows, 5, 'rho'
     if case == 'POC_3D_01':
         return dict(), rows, 5, 'rho'
+    if case.startswith('S1_rho'):  # one D=0.5 sphere rising alone: stability and rise speed
+        rho = {'S1_rho09': 0.9, 'S1_rho08': 0.8, 'S1_rho07': 0.7, 'S1_rho06': 0.6,
+               'S1_rho05': 0.5, 'S1_rho02': 0.2}[case]
+        return (dict(simulation=dict(time_max=3.0)), [(2.0, 1.0, 2.0, 0.25, rho)], 5, 'rho')
+    if case in RELEASE:  # periodic release: time_max is set per segment by job.sh
+        out = 0.1 if case == 'R_test' else 0.2
+        return dict(simulation=dict(output_time_interval=out)), rows, 5, 'rho'
     raise SystemExit(f'unknown case {case}')
+
+
+# Periodic-release cases (Eckart, 2026-12-10): every `period` time units the neutral
+# sphere closest to the bottom centre gets rho_s = `rho` (tools/bottle_release.py).
+# rho = 0.2 gives a D = 0.5 sphere the same net buoyant force as the D = 1, 0.9 sphere.
+RELEASE = {
+    'R_test': dict(period=1.0, t_end=3.0, rho=0.2),
+    'POC_3D_02': dict(period=6.0, t_end=60.0, rho=0.2),
+}
+PYTHON = '/apps/anvil/external/apps/anaconda/2025.06/bin/python3'
+TOOLS = Path(__file__).resolve().parent
+
+RELEASE_LOOP = """cp {tools}/bottle_release.py "$run/"
+period={period}; t_end={t_end}; rho={rho}
+seg=$period
+while :; do
+  sed -i "s/^time_max = .*/time_max = $seg/" parties.inp
+  echo "=== segment to t = $seg at $(date -u +%FT%TZ)" >> run.log
+  srun --kill-on-bad-exit=1 ./parties >> run.log 2>&1
+  grep -q '^1' stop.inp && {{ echo "stopped by watchdog" >> run.log; break; }}
+  awk -v a="$seg" -v b="$t_end" 'BEGIN{{exit !(a+1e-9 >= b)}}' && break
+  {python} ./bottle_release.py . --rho "$rho" --expect-time "$seg" >> run.log 2>&1
+  sed -i "s/^resume = .*/resume = 1/" parties.inp
+  seg=$(awk -v a="$seg" -v p="$period" 'BEGIN{{print a+p}}')
+done
+echo "exit 0 at $(date -u +%FT%TZ)" >> run.log
+"""
 
 
 def deck_text(ov):
@@ -165,7 +202,9 @@ limit=$(squeue -h -j "$SLURM_JOB_ID" -o %L | awk -F'[-:]' '{{n=NF; s=$n+60*$(n-1
 ( sleep $(( limit > 1500 ? limit - 900 : limit / 2 )); printf '1\\n' > stop.inp ) &
 watchdog=$!
 trap 'kill "$watchdog" 2>/dev/null || true' EXIT
-srun --kill-on-bad-exit=1 ./parties > run.log 2>&1
+{run_cmd}"""
+
+SINGLE_RUN = """srun --kill-on-bad-exit=1 ./parties > run.log 2>&1
 echo "exit $? at $(date -u +%FT%TZ)" >> run.log
 """
 
@@ -217,13 +256,15 @@ def main():
                 ranks=a.ranks, nodes=nodes, partition=a.partition, hours=a.hours,
                 n_particles=len(rows), columns=cols,
                 resume_from=str(a.resume_from) if a.resume_from else None,
-                resume_index=a.resume_index,
+                resume_index=a.resume_index, release=RELEASE.get(a.case),
                 p_mobile_sha256=hashlib.sha256((stage / 'p_mobile.inp').read_bytes()).hexdigest())
     (stage / 'case.json').write_text(json.dumps(meta, indent=1) + '\n')
     (stage / 'job.sh').write_text(JOB.format(
         case=a.case, partition=a.partition, nodes=nodes, ranks=a.ranks,
         walltime=f'{h:02d}:{m:02d}:00', scr=SCR, modules=MODULES, stage=stage, exe=exe,
-        build=bdir, resume_copy=resume_copy))
+        build=bdir, resume_copy=resume_copy,
+        run_cmd=(RELEASE_LOOP.format(tools=TOOLS, python=PYTHON, **RELEASE[a.case])
+                 if a.case in RELEASE else SINGLE_RUN)))
     print(stage)
 
 
