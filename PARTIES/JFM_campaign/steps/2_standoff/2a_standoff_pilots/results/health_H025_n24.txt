@@ -1,0 +1,12 @@
+PASS  /anvil/scratch/x-mjalabert/JFM_campaign/steps/2_standoff/2a_standoff_pilots/runs/H025_n24_22631755
+  PASS       H1_complete: {'t_last': '9.21', 'time_max': '9.2'}
+  PASS       H2_finite: {'profiles': True, 'mobile': True}
+  PASS       H3_liquid_tracer: {'min_mean_tracer': '-7.09e-08'}
+  PASS       H4_salt_drift: {'max_rel_drift': '2.51e-07'}
+  PASS       H5_meltwater_budget: {'max_rel_error': '1.52e-05', 'ice_loss_end_d3': '0.205', 'tracer_gain_end_d3': '0.205'}
+  PASS       H6_timestep: {'dt_min_after_0p5': '0.005', 'max_dt': '0.005', 'steps': 1870}
+  PASS       H7_grain: {'y_start': '19.2', 'y_end': '2.17', 'depth_end_d': '17.8', 'v_end': '-1.91', 'lateral_drift_d': '4.92e-05'}
+  PASS       H8_rigid_ice: {'max_ice_row_v': '0.00012', 'ratio': '6.09e-05'}
+  PASS       H9_cutcell_projection: {'max_rel': '1e-10', 'max_iterations': 230, 'lines': 1871}
+  PASS       H10_closed_content: {'max_abs_gv': '2.3e-16'}
+  INFO       H11_su: {'state': 'COMPLETED', 'elapsed_h': '6.3', 'su_used': '4.03e+03', 'partition': 'wholenode'}

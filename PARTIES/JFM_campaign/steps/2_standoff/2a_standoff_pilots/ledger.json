@@ -1,0 +1,410 @@
+{
+ "2a.decision": {
+  "value": 1,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "go/no-go for 2b: 1 = GO (both ends move beyond the declared bands), 0.5 = MIXED, 0 = NO-GO",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "2a.su_used": {
+  "value": 6086.4,
+  "uncertainty": null,
+  "unit": "SU",
+  "definition": "SU charged to the 2a runs (H025, H300); gates, reductions and analysis on the login node, 0 SU",
+  "source": "steps/2_standoff/2a_standoff_pilots/runs.csv",
+  "substep": "2a"
+ },
+ "H025.dragdown.peak.D2": {
+  "value": 0.455357112874697,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H025: peak over the run (to D16) of the excess meltwater below 2 d",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H025.dragdown.peak.D4": {
+  "value": 0.9882287417532721,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H025: peak over the run (to D16) of the excess meltwater below 4 d",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H025.dragdown.peak.D8": {
+  "value": 0.21368499342845032,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H025: peak over the run (to D16) of the excess meltwater below 8 d",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H025.dragdown.ratio_R0.D2": {
+  "value": 1.0570900604249336,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: peak M_2, H025 / R0",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H025.dragdown.ratio_R0.D4": {
+  "value": 1.0187505330271052,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: peak M_4, H025 / R0",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H025.dragdown.ratio_R0.D8": {
+  "value": 1.0100252004155899,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: peak M_8, H025 / R0",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H025.footprint.core_pct.D16": {
+  "value": -77.35470396064342,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H025: innermost-annulus extra loss / control thinning at D16 (0c definition)",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H025.footprint.core_pct.t2": {
+  "value": -165.6318043961783,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H025: innermost-annulus extra loss / control thinning at t2 (0c definition)",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H025.footprint.core_ratio_R0.D16": {
+  "value": 1.0067308011477296,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: extra ice loss inside r < 1.6 d of the release point, H025 / R0, at D16",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H025.footprint.r50.D16": {
+  "value": 3.942402151255276,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "H025: radius holding 50 % of the box extra loss at D16",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H025.footprint.r50.t2": {
+  "value": 3.5693768908436785,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "H025: radius holding 50 % of the box extra loss at t2",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H025.footprint.ring_pct.D16": {
+  "value": 4.2069124255647745,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H025: maximum annulus extra loss / control thinning at D16 (0c definition)",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H025.footprint.ring_pct.t2": {
+  "value": 4.567463639404955,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H025: maximum annulus extra loss / control thinning at t2 (0c definition)",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H025.footprint.ring_ratio_R0.D16": {
+  "value": 1.0613551660787268,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: extra ice loss outside r = 1.6 d, H025 / R0, at D16",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H025.gate.near_grain_ice_t0": {
+  "value": 2.513280096818677e-05,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "G1: ice (jfm_reduce definition) within d/2 + 2h of the grain centre at t = 0, in grain volumes",
+  "source": "steps/2_standoff/2a_standoff_pilots/results/g1_overlap.json",
+  "substep": "2a"
+ },
+ "H025.gate.slab_ice_at_grain_top": {
+  "value": 0.003871,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "G1: initial slab ice fraction 1 - C_S - C_L, far column, interpolated to the H025 grain-top height, Data_0 (limit 5e-3)",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/g1_overlap.py",
+  "substep": "2a"
+ },
+ "H025.melt.enhancement_pct.D16": {
+  "value": 1.9289763935584048,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H025: 100 x excess / control loss at D16",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H025.melt.excess_ice_loss.D16": {
+  "value": 0.00662219851521378,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H025: excess ice loss over R1_n24_ctrl (area-scaled), at its D16",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H025.melt.excess_ice_loss.t766": {
+  "value": 0.005989230267411243,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H025: excess ice loss at t* = 7.66 (equal time)",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H025.melt.ratio_R0.D16": {
+  "value": 1.1030137980536232,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: excess ice loss H025 / R0, each at its own D16",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H025.melt.ratio_R0.t766": {
+  "value": 1.0890919780121782,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: excess ice loss H025 / R0 at t* = 7.66",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H025.settling_ratio.D16": {
+  "value": 0.9999974751170636,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3: grain speed at D16, H025 / R0",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H025.suction.peak": {
+  "value": 0.04722180962562561,
+  "uncertainty": null,
+  "unit": "U",
+  "definition": "O4: max over t* <= 2 of the max upward v on the near-ice plane (0.25 d below the interface), H025",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H025.suction.ratio_R0": {
+  "value": 1.2915521173962667,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: suction peak H025 / R0",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H025.t_D16": {
+  "value": 8.266726824808785,
+  "uncertainty": null,
+  "unit": "d/U",
+  "definition": "H025: time at which the grain centre is 16 d below the interface",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H300.dragdown.peak.D2": {
+  "value": -0.00032541797468579344,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H300: peak over the run (to D16) of the excess meltwater below 2 d",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H300.dragdown.peak.D4": {
+  "value": 0.26067748133222424,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H300: peak over the run (to D16) of the excess meltwater below 4 d",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H300.dragdown.peak.D8": {
+  "value": 0.12212211726161032,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H300: peak over the run (to D16) of the excess meltwater below 8 d",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H300.dragdown.ratio_R0.D2": {
+  "value": -0.0007554424797546187,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: peak M_2, H300 / R0",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H300.dragdown.ratio_R0.D4": {
+  "value": 0.2687285967661822,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: peak M_4, H300 / R0",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H300.dragdown.ratio_R0.D8": {
+  "value": 0.5772348071023298,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: peak M_8, H300 / R0",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H300.footprint.core_pct.D16": {
+  "value": -5.098349803578218,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H300: innermost-annulus extra loss / control thinning at D16 (0c definition)",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H300.footprint.core_pct.t2": {
+  "value": -2.185443987114844,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H300: innermost-annulus extra loss / control thinning at t2 (0c definition)",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H300.footprint.core_ratio_R0.D16": {
+  "value": 0.25280751756946407,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: extra ice loss inside r < 1.6 d of the release point, H300 / R0, at D16",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H300.footprint.r50.D16": {
+  "value": 5.065971032289861,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "H300: radius holding 50 % of the box extra loss at D16",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H300.footprint.r50.t2": {
+  "value": 5.258343238236841,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "H300: radius holding 50 % of the box extra loss at t2",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H300.footprint.ring_pct.D16": {
+  "value": 1.2789769597373999,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H300: maximum annulus extra loss / control thinning at D16 (0c definition)",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H300.footprint.ring_pct.t2": {
+  "value": 0.41859128070185553,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H300: maximum annulus extra loss / control thinning at t2 (0c definition)",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H300.footprint.ring_ratio_R0.D16": {
+  "value": 0.13373663082142329,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: extra ice loss outside r = 1.6 d, H300 / R0, at D16",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H300.melt.enhancement_pct.D16": {
+  "value": 0.08467880519772028,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H300: 100 x excess / control loss at D16",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H300.melt.excess_ice_loss.D16": {
+  "value": 0.00023298879418173304,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H300: excess ice loss over R1_n24_ctrl (area-scaled), at its D16",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H300.melt.excess_ice_loss.t766": {
+  "value": 0.00031480881415632794,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H300: excess ice loss at t* = 7.66 (equal time)",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H300.melt.ratio_R0.D16": {
+  "value": 0.03880733176209095,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: excess ice loss H300 / R0, each at its own D16",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H300.melt.ratio_R0.t766": {
+  "value": 0.05724537858741867,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: excess ice loss H300 / R0 at t* = 7.66",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H300.settling_ratio.D16": {
+  "value": 1.0000492972925736,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3: grain speed at D16, H300 / R0",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H300.suction.peak": {
+  "value": 0.001805553212761879,
+  "uncertainty": null,
+  "unit": "U",
+  "definition": "O4: max over t* <= 2 of the max upward v on the near-ice plane (0.25 d below the interface), H300",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ },
+ "H300.suction.ratio_R0": {
+  "value": 0.04938324247846616,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: suction peak H300 / R0",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "H300.t_D16": {
+  "value": 6.658347737657238,
+  "uncertainty": null,
+  "unit": "d/U",
+  "definition": "H300: time at which the grain centre is 16 d below the interface",
+  "source": "steps/2_standoff/2a_standoff_pilots/scripts/analyse_2a.py",
+  "substep": "2a"
+ },
+ "R0.suction.peak": {
+  "value": 0.03656206279993057,
+  "uncertainty": null,
+  "unit": "U",
+  "definition": "O4: same as H*.suction.peak, for R0 (cut24)",
+  "source": "steps/2_standoff/2a_standoff_pilots/figdata/2a_metrics.npz",
+  "substep": "2a"
+ }
+}

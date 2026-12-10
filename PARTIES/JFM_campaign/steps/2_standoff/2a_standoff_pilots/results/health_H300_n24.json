@@ -1,0 +1,72 @@
+{
+  "run": "/anvil/scratch/x-mjalabert/JFM_campaign/steps/2_standoff/2a_standoff_pilots/runs/H300_n24_22631756",
+  "verdict": "PASS",
+  "checks": {
+    "H1_complete": {
+      "status": "PASS",
+      "t_last": 7.66901269646929,
+      "time_max": 7.66
+    },
+    "H2_finite": {
+      "status": "PASS",
+      "profiles": true,
+      "mobile": true
+    },
+    "H3_liquid_tracer": {
+      "status": "PASS",
+      "min_mean_tracer": -3.693807348181681e-08
+    },
+    "H4_salt_drift": {
+      "status": "PASS",
+      "max_rel_drift": 6.235177441027417e-08
+    },
+    "H5_meltwater_budget": {
+      "status": "PASS",
+      "max_rel_error": 4.63352861492794e-05,
+      "ice_loss_end_d3": 0.16666208835044927,
+      "tracer_gain_end_d3": 0.16666760751719778
+    },
+    "H6_timestep": {
+      "status": "PASS",
+      "dt_min_after_0p5": 0.005,
+      "max_dt": 0.005,
+      "steps": 1562
+    },
+    "H7_grain": {
+      "status": "PASS",
+      "y_start": 16.5,
+      "y_end": 2.040014816223815,
+      "depth_end_d": 17.959985183776183,
+      "v_end": -1.89232449801954,
+      "lateral_drift_d": 4.223955886884094e-05
+    },
+    "H8_rigid_ice": {
+      "status": "PASS",
+      "max_ice_row_v": 4.830238112229963e-07,
+      "ratio": 2.451590752061442e-07
+    },
+    "H9_cutcell_projection": {
+      "status": "PASS",
+      "max_rel": 1e-10,
+      "max_iterations": 233,
+      "lines": 1563
+    },
+    "H10_closed_content": {
+      "status": "PASS",
+      "max_abs_gv": 1.1950005497766898e-16,
+      "outputs": [
+        {
+          "t": 7.59901269646929,
+          "gv": 1.1950005497766898e-16
+        }
+      ]
+    },
+    "H11_su": {
+      "status": "INFO",
+      "state": "COMPLETED",
+      "elapsed_h": 3.2094444444444448,
+      "su_used": 2054.0,
+      "partition": "wholenode"
+    }
+  }
+}

@@ -214,7 +214,7 @@ the grain starts. Starting inside the sublayer and starting below it (gap >
 | H075 | 0.75 | 0.23 | | 2.3k |
 | H150 | 1.5 | 0.47 | | 2.1k |
 | H300 | 3.0 | 0.93 | Edge of the salt layer | 1.8k |
-| H600 | 6.0 | 1.9 | Starts below the light layer. This is the "passing grain" limit | 1.5k |
+| ~~H600~~ → H200 | 2.0 (was 6.0) | 0.62 | **Changed after 2a (user, 2026-12-10):** at g = 3 d the enhancement is already 4 % of R0's, so g = 6 d would measure zero; g ≈ 2 d (or 2.25) resolves the collapse between 1.5 and 3 d. H300 is the "passing grain" end | ≈ 2.3k (builder; +0.6k over H600) |
 | H025_n32 | 0.25 at 32/d | | The gap is only 6 cells at 24/d | 10.7k |
 | | **Total** | | Strip control shared with R0 | **≈ 21k** |
 
@@ -732,9 +732,9 @@ priorities (§9).
 
 | Sub-step | Runs | SU | Deliverables | Questions / criteria sketch |
 |---|---|---|---|---|
-| **2a** Pilots | H025 (with the initial-overlap gate), H300 | 4.1k | First H-a, H-c | Is the gap effect strong enough to justify the full sweep? (**go/no-go** for 2b) |
-| **2b** Sweep | H075, H150, H600 | 5.9k | H-a … H-f; Figs. 7, 8 | Power law for excess ice loss against g/d; r₅₀; drop in drag-down beyond δ_S |
-| **2c** Fine-grid check | H025_n32 | 10.7k | Credibility inset for Fig. 8 | 24/32 at the smallest gap within the declared screens |
+| **2a** Pilots | H025 (with the initial-overlap gate), H300 | 4.1k (used 6.1k) | First H-a, H-c | Is the gap effect strong enough to justify the full sweep? (**go/no-go** for 2b) — **done 2026-12-10: GO**; H025/R0 ice loss 1.10, H300/R0 0.04–0.06, M₄ ×0.27 |
+| **2b** Sweep | H075, H150, H200 (H600 dropped after 2a) | ≈ 7.1k (builder, D16 rule) | H-a … H-f; Figs. 7, 8 | Shape of the collapse of excess ice loss and drag-down against g/δ_S (2a: not one power law; slope ≈ −0.3 near the ice, ≈ −1.5 on average to 3 d); core and ring, not r₅₀ (ill-conditioned when the extra loss is small) |
+| **2c** Fine-grid check | H025_n32 | 10.7k | Credibility inset for Fig. 8 | Score the ratio H025/R0 at 32/d against the same ratio at 24/d (32/d decks run at dt/2, so a direct 24/32 comparison mixes dt and grid errors). 2a found H025/R0 ≈ 1.10, about the size of those errors: **reconsider at 2c's P1 whether it earns 10.7k SU** |
 
 ### Step 3: concentration (group C, ≈ 16k SU)
 
