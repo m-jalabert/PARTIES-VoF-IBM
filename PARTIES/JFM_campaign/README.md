@@ -42,7 +42,7 @@ Each sub-step edits **only its own row**. States: `planned`,
 | 1b | **done** | 2026-12-09 | [REPORT](steps/1_reference/1b_mechanism_twins/REPORT.md) | Analysed from raw; s_melt ≈ 0 (R4 = R0 to 1e-6); passive drag-down +8–21 %; heat flux +1.9 % without melt; C2 FAIL immaterial; 4989 SU; accepted |
 | 1c | **done** | 2026-12-09 | [REPORT](steps/1_reference/1c_credibility/REPORT.md) | R3 (grid) and R6 (wall) PASS all; R2 (dt/2) FAIL C2/C3: settling −1.3 %, drag-down +3.5…+8.6 %, ice loss +4.1 %; grid error opposite (+1.2 %), so 24/32 agreement is a cancellation; keep dt, quote both; 22470 SU; accepted |
 | 2a | **done** | 2026-12-10 | [REPORT](steps/2_standoff/2a_standoff_pilots/REPORT.md) | Gates PASS; ΔV_I/R0: H025 1.10 (marginal), H300 0.04–0.06; drag-down M₄ ×0.27 at g = 3 d → **GO** for 2b; 6086 SU (H025 on slow nodes); accepted; plan: H600 → H200, 2c to reconsider |
-| 2b | planned | | | GO from 2a; runs H075, H150, H200 (H600 dropped) |
+| 2b | running | 2026-12-10 | | Plan approved; H075/H150/H200 submitted (jobs 22644077–79, est. 7.09k SU, cap 8.5k); 2c held until 2b's result |
 | 2c | planned | | | |
 | 3a | planned | | | |
 | 3b | planned | | | |
