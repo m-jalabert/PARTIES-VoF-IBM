@@ -2,7 +2,7 @@
 
 **Plan:** `PLAN.md` §7 step 2, §4.1 (group H). **Inputs:** 2a (H025, H300, GO; H600 → H200),
 1a–1c (R0 = cut24, control `R1_n24_ctrl`, the measured dt/grid errors).
-**State:** running (submitted 2026-12-10); see State at the end.
+**State:** done, accepted by the user 2026-12-11 (2c skipped); see State at the end and REPORT.md.
 
 ## Goal
 
@@ -90,3 +90,9 @@ g ≈ 0.75 d, the near-ice point is not needed at 32/d; if 2b shows a sharp near
   builds). Submitted `H075_n24` job 22644077, `H150_n24` 22644078, `H200_n24` 22644079 (wholenode, 5 × 8 h).
   **Next:** first-hour `jfm_health.py` (G2), end-of-run health and G4; reduce on completion (≤ 7 d), archive (≤ 14 d);
   then analysis.
+- 2026-12-11: all three COMPLETED (5.2–6.2 h; 10.79k SU, over the 8.5k cap, slow machine as H025). Health PASS ×3
+  (end of run), G4 PASS. Reduction + archive are done by the user (decision 2026-12-11). Analysis from raw: ice maps
+  (`jfm_icemap_raw.py`), early near-ice plane (`scripts/near_plane_raw.py`, bit-identical to reduced on H025),
+  `analyse_2b.py`, `figs_2b.py` (H-a…H-f), `build_ledger.py` (87 keys). Result: monotonic exponential collapse,
+  ℓ = 0.83 d, g₅₀ = 0.99 d; suction rank corr 1. REPORT proposes skipping 2c. **Next:** user review.
+- 2026-12-11: accepted by the user; 2c (H025_n32) skipped. PLAN §4.1/§7 and the status table updated. Reduce + archive by the user.

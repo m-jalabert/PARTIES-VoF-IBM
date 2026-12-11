@@ -1,0 +1,698 @@
+{
+ "2b.su_used": {
+  "value": 10784.9,
+  "uncertainty": null,
+  "unit": "SU",
+  "definition": "SU charged to the 2b runs (H075, H150, H200); analysis on the login node, 0 SU",
+  "source": "steps/2_standoff/2b_standoff_sweep/runs.csv",
+  "substep": "2b"
+ },
+ "H.fit.exp.A.D16": {
+  "value": 1.584242917549389,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3: prefactor A of the exponential fit (D16)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.fit.exp.A.t766": {
+  "value": 1.4937981358491204,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3: prefactor A of the exponential fit (t766)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.fit.exp.ell.D16": {
+  "value": 0.828184642626346,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "O3: e-folding gap ell of E_H = A exp(-g/ell), least squares in ln E over the six gaps (D16)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.fit.exp.ell.t766": {
+  "value": 0.9389908935706852,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "O3: e-folding gap ell of E_H = A exp(-g/ell), least squares in ln E over the six gaps (t766)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.fit.exp.ell_over_deltaS.D16": {
+  "value": 0.25673723921416725,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3: ell / delta_S (D16)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.fit.exp.ell_over_deltaS.t766": {
+  "value": 0.29108717700691245,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3: ell / delta_S (t766)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.fit.exp.rms.D16": {
+  "value": 0.0652134113012206,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3: rms residual in ln E, exponential (D16)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.fit.exp.rms.t766": {
+  "value": 0.050882968549073974,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3: rms residual in ln E, exponential (t766)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.fit.powerlaw.exponent.D16": {
+  "value": -1.2205920487675361,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3: exponent b of E_H = A (g/d)^b, least squares in ln E over the six gaps (D16)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.fit.powerlaw.exponent.t766": {
+  "value": -1.0783939998340133,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3: exponent b of E_H = A (g/d)^b, least squares in ln E over the six gaps (t766)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.fit.powerlaw.rms.D16": {
+  "value": 0.41968746961281295,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3: rms residual in ln E, power law (D16)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.fit.powerlaw.rms.t766": {
+  "value": 0.36476923337652956,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3: rms residual in ln E, power law (t766)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.g50.D16": {
+  "value": 0.9949799914753925,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "O3: gap at which E_H = 0.5, log-linear interpolation (D16)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.g50.t766": {
+  "value": 1.0689057709369993,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "O3: gap at which E_H = 0.5, log-linear interpolation (t766)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.g50_over_deltaS.D16": {
+  "value": 0.3084437973573717,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3: g50 / delta_S (D16)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.g50_over_deltaS.t766": {
+  "value": 0.33136078899046983,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3: g50 / delta_S (t766)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.monotonic.D16": {
+  "value": 1,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: 1 if E_H decreases strictly with g over the six gaps (D16)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.monotonic.t766": {
+  "value": 1,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: 1 if E_H decreases strictly with g over the six gaps (t766)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H.suction_rank_corr": {
+  "value": 1.0,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O5: Spearman rank correlation of the early suction peak with E_H (D16) over the six gaps",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H075.dragdown.peak.D2": {
+  "value": 0.3254185476514942,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H075: peak over the run (to D16) of the excess meltwater below 2 d",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H075.dragdown.peak.D4": {
+  "value": 0.8842930776613457,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H075: peak over the run (to D16) of the excess meltwater below 4 d",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H075.dragdown.peak.D8": {
+  "value": 0.2019023170875016,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H075: peak over the run (to D16) of the excess meltwater below 8 d",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H075.dragdown.ratio_R0.D2": {
+  "value": 0.7554438098674688,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: peak M_2, H075 / R0",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H075.dragdown.ratio_R0.D4": {
+  "value": 0.9116047794980988,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: peak M_4, H075 / R0",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H075.dragdown.ratio_R0.D8": {
+  "value": 0.9543320052980601,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: peak M_8, H075 / R0",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H075.footprint.core_pct.D16": {
+  "value": -33.11530330888093,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H075: innermost-annulus extra loss / control thinning at D16 (0c definition)",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H075.footprint.core_pct.t2": {
+  "value": -28.676598508358683,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H075: innermost-annulus extra loss / control thinning at t2 (0c definition)",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H075.footprint.core_ratio_R0.D16": {
+  "value": 0.9866571650459722,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: extra ice loss inside r < 1.6 d of the release point, H075 / R0, at D16",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H075.footprint.ring_pct.D16": {
+  "value": 3.787096895455101,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H075: maximum annulus extra loss / control thinning at D16 (0c definition)",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H075.footprint.ring_pct.t2": {
+  "value": 2.131429796018619,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H075: maximum annulus extra loss / control thinning at t2 (0c definition)",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H075.footprint.ring_ratio_R0.D16": {
+  "value": 0.8040083178472462,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: extra ice loss outside r = 1.6 d, H075 / R0, at D16",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H075.gate.G4_settling_dev": {
+  "value": 0.00029075531878519634,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "G4: max |w/w_R0 - 1| at equal depth, 6-16 d, H075 (limit 0.02)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H075.melt.enhancement_pct.D16": {
+  "value": 1.211752307434772,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H075: 100 x excess / control loss at D16",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H075.melt.excess_ice_loss.D16": {
+  "value": 0.003963695507984289,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H075: excess ice loss over R1_n24_ctrl (area-scaled), at its D16",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H075.melt.excess_ice_loss.t766": {
+  "value": 0.0037988260467392847,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H075: excess ice loss at t* = 7.66 (equal time)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H075.melt.ratio_R0.D16": {
+  "value": 0.6602053421602534,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: excess ice loss H075 / R0, each at its own D16",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H075.melt.ratio_R0.t766": {
+  "value": 0.6907850906783962,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: excess ice loss H075 / R0 at t* = 7.66",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H075.settling_ratio.D16": {
+  "value": 1.000013215881469,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "H075: grain speed at D16 / R0",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H075.suction.peak": {
+  "value": 0.015151416882872581,
+  "uncertainty": null,
+  "unit": "U",
+  "definition": "O5: max over t* <= 2 of the max upward v on the near-ice plane (0.25 d below the interface), H075",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H075.suction.ratio_R0": {
+  "value": 0.41440268197617536,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O5: suction peak H075 / R0",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H075.t_D16": {
+  "value": 7.884262686848041,
+  "uncertainty": null,
+  "unit": "d/U",
+  "definition": "H075: time at which the grain centre is 16 d below the interface",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H150.dragdown.peak.D2": {
+  "value": 0.14969487293648648,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H150: peak over the run (to D16) of the excess meltwater below 2 d",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H150.dragdown.peak.D4": {
+  "value": 0.680244943490142,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H150: peak over the run (to D16) of the excess meltwater below 4 d",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H150.dragdown.peak.D8": {
+  "value": 0.17919298190814387,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H150: peak over the run (to D16) of the excess meltwater below 8 d",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H150.dragdown.ratio_R0.D2": {
+  "value": 0.34750958709911983,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: peak M_2, H150 / R0",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H150.dragdown.ratio_R0.D4": {
+  "value": 0.7012545471406602,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: peak M_4, H150 / R0",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H150.dragdown.ratio_R0.D8": {
+  "value": 0.8469917543622087,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: peak M_8, H150 / R0",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H150.footprint.core_pct.D16": {
+  "value": -17.822475765112447,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H150: innermost-annulus extra loss / control thinning at D16 (0c definition)",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H150.footprint.core_pct.t2": {
+  "value": -11.249431531620473,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H150: innermost-annulus extra loss / control thinning at t2 (0c definition)",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H150.footprint.core_ratio_R0.D16": {
+  "value": 0.7369985358270956,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: extra ice loss inside r < 1.6 d of the release point, H150 / R0, at D16",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H150.footprint.ring_pct.D16": {
+  "value": 2.97484596453438,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H150: maximum annulus extra loss / control thinning at D16 (0c definition)",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H150.footprint.ring_pct.t2": {
+  "value": 1.0427414691086356,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H150: maximum annulus extra loss / control thinning at t2 (0c definition)",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H150.footprint.ring_ratio_R0.D16": {
+  "value": 0.4843886921864476,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: extra ice loss outside r = 1.6 d, H150 / R0, at D16",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H150.gate.G4_settling_dev": {
+  "value": 0.0005477347723732429,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "G4: max |w/w_R0 - 1| at equal depth, 6-16 d, H150 (limit 0.02)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H150.melt.enhancement_pct.D16": {
+  "value": 0.5485907870172282,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H150: 100 x excess / control loss at D16",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H150.melt.excess_ice_loss.D16": {
+  "value": 0.0016925934901125816,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H150: excess ice loss over R1_n24_ctrl (area-scaled), at its D16",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H150.melt.excess_ice_loss.t766": {
+  "value": 0.0017763209641808886,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H150: excess ice loss at t* = 7.66 (equal time)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H150.melt.ratio_R0.D16": {
+  "value": 0.2819235892431785,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: excess ice loss H150 / R0, each at its own D16",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H150.melt.ratio_R0.t766": {
+  "value": 0.32300927265908175,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: excess ice loss H150 / R0 at t* = 7.66",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H150.settling_ratio.D16": {
+  "value": 1.0000162176355032,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "H150: grain speed at D16 / R0",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H150.suction.peak": {
+  "value": 0.004341994412243366,
+  "uncertainty": null,
+  "unit": "U",
+  "definition": "O5: max over t* <= 2 of the max upward v on the near-ice plane (0.25 d below the interface), H150",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H150.suction.ratio_R0": {
+  "value": 0.11875682277564523,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O5: suction peak H150 / R0",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H150.t_D16": {
+  "value": 7.445982665882082,
+  "uncertainty": null,
+  "unit": "d/U",
+  "definition": "H150: time at which the grain centre is 16 d below the interface",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H200.dragdown.peak.D2": {
+  "value": 0.07079275196346453,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H200: peak over the run (to D16) of the excess meltwater below 2 d",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H200.dragdown.peak.D4": {
+  "value": 0.5291267537410317,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H200: peak over the run (to D16) of the excess meltwater below 4 d",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H200.dragdown.peak.D8": {
+  "value": 0.16135239206662247,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H200: peak over the run (to D16) of the excess meltwater below 8 d",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H200.dragdown.ratio_R0.D2": {
+  "value": 0.16434203471265116,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: peak M_2, H200 / R0",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H200.dragdown.ratio_R0.D4": {
+  "value": 0.5454690191020171,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: peak M_4, H200 / R0",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H200.dragdown.ratio_R0.D8": {
+  "value": 0.7626646098065544,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: peak M_8, H200 / R0",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H200.footprint.core_pct.D16": {
+  "value": -11.703530659391795,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H200: innermost-annulus extra loss / control thinning at D16 (0c definition)",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H200.footprint.core_pct.t2": {
+  "value": -6.341119535645954,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H200: innermost-annulus extra loss / control thinning at t2 (0c definition)",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H200.footprint.core_ratio_R0.D16": {
+  "value": 0.5354094057486309,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: extra ice loss inside r < 1.6 d of the release point, H200 / R0, at D16",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H200.footprint.ring_pct.D16": {
+  "value": 2.344631691992985,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H200: maximum annulus extra loss / control thinning at D16 (0c definition)",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H200.footprint.ring_pct.t2": {
+  "value": 0.761681784515098,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H200: maximum annulus extra loss / control thinning at t2 (0c definition)",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H200.footprint.ring_ratio_R0.D16": {
+  "value": 0.32152389915821916,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: extra ice loss outside r = 1.6 d, H200 / R0, at D16",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H200.gate.G4_settling_dev": {
+  "value": 0.00250449278107312,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "G4: max |w/w_R0 - 1| at equal depth, 6-16 d, H200 (limit 0.02)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H200.melt.enhancement_pct.D16": {
+  "value": 0.3065890084700137,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "H200: 100 x excess / control loss at D16",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H200.melt.excess_ice_loss.D16": {
+  "value": 0.0009110857895450174,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H200: excess ice loss over R1_n24_ctrl (area-scaled), at its D16",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H200.melt.excess_ice_loss.t766": {
+  "value": 0.0010279604711711653,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "H200: excess ice loss at t* = 7.66 (equal time)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H200.melt.ratio_R0.D16": {
+  "value": 0.1517532575880945,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: excess ice loss H200 / R0, each at its own D16",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H200.melt.ratio_R0.t766": {
+  "value": 0.1869261078435779,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: excess ice loss H200 / R0 at t* = 7.66",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H200.settling_ratio.D16": {
+  "value": 1.0000296327295444,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "H200: grain speed at D16 / R0",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H200.suction.peak": {
+  "value": 0.003081656526774168,
+  "uncertainty": null,
+  "unit": "U",
+  "definition": "O5: max over t* <= 2 of the max upward v on the near-ice plane (0.25 d below the interface), H200",
+  "source": "steps/2_standoff/2b_standoff_sweep/figdata/2b_metrics.npz",
+  "substep": "2b"
+ },
+ "H200.suction.ratio_R0": {
+  "value": 0.08428563080910248,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O5: suction peak H200 / R0",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H200.t_D16": {
+  "value": 7.177811646477276,
+  "uncertainty": null,
+  "unit": "d/U",
+  "definition": "H200: time at which the grain centre is 16 d below the interface",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ },
+ "H300.gate.G4_settling_dev": {
+  "value": 0.015108751600308001,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "G4 (2a O3 re-scored): max |w/w_R0 - 1| at equal depth, 6-16 d, H300 (limit 0.02)",
+  "source": "steps/2_standoff/2b_standoff_sweep/scripts/analyse_2b.py",
+  "substep": "2b"
+ }
+}
