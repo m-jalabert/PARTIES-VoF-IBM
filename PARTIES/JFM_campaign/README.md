@@ -44,7 +44,7 @@ Each sub-step edits **only its own row**. States: `planned`,
 | 2a | **done** | 2026-12-10 | [REPORT](steps/2_standoff/2a_standoff_pilots/REPORT.md) | Gates PASS; ΔV_I/R0: H025 1.10 (marginal), H300 0.04–0.06; drag-down M₄ ×0.27 at g = 3 d → **GO** for 2b; 6086 SU (H025 on slow nodes); accepted; plan: H600 → H200, 2c to reconsider |
 | 2b | **done** | 2026-12-11 | [REPORT](steps/2_standoff/2b_standoff_sweep/REPORT.md) | Monotonic exponential collapse E_H ≈ 1.6 exp(−g/0.83 d), g₅₀ = 0.99 d (0.31 δ_S); power law rejected; M₂ → 0 at 3 d, M₈ 0.58; suction rank corr 1; 10.79k SU (+52 %, slow machine); accepted |
 | 2c | skipped | 2026-12-11 | | H025_n32 not run (user, after 2b): near-ice end flattens; ℓ and g₅₀ set by 0.75–3 d; grid error from 1c R3; saves ≈ 12–16k SU |
-| 3a | planned | | | |
+| 3a | running | 2026-12-13 | | C04 22695622, C06 22695623 (est. 3.65k SU); control R1_n24_ctrl |
 | 3b | planned | | | |
 | 4a | planned | | | |
 | 4b | planned | | | |
