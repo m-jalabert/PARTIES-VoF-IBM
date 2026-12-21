@@ -2,12 +2,12 @@
 
 Working title: **Capillary cohesion and collapse of a 2D wet granular aggregate: effect of the contact angle**
 
-Last updated: 2026-12-02
+Last updated: 2026-12-20
 
 Method: diffuse-interface (Cahn–Hilliard) immersed-boundary method with continuum capillary forcing, as described in
 `ARTICLE_JCP_2026/article_V2_07212026/mainV2.tex` (Jalabert & Meiburg, JCP 2026).
 
-Code state assessed: `PARTIES/PARTIES/src` at commit `999c5c5e` (the article code, tag `jcp2026-v2`), plus commit `dc49c334` (2D contact model, which implements C4). This study is developed on branch `VoF-MaximeJalabert`. **Current code: commit `c2d2b282` (2026-12-01, study binary s3u, to be frozen in `bin/`)**. It reproduces both JCP moving-contact-line runs ([S12 report](reports/S12_PRESSURE_LOAD_AND_JCP_REGRESSION_REPORT.md)). The phase-change project lives on branch `PhaseChange-ECCO` and is not part of this code state.
+Code state assessed: `PARTIES/PARTIES/src` at commit `999c5c5e` (the article code, tag `jcp2026-v2`), plus commit `dc49c334` (2D contact model, which implements C4). This study is developed on branch `VoF-MaximeJalabert`. **Current code: commit `7f3014f0` (2026-12-06) = `c2d2b282` + the `[vof] rim_cycle_off_after` switch (`a21afe7e`, binary s3w).** Since 6 December the paper follows [JFM_PAPER_STUDY_PLAN.md](JFM_PAPER_STUDY_PLAN.md); Phase 0 tests run on `bin/parties_p0a` (uncommitted subgrid lubrication, [P0 report](reports/P0_SUBGRID_LUBRICATION_REPORT.md)). It reproduces both JCP moving-contact-line runs ([S12 report](reports/S12_PRESSURE_LOAD_AND_JCP_REGRESSION_REPORT.md)). The phase-change project lives on branch `PhaseChange-ECCO` and is not part of this code state.
 
 Past article inputs used as templates: `/bigscratch/mjalabert314/2D_TESTS/JCP_Article_Sim_2026`.
 
@@ -16,6 +16,113 @@ Runs, analysis scripts and figures: `/bigscratch/mjalabert314/JFM_WET_AGGREGATE_
 ---
 
 ## 0. Status and progress log
+
+**21 December 2026. `p1` frozen; Phase 0 committed. 10 of 11 checks pass** ([plan §1.1](JFM_PAPER_STUDY_PLAN.md)). The restart check differs by up to 0.3% in the fluid force, because the liquid targets of the region constraint are not in the checkpoint. With the constraint off, the restart is bitwise equal. The user accepted this, with no restart allowed between a stack's release and its outcome. Stack runs will start from seeded contact gaps up to 10⁻⁴ D (user). Runs: `runs/Phase0/T5_p1_checks/`.
+
+**20 December 2026, evening. DEM release tests done (plan §5 step 1): the stack is metastable between the sliding and rolling criterion and the static bound.** At 3 mm a sudden release folds at 71–71.5° and an undisturbed gentle one at 79–79.5° (criterion 70.4°, static bound 79.4°). The same holds for μ_r, water, gap and 1 mm. With μ_k = μ_s the range vanishes.
+- The range is fragile: random velocities of 0.001 √(gD) fold every stack from 74°, and 0.01 √(gD) every stack from 71°. The criterion is therefore the practical fold angle, though larger disturbances fold up to about 2° below it.
+- The contact start (C3) and the 1 mm Re (C5) do not move the transition.
+- Grains overlapping by 10⁻⁴ D at release are launched at about 1 √(gD): generators must avoid it.
+- Scripts, CSV and figure: `analysis/Phase0/dem_four_disk/release_tests/`. Tables and proposed decisions: [plan §3.4, §8](JFM_PAPER_STUDY_PLAN.md).
+- **Decided (user):** the criterion is the practical critical angle, with the metastable range above it; contacts start sliding; 68° replaces 70° as the standing side.
+- **Next:** code C1, C2, C4 and the script fixes, and build `p1`.
+
+**20 December 2026, later. Plan rebuilt around a failure mechanism, after an independent review** ([review](reports/STUDY_REVIEW_2026-12-20.md), [plan §0](JFM_PAPER_STUDY_PLAN.md)). It replaces the story of the entry below; the seven experiments stay.
+- **Question:** why does the stack fold (70–75°) while its bridges still attract (up to 82.2°) and an equilibrium still exists (up to 79.4°)?
+- **Proposed criterion:** F_cap/W′ ≈ (sin α − ½ μ_r cos α)/(μ_k + ½ μ_r), for a sliding upper contact and two rolling supports. It gives 70.4° at 3 mm. It describes sustained motion, not what starts the slip.
+- **Support from S11:** the upper contact slides in 28 of 28 outputs at 75° and 0 of 36 at 70°.
+- **Checked against code and data:** the capillary force is logged before `DRY_COLLISION` removes it; contacts start sliding in the code but sticking in the DEM; the 1 mm DEM uses the wrong Re; the opening script has a sign error on its separate subgrid force. Only 2 of about 46,000 saved pair contacts in S4–S11 had St > 5.
+- **G1:** D/h = 100 provisional at 70°, 75° and 90°; fails at 60° (−3.6°).
+- **Next:** DEM release and contact-start tests, then code and check `p1` (plan §5).
+
+**20 December 2026. Article story fixed (user); plan rewritten around it.** Order: static bridge, opening bridge, squeeze in water, impact in water, bounce on a bridge in air, four grains, column. The 0.05 D gap is a stated parameter, because it moves the angle where the pair force changes sign (model: 72° touching, 82° at 0.05 D, 96° at 0.1 D). The opening test is about θ (60°, 75°, 90°, 105° at v = 0.2): the model predicts repulsion at contact but attraction beyond ≈ 0.08 D at 90° and ≈ 0.13 D at 105°. D/h = 100 passes the proposed G1 criterion at 70°–90° but not at 60° (≈ 3.5°). Next: freeze `p1`. Plan [top, §1.4, §2.7, §2.8, §5](JFM_PAPER_STUDY_PLAN.md).
+
+**16 December 2026. Phase 1 batch 2 done: from 60° to 120° the pair force converges to the bridge model; 45° keeps an excess of +0.4σ; 30° is not steady on the fine grids.** All 16 runs reached t_max with a clean exit. `analysis/Phase1/pairs/pair_force.py` now covers 25 runs (CSV and the one-panel figure `pair_force_vs_theta.pdf` updated). Error F − F_model in units of σ at D/h 100 / 150 / 200:
+
+| θ | 30° | 45° | 60° | 70° | 75° | 90° | 105° | 120° |
+|---|---|---|---|---|---|---|---|---|
+| D/h 100 | +0.70 | +0.69 | +0.32 | +0.08 | +0.01 | −0.12 | −0.21 | −0.32 |
+| D/h 150 | (−0.05) | +0.40 | +0.14 | +0.14 | +0.10 | −0.02 | −0.04 | −0.12 |
+| D/h 200 | (−0.49) | +0.42 | +0.15 | +0.09 | +0.04 | +0.01 | −0.04 | −0.07 |
+
+- From 90° to 120°, D/h 150–200 is within 0.12σ; the coarse grid overshoots in magnitude.
+- At 45° and 60° the excess is the same at D/h 150 and 200 (+0.4σ and +0.15σ), so it is grid-converged: it does not come from the resolution. At 45°, D/h 200 measures θ_app = 42.2°; the model at θ_app gives 3.61σ against the measured 3.83σ, so +0.22σ remains after the angle correction.
+- 30°: D/h 100 is steady. At D/h 150 and 200 the liquid integral falls by 2.7 % and 4.8 % between t = 0.5 and 3, and the force falls with it (still −1 % and −2 % per 0.5 t_g at t = 3), so neither passes the steadiness rule and neither is plotted. The bridge still holds its seed (held fraction 1.01–1.02). θ_app is 20–21° on all three grids, about 10° below the imposed angle. Where the liquid goes is not identified yet.
+
+**13 December 2026. Gap 0.05 D kept (user); Phase 1 batch 2 submitted.** The rest of the main matrix (plan §2.6), 16 runs on s3w at gap 0.05 D: `pairs/th{030,060,070}_dh100`, `th{030,045,060,075,105,120}_dh150`, `th{030,045,060,070,090,105,120}_dh200` (job IDs in `runs/Phase1/submitted.txt`). D/h 150/200 take the grid keys of `th090_dh150` (PFMG + SMG fallback); θ ≤ 60° run to t = 3. Smoke tests at 30° (D/h 100 and 200) passed: bridge seeded at 0.042 D², all pressure solves converged. All 16 run on batch at ≈ 0.4/0.45/0.7 s/step (D/h 100/150/200; longest run ~50 h). Six jobs were requeued in the first 15 minutes: node38 has no /bigscratch, node105 is unreachable, and largemem node103/104 ran D/h 200 4–6× slower than batch. Not yet run: the two water pairs at 75° (§3.4) and the optional 80°.
+
+**12 December 2026. Minimum-gap batch done (plan §2.5): the gap must be at least 3 cells; final gap to decide.** All 13 runs (D/h 100, s3w) reached t_max, are steady (force and liquid drift < 0.5 %) and hold their water (0.98–1.02 of the seed). Force F/σ, simulation against the 2D model at the same gap and water (`analysis/Phase1/min_gap/`, figure `min_gap_force_vs_gap.pdf`):
+
+| Gap (cells) | 45° | 75° | 105° |
+|---|---|---|---|
+| 0 (touching) | 2.77 / 2.61 (+0.17) | 0.27 / −0.36 (+0.63) | −2.16 / −3.60 (+1.44) |
+| 0.02 D (2) | 3.14 / 2.98 (+0.17) | 0.54 / 0.06 (+0.48) | −2.13 / −3.16 (+1.03) |
+| 0.03 D (3) | 3.59 / 3.14 (+0.44) | 0.33 / 0.28 (+0.05) | −3.15 / −2.90 (−0.26) |
+| 0.04 D (4) | 3.88 / 3.29 (+0.59) | 0.53 / 0.51 (+0.03) | −2.85 / −2.61 (−0.25) |
+| 0.05 D (5) | 4.10 / 3.41 (+0.69) | 0.74 / 0.73 (+0.01) | −2.50 / −2.29 (−0.21) |
+
+- **At 75° and 105° the limit is between 2 and 3 cells.** From 3 cells up the error is the same as at 5 cells (≤ 0.05σ at 75°, −0.21 to −0.26σ at 105°, the known convex excess). At 2 cells and touching the force is wrong by 0.5–1.4σ, always toward attraction: the touching 75° pair attracts where the model repels, and 105° loses 30–40 % of its repulsion. This is the unforced contact channel of §1.4 (markers off within 3 h).
+- **At 45° the error grows with the gap** (+0.17σ at ≤ 2 cells, +0.44, +0.59, +0.69σ at 3–5 cells). The apparent angle falls from 44.3° to 41.3° over the same range, which accounts for about 0.27σ at 0.05 D. This is the known coarse-grid excess at wetting angles (S13); the D/h 150/200 runs at 45° will show whether it converges. Small gaps look better at 45° only because the two errors partly cancel: the 45°–75° contrast is 2.51σ touching against 2.97σ in the model.
+- `pairs/th045_dh100` (t = 3) is steady (drift 0.00 % over t = 2–3); the 0.05 D force figure now includes it.
+- **Decided 13 December (user): keep 0.05 D.** Proposed: keep 0.05 D (2 cells of margin above the limit at D/h 100 for moving contacts; all four-disk, Phase 0 and pair results are at 0.05 D). The 0.03 D runs at D/h 150/200 are no longer needed (0.03 D works at D/h 100).
+
+**11 December 2026. Phase 1 (fixed pairs) started: run matrix, clean tree, first figure, gap batch submitted.** Plan [§2.6](JFM_PAPER_STUDY_PLAN.md) holds the matrix and status.
+- **Run matrix** (8 angles × D/h 100/150/200, gap 0.05 D) written into the plan. 7 of its 24 runs were already done on s3w in S13 and are steady (force drift ≤ 0.16 % over the last 0.5 t_g). 40° (`c040_ctl`) drifts −1.7 % and is kept as history only.
+- **Clean tree.** The 8 standard S13 pairs moved to `runs/Phase1/pairs/th<angle>_dh<D/h>`; their S13 names are symlinks, so the S13 scripts and report still work. Configuration, run status and the S13 name map: `runs/Phase1/README.md`. Generator `tools/Phase1/gen_phase1.py`.
+- **Analysis** in `analysis/Phase1/`: `lib/pairs.py` (force, steadiness rule, model) and `pairs/pair_force.py`, which writes the one-panel article figure `pair_force_vs_theta.pdf` (F/σ against θ with the 2D bridge model, steady runs only). The login-node matplotlib font cache was stale (DejaVu fallback); rebuilt, figures now embed Nimbus Roman.
+- **Water content reviewed, kept at 0.021 D² per half-bridge.** It was chosen in S1 for touching disks; with the gap it stays pendular (β = 25–31° over 30–120°) and fills ~26 % of a square-packing pore. In 2D it matters physically: from ×1/3 to ×4/3 water the model's zero-force angle moves from 95° to 79°. It is a stated parameter of the paper, varied in the four-disk robustness runs (plan §3.4).
+- **Minimum-gap batch submitted** (D/h 100, s3w, jobs 581258–581270): gaps 0, 0.02, 0.03, 0.04 D at 45°, 75° and 105° (105° instead of 90°, user), plus the 45° reference at 0.05 D. Same water at every gap; `bridge_contact_tol` = gap + 0.01; output every 0.05 t_g; 45° to t = 3. Smoke test of the touching 105° pair passed. The user will choose the final gap from these runs; the rest of the main matrix waits for that decision.
+- `wedge_theory` at 30° was already fixed on 6 December (post-processing only); the plan no longer lists it as open.
+
+**9 December 2026. Phase 0 tests analysed; contact in liquid needs `DRY_COLLISION`.** Details and figures in the [P0 report](reports/P0_SUBGRID_LUBRICATION_REPORT.md) §6.
+- **Subgrid lubrication model verified.**
+  - T4: off is bitwise equal to s3w.
+  - T2: the impulse matches the closed form within 1.5 %; the approach is grid independent.
+  - T1: the resolved squeeze force is 25–41 % above the 2D theory at gap 0.0525 D on D/h 100–200. The excess shrinks with the grid and is gone at 0.2 D; α = 1 is kept (< 3 % of the impulse).
+  - T3: the opening resistance comes from the bridge, at 3–20 × film theory. The pinch-off gap is 0.42 / 0.45 / 0.50 D at v = 0.05 / 0.2 / 0.5.
+  - In liquid the disk keeps only 0.59 of the model impulse, because of its added mass.
+- **The bounce in liquid was wrong in the base code, independent of the model.** It left the contact at 0.45–0.51 v_c instead of e_d = 0.9, rising to 0.74 / 0.82 with 20 / 40 fluid steps per contact. The cause is the fluid force acting on the particle during the stretched contact. Biegert et al. (2017, JCP 340, 105) switch it off above St = 5: `DRY_COLLISION`, which is #undef in our builds.
+- **`bin/parties_p0b` = p0a + `#define DRY_COLLISION`.** The disk leaves at 0.896 / 0.901 v_c at dt / dt/2. A dt-dependent kick remains when the fluid force returns after the contact (speed 0.64 vs 0.75 v_c just after). The user judged a dt/4 check unnecessary.
+- **Caveats of `DRY_COLLISION`.**
+  - St is fixed at contact onset, so a contact that starts above St = 5 and never separates keeps all fluid and capillary forces off for its whole life.
+  - One such contact switches them off for all contacts of that grain.
+  - `b60_on_dry` (577555, settling through a bridge on p0b) passed on 10 December: landing, settling and rest are as on p0a, the resting contact stays wet, and the bridge force is unchanged. A safeguard (off only for the first Ndt_coll steps) is to be decided at the freeze.
+- **New rule: every run folder keeps the `Boundary.h` of its binary.** `tools/build_parties.sh` writes `bin/parties_<tag>.Boundary.h`, and generators copy it. `tools/backfill_boundary_h.py` rebuilt it for all 34 recorded builds and 346 run folders; 12 R1/R2 JCP-check runs have no build record.
+- **Next: the freeze decision** (p1 = p0b ± safeguard, dt), then Phase 1 on the user's go.
+
+**6 December 2026. Phase 0 of the paper plan started.** The S12/S13 work and the paper plan are committed and pushed: `a21afe7e` (the s3w switch `[vof] rim_cycle_off_after`, default off) and `7f3014f0` (docs).
+- **Code.** The subgrid lubrication across the contact gap (plan §1.5) is coded as `[particle] lub_subgrid` and frozen as `bin/parties_p0a` (uncommitted).
+  - The rough-grain 2D squeeze force at film max(s, 0) + δ_r, minus α times the force at the real gap, zero at s_act = 0.1 D.
+  - It replaces the `lub_range` branch, which never acts at gap 0.05 D. It is off during contact by default.
+  - `[flow] startup_hold` holds a prescribed disk at rest first, so a bridge can relax before a pull.
+- **Dry DEM of the four-disk stack (no CFD).** It reproduces the S11 fold: 70–70.5° at 3 mm, against 79.4° for the static bound. The 9° difference is the code's friction drop from μ_s = 0.8 to μ_k = 0.15 once a contact slips; with μ_k = μ_s the DEM folds at the static bound. G2 can be designed with this DEM. Details in the [P0 report](reports/P0_SUBGRID_LUBRICATION_REPORT.md) §5.
+- **Figures follow JFM rules** (`jfm_style.py`): printed width, 8–9 pt, panels (a), (b) plus one file per panel.
+- **Expected effect** (closed form, release at 0.25 D):
+  - The grid alone resolves about 10% of the rough-grain lubrication impulse; the model recovers 96%.
+  - Floor restitution at St = 91: 0.27 with the model against 0.83 without. No rebound at St ≤ 45.
+- **Tests T1–T4: 34 jobs running** (`runs/Phase0/`).
+  - T1: resolved squeeze at D/h 100/150/200, which sets α.
+  - T2: impacts on the floor and against a fixed disk at St 15–197, model on/off, D/h 150 check, settling through a wall bridge.
+  - T3: opening of a bridged 60° pair at three speeds.
+  - T4: regressions against s3w.
+- **Other Phase 0 items.**
+  - `wedge_theory.beta_for_area` at 30° is fixed (flat-meniscus case).
+  - Fixed pairs will use `output_time_interval = 0.05`.
+  - The provenance check is factored into `analysis/Phase0/lib/provenance.py`.
+  - The first static four-disk model (LP lower bound with friction and rolling limits) gives θ_c = 79.4° at 3 mm, F_cap/W′ ≥ 0.11, failing by rolling. The S11 stack folds at 75° with F_cap/W′ = 0.29, so the static bound is 4–9° too permissive. A four-disk DEM with the code's contact laws and the pair-calibrated capillary force is the proposed next check before G2.
+  - T4 fixed pairs: bitwise equal to s3w with the switch off and on.
+
+[P0 report](reports/P0_SUBGRID_LUBRICATION_REPORT.md)
+
+**4 December 2026.** Paper plan `JFM_PAPER_STUDY_PLAN.md` drafted: pairs (calibration and grid convergence), four-disk stacks (mechanism and transition) and columns, all on one frozen binary with subgrid lubrication across the 0.05 D gap. The same-code force figure `analysis/figures/S13_pair_force_vs_theta.png` plots only the 8 s3w pairs. The gap is 0.05 D on every grid, and the old lubrication branch was inactive in all moving runs (range 2 h < gap).
+
+**3–4 December 2026.** The 12 new S13 fixed pairs on s3w are done ([S13 §6](reports/S13_PRESSURE_LOAD_REANALYSIS_REPORT.md#6-new-fixed-pairs-23-december)).
+- **75°, D/h 100/150/200:** the bulk pressure excess converges (+12.7%, +8.3%, +4.1%), and the force equals the model at θ_app on every grid.
+- **70° on D/h 150:** +4% at θ_app, so the fine grid does not reduce the 70° excess. The equivalent angle offset is ≤ 1.5°, and the 70–75° bracket stands.
+- **90° on D/h 150:** the error halves (0.5°).
+- **Convex bridges at 90–120°:** the bulk jump is 5–11% above σκ, with no suction lobe.
+- **Pe × 4** leaves the 75° ψ dipole unchanged.
+- **Clip and MCL projection off:** inconclusive. The angle drifts without the projection.
 
 **2 December 2026, evening.** S13 re-analysed the fixed-pair pressure load from the saved fields (no new runs). The "wrong pressure load" is not a load error. A control volume around each disk closes on the recorded reaction within 1–4%, and the load at 40–75° is pressure. Through the diffuse meniscus the pressure has a suction lobe on the gas side. The disks feel the band-integrated jump, which matches σκ within 5% at 70–75°, while the bulk-to-bulk jump is 8–13% high. The lobe and the bulk offset come from a ψ dipole across the band: each meniscus sits in a steady circulation that crosses the interface. What sustains it is not identified. The pair force follows the bridge model at the measured apparent angle on D/h = 150. The coarse-grid excess at 40–60° (+8% at θ_app) is the lobe left uncompensated. The 40° "+12%" jump was a curvature-fit artefact. Near the transition the bias is ≤ 1° of contact angle, so the 70–75° bracket stands (finding 31). [S13](reports/S13_PRESSURE_LOAD_REANALYSIS_REPORT.md)
 
@@ -67,6 +174,9 @@ The user approved fixes for all three, committed as `c2d2b282` (finding 30). [S1
 | S11 | Four-disk stacks on s3q (interior-mass fix), all corrections on | **Done 2026-11-30.** Dry drop 0.9984 g, rebound 0.897. On D/h = 100, 20°–70° stand to t = 12 and 75° folds (first contact lost at t = 5.29), so the coarse transition lies between 70° and 75°. The 70° pair is +6.2%. Both D/h = 150 runs stopped on the pressure solver and were cancelled. | [S11 report](reports/S11_FOUR_DISK_CORRECTED_REPORT.md) |
 | S12 | Solver clean-up (s3s), CH wall term in the CSF potential (`psi_wall`), JCP regression R1/R2 and fixes (`c2d2b282`) | **Done 2026-12-02.** s3s is bit-identical to s3r at its defaults. `psi_wall` does not remove the 75° bias, so it is reverted and the bias stated as a limitation. R1 found three bugs, fixed in `c2d2b282`. R2: both JCP runs reproduced, no abort. | [S12 report](reports/S12_PRESSURE_LOAD_AND_JCP_REGRESSION_REPORT.md) |
 | S13 | Pressure-load re-analysis of the fixed pairs (saved fields only) | **Done 2026-12-02.** The control volume closes on the recorded reaction. The disks feel the band-integrated pressure, which matches σκ within 5% at 70–75°. The bulk +11% is offset by a suction lobe in the band. The force follows the model at θ_app on D/h = 150. The coarse 40–60° excess is the uncompensated lobe. The transition bias is ≤ 1° | [S13 report](reports/S13_PRESSURE_LOAD_REANALYSIS_REPORT.md) |
+| S13b | New fixed pairs on s3w (`runs/S13_open_points`): convex 90–120°, Pe × 4, clip/MCL off, 70° D/h 150, 75° D/h 200 | **Done 2026-12-04.** 75°: bulk excess converges 12.7 → 8.3 → 4.1%, force = model at θ_app on all grids. 70° D/h 150 +4% at θ_app (offset ≤ 1.5°). Rim-off inconclusive. | [S13 §6](reports/S13_PRESSURE_LOAD_REANALYSIS_REPORT.md#6-new-fixed-pairs-23-december) |
+| P0 | Paper Phase 0: subgrid lubrication across the contact gap (`bin/parties_p0a`; `p0b` adds `DRY_COLLISION`), tests T1–T4, wedge-theory fix, provenance module | **Tests analysed 2026-12-09**; model verified; `b60_on_dry` passed 12-10; freeze decision pending | [P0 report](reports/P0_SUBGRID_LUBRICATION_REPORT.md) |
+| P1 | Paper Phase 1: fixed pairs (plan §2), `runs/Phase1/`, `analysis/Phase1/` | **Started 2026-12-11.** 7 S13 pairs moved in (steady); one-panel force figure; minimum-gap batch done 12-12: gap ≥ 3 cells reproduces the model at 75°/105°, 0–2 cells off by 0.5–1.4σ; gap 0.05 D kept 12-13; batch 2 (16 runs, D/h 100/150/200) done 12-16: model reproduced within 0.15σ at 60–120° on D/h ≥ 150, 45° +0.4σ (grid-converged), 30° unsteady on D/h 150/200 (liquid loss) | [Plan §2.6](JFM_PAPER_STUDY_PLAN.md) |
 
 **Findings so far (details in the S1 report):**
 
@@ -372,6 +482,7 @@ Relative to `HEAD`:
 | `LAG_PARTICLE_RESOLVED`, `SUBSTEP`, `LAG_MARKER_FLAG`, `GRID_UNIFORM` | define (already) | |
 | `ACTM`, `LIN_TAN` | define (already) | Normal and tangential contact models; wall collisions active on the x and y walls |
 | `COHESION` | undef (already) | No cohesive force, as requested |
+| `DRY_COLLISION` | undef in p0a; **define in p0b** (9 Dec 2026) | No fluid or capillary force on a grain while it has a contact that began at St > 5 (Biegert et al. 2017). It is needed for the correct rebound in liquid (P0 report §6). Caveat: St is fixed at onset, so an enduring contact that began fast stays "dry". |
 | `STARTUP` | **define (done in S0)** | Hold-then-release, §3.3. Harmless for runs without a hold (`startup_time = 0` releases at t = 0) |
 | `LUBRICATION_NORMAL` | define (already) | 2D form since `dc49c334` (§5, C4) |
 | `VOF_DIFFUSE_RESTORE_MASS_EVERY_STAGE` | 0 (default) | Compile-time macro in `VOF_DIFFUSE.c`; 1 forces restoration on always. Since S0 the runtime input `[vof] mass_restore_until` controls it (C5) |
@@ -678,6 +789,8 @@ With the C1-B labelling cut at `C_S ≥ 0.05` (as proposed in §6.4), the channe
 ---
 
 ## 8. Decisions needed
+
+**2026-12-06 (user): commit and push the current work, then start Phase 0 of `JFM_PAPER_STUDY_PLAN.md`** in a clean tree: `runs/Phase0/<sub-step>/` and `analysis/Phase0/<sub-step>/`. Code, jobs and roadmap updated the same day. The plan's decisions D2–D7, D9 and D10 are not yet confirmed one by one. Phase 1 pairs have not been submitted.
 
 **2026-12-02 (user): re-analyse the pressure load from the saved data before going on** (S13, finding 31). Done: the bias does not threaten the transition. Runs proposed in S13 §6 (90–120° pairs, Pe × 4, MCL/clip off, fine 70° and D/h = 200 at 75°) wait for the user's go, as do the columns.
 
