@@ -583,6 +583,14 @@ void ParticleInput_h5_collision(Particle_list *p_list, hid_t file_id,
 	dataspace = H5Dget_space(dataset);
 	status    = H5Sget_simple_extent_dims(dataspace, dim_file, NULL);
 
+	// Elements per collision: 10 in files written before the contact age was stored
+	int dataSize = 10;
+	if (H5Aexists(dataset, "values_per_collision") > 0) {
+		hid_t attr = H5Aopen(dataset, "values_per_collision", H5P_DEFAULT);
+		status = H5Aread(attr, H5T_NATIVE_INT, &dataSize);
+		H5Aclose(attr);
+	}
+
 	// Allocate space to load particle data
 	data = Memory_allocate_2D_double_array((int)dim_file[1], (int)dim_file[0]);
 
@@ -598,10 +606,10 @@ void ParticleInput_h5_collision(Particle_list *p_list, hid_t file_id,
 
 		// Particle collisions
 		j = 2;
-		j = ParticleInput_copy_collision_data(&(p->particle_collision), j, (int)data[k][0], data[k]);
+		j = ParticleInput_copy_collision_data(&(p->particle_collision), j, (int)data[k][0], data[k], dataSize);
 
 		// Wall collisions
-		ParticleInput_copy_collision_data(&(p->wall_collision), j, (int)data[k][1], data[k]);
+		ParticleInput_copy_collision_data(&(p->wall_collision), j, (int)data[k][1], data[k], dataSize);
 
 		p = p -> next;
 	}
@@ -626,7 +634,7 @@ void ParticleInput_h5_collision(Particle_list *p_list, hid_t file_id,
  */
 /******************************************************************************/
 int ParticleInput_copy_collision_data(Collision **pc_start_ptr, int j,
-		int Nc, double *data) {
+		int Nc, double *data, int dataSize) {
 
 	int i;
 	Collision *pc, *pc_last;
@@ -656,6 +664,8 @@ int ParticleInput_copy_collision_data(Collision **pc_start_ptr, int j,
 		pc -> zeta_r_old = pc -> zeta_r;
 		pc -> other_ID = (int)data[j++];
 		pc -> type     = (int)data[j++];
+		// A contact of unknown age keeps its fluid force (see DRY_COLLISION)
+		pc -> age      = (dataSize > 10) ? data[j++] : 1.0e30;
 		pc -> state    = COLL_STATE_NEUTRAL;
 
 		// Allocate space for next collision

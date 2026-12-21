@@ -581,6 +581,10 @@ void Lagrangian_evaluate_fluid_forces(Cart3d_bag *data_bag, Debug_trace *dtrace)
 			DSET_ZERO(T_rigid, 3);
 			DSET_ZERO(p->F_coll, 3);
 			DSET_ZERO(p->T_coll, 3);
+			DSET_ZERO(p->F_fluid, 3);
+			DSET_ZERO(p->T_fluid, 3);
+			DSET_ZERO(p->F_ext, 3);
+			p->dry_fraction = 0.0;
 			#ifdef VOF_IBM
 				DSET_ZERO(p->F_CCF_cum, 3); // Reset CCF accumulator
 				DSET_ZERO(p->T_CCF_cum, 3);
@@ -657,12 +661,18 @@ void Lagrangian_evaluate_fluid_forces(Cart3d_bag *data_bag, Debug_trace *dtrace)
 
 
 		#ifdef DRY_COLLISION
-			// Reset collision forces if maximum Stokes number > 5
-			if (Collision_above_critical(p)) {
+			// No fluid force during the first instants of a fast contact (St > 5)
+			if (Collision_fluid_is_off(p, params)) {
+				FORI3 p->J_omit[i] += 2.0 * bet * dt * F[i];
+				p->dry_fraction += 2.0 * bet;
 				DSET_ZERO(F, 3);
 				DSET_ZERO(T, 3);
 			}
 		#endif
+
+		// Fluid force really applied over the entire timestep
+		FORI3 p->F_fluid[i] += 2.0 * bet * F[i];
+		FORI3 p->T_fluid[i] += 2.0 * bet * T[i];
 
 		//----------------------------------------------------------------------
 		// Gravitational force
@@ -757,6 +767,9 @@ void Lagrangian_evaluate_fluid_forces(Cart3d_bag *data_bag, Debug_trace *dtrace)
 			#endif
 
 		#endif
+
+			// Everything but the contact and lubrication forces
+			FORI3 p->F_ext[i] += 2.0 * bet * F[i];
 
 			p = p -> next;
 		}
@@ -908,8 +921,8 @@ void Lagrangian_evaluate_fluid_forces(Cart3d_bag *data_bag, Debug_trace *dtrace)
 		Int_Omega_old[2] = Int_Omega[2];
 
 		#ifdef DRY_COLLISION
-		// Reset collision forces if maximum Stokes number > 5
-			if (Collision_above_critical(p)) {
+		// No fluid force during the first instants of a fast contact (St > 5)
+			if (Collision_fluid_is_off(p, params)) {
 				DSET_ZERO(F, 3);
 				DSET_ZERO(T, 3);
 			}
@@ -1045,12 +1058,14 @@ void Lagrangian_integrate_particle_motion(Cart3d_bag *data_bag, Debug_trace *dtr
 		while (pc != NULL) {
 			FORI3 pc->zeta_t_old[i] = pc->zeta_t[i];
 			pc->zeta_r_old = pc->zeta_r;
+			pc->age += 2.0 * bet * dt;
 			pc = pc -> next;
 		}
 		pc = p -> wall_collision;
 		while (pc != NULL) {
 			FORI3 pc->zeta_t_old[i] = pc->zeta_t[i];
 			pc->zeta_r_old = pc->zeta_r;
+			pc->age += 2.0 * bet * dt;
 			pc = pc -> next;
 		}
 
@@ -1105,7 +1120,8 @@ void Lagrangian_integrate_particle_motion(Cart3d_bag *data_bag, Debug_trace *dtr
 		if (params->startup_flag) {
 			if(params->startup_init == STUP_INIT_TIME) {
 				DSET_ZERO(Omega, 3);
-				FORI3 U[i] = params->startup_velocity[i];
+				// startup_hold: zero velocity first (e.g. a bridge relaxes), then the prescribed one
+				FORI3 U[i] = (time < params->startup_hold) ? 0.0 : params->startup_velocity[i];
 			}
 			if(params->startup_init == STUP_INIT_GOND_ST_27) {
 				DSET_ZERO(Omega, 3);
@@ -1220,6 +1236,7 @@ void Lagrangian_integrate_particle_motion(Cart3d_bag *data_bag, Debug_trace *dtr
 					{
 						FORI3 pc->zeta_t_old[i] = pc->zeta_t[i];
 						pc->zeta_r_old = pc->zeta_r;
+						pc->age += 2.0 * bet * dt;
 						pc = pc -> next;
 					}
 					pc = p -> wall_collision;
@@ -1227,6 +1244,7 @@ void Lagrangian_integrate_particle_motion(Cart3d_bag *data_bag, Debug_trace *dtr
 					{
 						FORI3 pc->zeta_t_old[i] = pc->zeta_t[i];
 						pc->zeta_r_old = pc->zeta_r;
+						pc->age += 2.0 * bet * dt;
 						pc = pc -> next;
 					}
 
@@ -1413,7 +1431,8 @@ void Lagrangian_integrate_particle_motion(Cart3d_bag *data_bag, Debug_trace *dtr
 		if (params->startup_flag) {
 			if(params->startup_init == STUP_INIT_TIME) {
 				DSET_ZERO(Omega, 3);
-				FORI3 U[i] = params->startup_velocity[i];
+				// startup_hold: zero velocity first (e.g. a bridge relaxes), then the prescribed one
+				FORI3 U[i] = (time < params->startup_hold) ? 0.0 : params->startup_velocity[i];
 			}
 			if(params->startup_init == STUP_INIT_GOND_ST_27) {
 				DSET_ZERO(Omega, 3);

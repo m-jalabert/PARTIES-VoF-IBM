@@ -251,3 +251,112 @@ void lubrication(Collision_bag *bag, double h, Parameters *params,
 #endif
 #endif
 }
+
+/******************************************************************************/
+/*
+ * Subgrid lubrication across the contact gap (wet-aggregate Phase 0,
+ * [particle] lub_subgrid = 1, planar 2D only).
+ *
+ * Grains touch at the surface gap g_c = contact_gap, which the grid resolves,
+ * while real grains keep thinning their film down to the roughness
+ * delta_r = roughness * R_mean.  With s = gap - g_c the distance left to
+ * contact, the grains are treated as rough grains with film
+ *     h_f = max(s, 0) + delta_r,
+ * and the correction adds what the grid cannot give: the analytical 2D force
+ * at h_f minus the share alpha of the analytical force at the real gap
+ * g = max(s, 0) + g_c, which the resolved flow already carries
+ * (Costa et al. 2015, Biegert et al. 2017, shifted to the contact gap).
+ * The value at s = s_act is subtracted, so the force starts from zero.
+ *
+ *   normal     F = -3 sqrt(2) pi mu/Re R_eff^1.5 [phi(s) - phi(s_act)] slab g_n,
+ *              phi(s) = h_f^-1.5 - alpha g^-1.5
+ *   tangential F = -sqrt(2) pi mu/Re R_eff^0.5 [chi(s) - chi(s_act)] slab g_t,cp,
+ *              chi(s) = h_f^-0.5 - alpha g^-0.5
+ *
+ * Both act on approach and on separation (viscous adhesion).  Off in contact.
+ * mu is the local liquid/gas mixture viscosity at the contact point.
+ */
+/******************************************************************************/
+void lubrication_subgrid(Collision_bag *bag, double h, Parameters *params,
+		MAC_grid *grid, VolumeFraction *vof, double s) {
+
+#ifdef TWOD_CARTESIAN
+	int i;
+	double R_eff, R_mean;
+	double Flub[3];
+
+	Particle *p = bag -> p;
+	Particle *p2 = bag -> p2;
+
+	if (p2 == NULL) {
+		R_eff = p->R;
+		R_mean = p->R;
+	}
+	else {
+		R_eff = p->R * p2->R / (p->R + p2->R);
+		R_mean = 0.5 * (p->R + p2->R);
+	}
+
+	const double s_act = params->lub_subgrid_range;
+	if (s >= s_act)
+		return;
+	if (s < 0.0)
+		s = 0.0;
+
+	const double g_c = params->contact_gap;
+	const double d_r = params->roughness * R_mean;
+	const double alpha = params->lub_resolved_fraction;
+	const double h_f = s + d_r, g = s + g_c;
+	const double h_a = s_act + d_r, g_a = s_act + g_c;
+
+	double phi = (pow(h_f, -1.5) - alpha * pow(g, -1.5))
+	           - (pow(h_a, -1.5) - alpha * pow(g_a, -1.5));
+	if (phi < 0.0)
+		phi = 0.0;
+
+	lubrication_update_twod_multiphase(bag, h, params, grid, vof);
+	double mu_ratio = bag->lub_viscosity_ratio;
+	if (mu_ratio <= 0.0)
+		mu_ratio = 1.0;
+	double slab_thickness = params->twod_slab_thickness;
+	if (grid != NULL && grid->dummy_z_slab_thickness > 0.0)
+		slab_thickness = grid->dummy_z_slab_thickness;
+	if (slab_thickness <= 0.0)
+		slab_thickness = h;
+
+	// Normal squeeze correction
+	double *gn = bag -> gn;
+	double temp = -3.0 * sqrt(2.0) * PI * mu_ratio / params->Re
+	              * pow(R_eff, 1.5) * phi * slab_thickness;
+	FORI3 Flub[i] = temp * gn[i];
+	Flub[2] = 0.0;
+	FORI3 p->Fc[i] += Flub[i];
+	if (p2 != NULL)
+		FORI3 p2->Fc[i] -= Flub[i];
+
+	// Tangential Couette correction
+	if (params->lub_subgrid_tangential) {
+		double chi = (pow(h_f, -0.5) - alpha * pow(g, -0.5))
+		           - (pow(h_a, -0.5) - alpha * pow(g_a, -0.5));
+		if (chi < 0.0)
+			chi = 0.0;
+		double *n = bag -> n;
+		double *gt_cp = bag -> gt_cp;
+		temp = -sqrt(2.0) * PI * mu_ratio / params->Re
+		       * sqrt(R_eff) * chi * slab_thickness;
+		FORI3 Flub[i] = temp * gt_cp[i];
+		Flub[2] = 0.0;
+		double torque_base = n[0] * Flub[1] - n[1] * Flub[0];
+		p->Fc[0] += Flub[0];
+		p->Fc[1] += Flub[1];
+		p->Tc[2] += bag->R_cp * torque_base;
+		if (p2 != NULL) {
+			p2->Fc[0] -= Flub[0];
+			p2->Fc[1] -= Flub[1];
+			p2->Tc[2] += bag->R2_cp * torque_base;
+		}
+	}
+#else
+	(void)bag; (void)h; (void)params; (void)grid; (void)vof; (void)s;
+#endif
+}

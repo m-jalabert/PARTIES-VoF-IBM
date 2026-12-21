@@ -17,11 +17,12 @@
 #include "Cart3d.h"
 #include "Collision.h"
 #include "Display.h"
+#include "Memory.h"
 #include "Particle.h"
 
 #define GRAV_OVERLAP 0.001  // Fraction of radius to overlap due to gravity
 #define ST_CRIT 5.0         // St number below which spring stiffness is fixed
-#define ST_FLUID_CRIT 5.0   // St number below which fluid forces do not act
+#define ST_FLUID_CRIT 5.0   // St number at contact above which DRY_COLLISION removes the fluid force
 
 #ifdef ACTM
 	#include "collision_models/actm.c"
@@ -125,31 +126,115 @@ static void Collision_zero_small_tangent(Collision_bag *bag) {
 
 /******************************************************************************/
 /*
- * Checks all collisions associated with particle.
- *     - returns 0 if no collisions are above St = ST_FLUID_CRIT
- *     - returns 1 if at least one collision is above St = ST_FLUID_CRIT
+ * DRY_COLLISION: should particle 'p' feel no fluid force now?
+ *
+ * Returns 1 if one of its contacts opened with St > ST_FLUID_CRIT less than
+ * [particle] dry_contact_time collision times ago (T_c = Ndt_coll * dt, the
+ * time the spring needs to reverse a fast contact).  A contact that stays
+ * closed gets its fluid force back after that, capillary force included.
+ * dry_contact_time < 0: as long as the contact lasts (binary p0b).
+ *
+ * To be called at a fluid stage, where params->dt is the fluid time step.
  */
 /******************************************************************************/
-int Collision_above_critical(Particle *p) {
+int Collision_fluid_is_off(Particle *p, Parameters *params) {
 
-	Collision *pc;
-	int St_gt_crit = 0;
+	const double T_dry = params->dry_contact_time * params->Ndt_coll * params->dt;
+	Collision *lists[2] = {p->particle_collision, p->wall_collision};
 
-	pc = p -> particle_collision;
-	while (pc != NULL && St_gt_crit == 0) {
-		if (pc -> St > ST_FLUID_CRIT)
-			St_gt_crit = 1;
-		pc = pc -> next;
+	for (int l = 0; l < 2; l++)
+		for (Collision *pc = lists[l]; pc != NULL; pc = pc->next)
+			if (pc->St > ST_FLUID_CRIT && (T_dry < 0.0 || pc->age < T_dry))
+				return 1;
+
+	return 0;
+}
+
+
+
+
+/******************************************************************************/
+/*
+ * Contact log ([output] contact_log, planar 2D): one record for each contact
+ * and each near contact with a lubrication force, rebuilt at every collision
+ * evaluation.  ParticleOutput_contact_log() writes the last one, which holds
+ * the forces at the current positions and velocities.
+ *
+ * The forces are measured as differences of p->Fc and p->Tc around each model
+ * call, so the log cannot change a result and its sum is the force applied.
+ */
+/******************************************************************************/
+static Contact_record *contact_records = NULL;
+static int n_contact_records = 0, max_contact_records = 0;
+
+const Contact_record *Collision_contact_records(int *n) {
+	*n = n_contact_records;
+	return contact_records;
+}
+
+// Force and torque on 'p' after the k-th model
+typedef struct { double Fx[4], Fy[4], T[4]; } Contact_probe;
+
+static void Contact_probe_mark(Contact_probe *probe, int k, const Particle *p) {
+	probe->Fx[k] = p->Fc[0];
+	probe->Fy[k] = p->Fc[1];
+	probe->T[k]  = p->Tc[2];
+}
+
+// Marks: 0 before, 1 after the normal force, 2 after the tangential force, 3 after
+// the rolling couple.  pc == NULL: no contact, marks 0 and 1 around the lubrication.
+static void Contact_record_add(const Collision_bag *bag, const Collision *pc, int wall_ID,
+		double gap, const Contact_probe *m, const Parameters *params) {
+
+	if (n_contact_records == max_contact_records) {
+		max_contact_records = max(64, 2 * max_contact_records);
+		contact_records = (Contact_record *)realloc(contact_records,
+			max_contact_records * sizeof(Contact_record));
+		Memory_check_allocation(contact_records);
+	}
+	Contact_record *c = &contact_records[n_contact_records++];
+	memset(c, 0, sizeof(Contact_record));
+
+	const double *n = bag->n;
+	const double t[2] = {-n[1], n[0]};
+	const Particle *p = bag->p, *p2 = bag->p2;
+
+	c->kind = bag->stage == COLL_STAGE_WALL ? 2 : (bag->stage == COLL_STAGE_FIXED ? 1 : 0);
+	c->ID  = p->ID;
+	c->ID2 = p2 == NULL ? wall_ID : p2->ID;
+	c->gap = gap;
+	c->n[0] = n[0];
+	c->n[1] = n[1];
+	c->v_n = bag->g_dot_n;
+	c->v_t = bag->gt_cp[0] * t[0] + bag->gt_cp[1] * t[1];
+
+	if (pc == NULL) {
+		const double dFx = m->Fx[1] - m->Fx[0], dFy = m->Fy[1] - m->Fy[0];
+		c->F_sub_n = -(dFx * n[0] + dFy * n[1]);
+		c->F_sub_t =   dFx * t[0] + dFy * t[1];
+	}
+	else {
+		const double R_r = p2 == NULL ? bag->R_cp : bag->R_cp * bag->R2_cp / (bag->R_cp + bag->R2_cp);
+		c->in_contact = 1;
+		c->F_n = -((m->Fx[1] - m->Fx[0]) * n[0] + (m->Fy[1] - m->Fy[0]) * n[1]);
+		c->F_t =   (m->Fx[2] - m->Fx[1]) * t[0] + (m->Fy[2] - m->Fy[1]) * t[1];
+		c->F_r =   (m->T[3] - m->T[2]) / R_r;
+		c->sliding = pc->type == SLIDING;
+		c->rolling_limit = params->mu_r > 0.0 && bag->normal_force_norm > 0.0 &&
+			fabs(c->F_r) >= params->mu_r * bag->normal_force_norm * (1.0 - 1.0e-6);
+		c->St  = pc->St;
+		c->age = pc->age;
 	}
 
-	pc = p -> wall_collision;
-	while (pc != NULL && St_gt_crit == 0) {
-		if (pc -> St > ST_FLUID_CRIT)
-			St_gt_crit = 1;
-		pc = pc -> next;
+	// Two mobile particles: lowest ID first.  n and the rolling couple change sign.
+	if (c->kind == 0 && c->ID > c->ID2) {
+		const int ID = c->ID;
+		c->ID = c->ID2;
+		c->ID2 = ID;
+		c->n[0] = -c->n[0];
+		c->n[1] = -c->n[1];
+		c->F_r  = -c->F_r;
 	}
-
-	return St_gt_crit;
 }
 
 
@@ -176,6 +261,8 @@ Particle_list *Collision_evaluate(Cart3d_bag *data_bag, Debug_trace *dtrace) {
 
 	Particle_list *p_mobile_list = data_bag -> lag -> p_mobile_list;
 	Particle_list *p_fixed_list  = data_bag -> lag -> p_fixed_list;
+
+	n_contact_records = 0;
 
 	// Check state of linked lists
 	Display_assert_list_state(p_mobile_list, LIST_STATE_BOTH, params,
@@ -323,13 +410,20 @@ void Collision_particle(Particle *p, Particle *p_start, int stage,
 	// Flag for specifying if collision was just created
 	int new_collision;
 
+	// Force on 'p' around each model, for the contact log
+	Contact_probe probe;
+
 	double temp;
 
 	// Distance at which collision takes place
 	double collision_offset = 0.0;
+	if (params->lub_subgrid)
+		collision_offset = params->contact_gap;  // only sets the subgrid interaction range below
 
 #if defined LUBRICATION_NORMAL || defined LUBRICATION_TANGENTIAL
 	interaction_range = max(interaction_range, params->lub_range * h);
+	if (params->lub_subgrid)
+		interaction_range = max(interaction_range, collision_offset + params->lub_subgrid_range);
 #endif
 #ifdef ELECTROSTATIC_REPULSION
 	interaction_range = max(interaction_range, params->erm_range * h);
@@ -423,11 +517,15 @@ void Collision_particle(Particle *p, Particle *p_start, int stage,
 				//--------------------------------------------------------------
 				// Normal collision force
 				//--------------------------------------------------------------
+				Contact_probe_mark(&probe, 0, p);
 #ifdef ACTM
 				actm(pc, bag, params);
 #else
 				dem(pc, bag, params);
 #endif
+				Contact_probe_mark(&probe, 1, p);
+				Contact_probe_mark(&probe, 2, p);
+				Contact_probe_mark(&probe, 3, p);
 
 				//--------------------------------------------------------------
 				// Tangential collision force
@@ -439,8 +537,12 @@ void Collision_particle(Particle *p, Particle *p_start, int stage,
 				} // if tangential velocity large enough
 #elif defined LIN_TAN
 				lin_tan(pc, pc2, bag, params);
+				Contact_probe_mark(&probe, 2, p);
 				lin_tan_rolling(pc, pc2, bag, params);
+				Contact_probe_mark(&probe, 3, p);
 #endif
+				if (params->contact_log > 0)
+					Contact_record_add(bag, pc, 0, surface_distance + collision_offset, &probe, params);
 				Collision_project_twod_particle(p);
 				Collision_project_twod_particle(p2);
 
@@ -488,10 +590,27 @@ void Collision_particle(Particle *p, Particle *p_start, int stage,
 					//----------------------------------------------------------
 					// Lubrication force
 					//----------------------------------------------------------
-					if (surface_distance <= params->lub_range * h) {
+					if (params->lub_subgrid) {
+						// Subgrid model replaces the lub_range branch
+						const double s_left = surface_distance - collision_offset;
+						if (s_left < params->lub_subgrid_range) {
+							Contact_probe_mark(&probe, 0, p);
+							lubrication_subgrid(bag, h, params, grid, vof, s_left);
+							Collision_project_twod_particle(p);
+							Collision_project_twod_particle(p2);
+							Contact_probe_mark(&probe, 1, p);
+							if (params->contact_log > 0)
+								Contact_record_add(bag, NULL, 0, surface_distance, &probe, params);
+						}
+					}
+					else if (surface_distance <= params->lub_range * h) {
+						Contact_probe_mark(&probe, 0, p);
 						lubrication(bag, h, params, grid, vof);
 						Collision_project_twod_particle(p);
 						Collision_project_twod_particle(p2);
+						Contact_probe_mark(&probe, 1, p);
+						if (params->contact_log > 0)
+							Contact_record_add(bag, NULL, 0, surface_distance, &probe, params);
 					}
 	#endif
 	#ifdef COHESION
@@ -566,11 +685,16 @@ void Collision_wall(Particle *p, Cart3d_bag *data_bag) {
 	// Flag for specifying if collision was just created
 	int new_collision;
 
+	// Force on 'p' around each model, for the contact log
+	Contact_probe probe;
+
 	// Distance at which collision takes place
 	double collision_offset = Collision_contact_offset(params, p->R);
 
 #if defined LUBRICATION_NORMAL || defined LUBRICATION_TANGENTIAL
 	interaction_range = max(interaction_range, params->lub_range * h);
+	if (params->lub_subgrid)
+		interaction_range = max(interaction_range, collision_offset + params->lub_subgrid_range);
 #endif
 #ifdef ELECTROSTATIC_REPULSION
 	interaction_range = max(interaction_range, params->erm_range * h);
@@ -642,11 +766,15 @@ int count =0;
 				// Normal collision force
 				//----------------------------------------------------------
 				// '-side' is wall normal direction
+				Contact_probe_mark(&probe, 0, p);
 #ifdef ACTM
 				actm(pc, bag, params);
 #else
 				dem(pc, bag, params);
 #endif
+				Contact_probe_mark(&probe, 1, p);
+				Contact_probe_mark(&probe, 2, p);
+				Contact_probe_mark(&probe, 3, p);
 
 				//----------------------------------------------------------
 				// Tangential collision force
@@ -658,8 +786,12 @@ int count =0;
 				} // if tangential velocity large enough
 #elif defined LIN_TAN
 				lin_tan(pc, NULL, bag, params);
+				Contact_probe_mark(&probe, 2, p);
 				lin_tan_rolling(pc, NULL, bag, params);
+				Contact_probe_mark(&probe, 3, p);
 #endif
+				if (params->contact_log > 0)
+					Contact_record_add(bag, pc, wall_ID, surface_distance + collision_offset, &probe, params);
 				Collision_project_twod_particle(p);
 
 			} // if particles in contact
@@ -680,9 +812,25 @@ int count =0;
 					//----------------------------------------------------------
 					// Lubrication force
 					//----------------------------------------------------------
-					if (surface_distance <= params->lub_range * h) {
+					if (params->lub_subgrid) {
+						// Subgrid model replaces the lub_range branch
+						const double s_left = surface_distance - collision_offset;
+						if (s_left < params->lub_subgrid_range) {
+							Contact_probe_mark(&probe, 0, p);
+							lubrication_subgrid(bag, h, params, grid, vof, s_left);
+							Collision_project_twod_particle(p);
+							Contact_probe_mark(&probe, 1, p);
+							if (params->contact_log > 0)
+								Contact_record_add(bag, NULL, wall_ID, surface_distance, &probe, params);
+						}
+					}
+					else if (surface_distance <= params->lub_range * h) {
+						Contact_probe_mark(&probe, 0, p);
 						lubrication(bag, h, params, grid, vof);
 						Collision_project_twod_particle(p);
+						Contact_probe_mark(&probe, 1, p);
+						if (params->contact_log > 0)
+							Contact_record_add(bag, NULL, wall_ID, surface_distance, &probe, params);
 					}
 	#endif
 	#ifdef ELECTROSTATIC_REPULSION

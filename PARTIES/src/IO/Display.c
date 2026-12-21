@@ -377,10 +377,20 @@ int Display_parameters(Parameters *params) {
 	printf("Electrostatic Repulsion: ....... no\n");
 	#endif
 	#ifdef DRY_COLLISION
-	printf("Fluid forces during contact: ... no\n");
+	if (params->dry_contact_time < 0.0)
+		printf("Fluid forces during contact: ... no, if St > 5 at its start\n");
+	else
+		printf("Fluid forces during contact: ... not for the first %g collision times, if St > 5 at its start\n",
+		       params->dry_contact_time);
 	#else
 	printf("Fluid forces during contact: ... yes\n");
 	#endif
+#ifndef TWOD_CARTESIAN
+	if (params->contact_log > 0) {
+		fprintf(stderr, "[output] contact_log is only implemented for TWOD_CARTESIAN\n");
+		return -1;
+	}
+#endif
 	if (!isfinite(params->contact_gap) || params->contact_gap < 0.0) {
 		fprintf(stderr, "[particle] contact_gap must be a finite, nonnegative length\n");
 		return -1;
@@ -393,6 +403,23 @@ int Display_parameters(Parameters *params) {
 #else
 		printf("Start collision contact: ....... at particle radius\n");
 #endif
+	if (params->lub_subgrid) {
+#if !defined(TWOD_CARTESIAN)
+		fprintf(stderr, "[particle] lub_subgrid = 1 is only implemented for TWOD_CARTESIAN\n");
+		return -1;
+#endif
+		if (params->contact_gap <= 0.0 || params->lub_subgrid_range <= 0.0 ||
+		    params->roughness <= 0.0 || !isfinite(params->lub_subgrid_range) ||
+		    !(params->lub_resolved_fraction >= 0.0 && params->lub_resolved_fraction <= 1.0)) {
+			fprintf(stderr, "[particle] lub_subgrid = 1 needs contact_gap > 0, roughness > 0, "
+			                "lub_subgrid_range > 0 and 0 <= lub_resolved_fraction <= 1\n");
+			return -1;
+		}
+		printf("Subgrid lubrication: ........... across contact_gap, s_act %g, alpha %g, "
+		       "off in contact, tangential %s\n", params->lub_subgrid_range,
+		       params->lub_resolved_fraction,
+		       params->lub_subgrid_tangential ? "yes" : "no");
+	}
 	#ifdef LAG_MARKER_FLAG
 	printf("Turn off competing Lag markers: ........ yes\n");
 	#else

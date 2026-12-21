@@ -45,7 +45,11 @@ static double Particle_ibm_exchange_range(MAC_grid *grid, Parameters *params)
 #endif
 
 	// A rank owning the midpoint of a finite-gap contact needs both disks.
-	return max(range, 0.5 * params->contact_gap);
+	range = max(range, 0.5 * params->contact_gap);
+	// Subgrid lubrication reaches surface gaps up to contact_gap + s_act.
+	if (params->lub_subgrid)
+		range = max(range, 0.5 * (params->contact_gap + params->lub_subgrid_range));
+	return range;
 }
 
 
@@ -401,7 +405,7 @@ void Particle_initialize_velocities(Cart3d_bag *data_bag, Debug_trace *dtrace) {
 		#ifdef STARTUP
 			// Check if startup is active and mode is time-based (standard release)
 			if (params->startup_flag && params->startup_init == STUP_INIT_TIME) {
-				FORI3 p->U[i]     = params->startup_velocity[i];
+				FORI3 p->U[i]     = (params->time < params->startup_hold) ? 0.0 : params->startup_velocity[i];
 				FORI3 p->Omega[i] = 0.0; // Assume zero rotation for impact
 			}
 		#endif
@@ -606,6 +610,11 @@ void Particle_initialize_nonessential_data(Particle *p) {
 	DSET_ZERO(p->T_rigid, 3);
 	DSET_ZERO(p->F_coll, 3);
 	DSET_ZERO(p->T_coll, 3);
+	DSET_ZERO(p->F_fluid, 3);
+	DSET_ZERO(p->T_fluid, 3);
+	DSET_ZERO(p->F_ext, 3);
+	DSET_ZERO(p->J_omit, 3);
+	p->dry_fraction = 0.0;
 
 		#ifdef VOF_IBM
 			DSET_ZERO(p->F_CCF, 3);

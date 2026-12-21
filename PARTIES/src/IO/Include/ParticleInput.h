@@ -13,6 +13,6 @@ int ParticleInput_h5_data_element(double ***data, int dataSize, hid_t file_id,
 void ParticleInput_h5_collision(Particle_list *p_list, hid_t file_id,
 		char *groupname, Parameters *params, Debug_trace *dtrace);
 int ParticleInput_copy_collision_data(Collision **pc_start_ptr, int j,
-		int Nc, double *data);
+		int Nc, double *data, int dataSize);
 
 #endif

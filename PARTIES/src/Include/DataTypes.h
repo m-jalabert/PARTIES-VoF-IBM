@@ -587,6 +587,7 @@ struct parameters {
 
 	unsigned int startup_flag;
 	double startup_time;    // starting time to release the particle (in STARTUP flag)
+	double startup_hold;    // STARTUP time-based mode: velocity is zero until this time, then startup_velocity
 	unsigned int startup_init;
 	double *startup_velocity;
 
@@ -601,6 +602,11 @@ struct parameters {
 	int ibm_face_reaction;  // Planar particle reaction from applied Eulerian face forces
 	int ibm_weight_interior; // Planar fictitious-fluid momentum with local mixture density
 	double lub_range;  // Range of lubrication force divided by grid cell size
+	int    lub_subgrid;            // 1: subgrid lubrication across the contact gap (Phase 0, needs contact_gap > 0); 0: off
+	double lub_subgrid_range;      // s_act: distance left to contact (surface gap - contact_gap) below which it acts
+	double lub_resolved_fraction;  // alpha: share of the analytical force at the real gap that the grid resolves
+	double dry_contact_time;       // DRY_COLLISION: a contact with St > 5 removes the fluid force for this many collision times; < 0: while it lasts
+	int    lub_subgrid_tangential; // 1: also the 2D Couette tangential correction (when lub_subgrid = 1)
 	double erm_range;  // Range of electrostatic force divided by grid cell size
 	double F_erm;      // Electrostatic repulsion coefficient
 	double coh_range;  // Range of cohesive force divided by grid cell size
@@ -648,6 +654,8 @@ struct parameters {
 	int output_vof_light;  // 1: Data_N.h5 keeps C_L, C_S, C_G, psi_LG of the VOF group only
 	int resume_every;      // write Resume_N.h5 every k outputs (and always at a stop)
 	int grain_log;         // append every mobile grain to grains.dat every N steps (0: off)
+	int contact_log;       // append every contact and near contact to contacts.dat every N steps (0: off)
+	double fine_log_start, fine_log_end;  // both logs are written every step in this time window
 
 	// switches for statistics2D
 
@@ -1447,6 +1455,12 @@ struct particle {
 	// Force and torque from collisions
 	double F_coll[3], T_coll[3];
 
+	// What the fluid force of the last step really did to the particle (grains.dat)
+	double F_fluid[3], T_fluid[3]; // applied IBM + rigid-body + capillary force, after DRY_COLLISION
+	double F_ext[3];               // F_fluid + weight and buoyancy: M dU/dt = F_ext + F_coll
+	double dry_fraction;           // share of the step in which DRY_COLLISION removed the fluid force
+	double J_omit[3];              // impulse removed by DRY_COLLISION since the start of this job
+
 	#ifdef VOF_IBM
 		/*–– Continuum Capillary Force method (CCF) variables ––*/
 		double F_CCF[3];
@@ -1590,6 +1604,9 @@ struct collision {
 	// displacement R_r * (theta_p - theta_p2).  Stays zero while mu_r = 0.
 	// Checkpointed in the zeta_t[2] slot, which is identically zero in 2D.
 	double zeta_r, zeta_r_old;
+
+	// Time since the contact opened.  Advanced with the springs, substep by substep.
+	double age;
 
 	// Tangential collision parameters
 	int type;

@@ -327,7 +327,7 @@
 #define  SUBSTEP                // Resolve particle collisions with sub-timesteps
 #define STARTUP               // Prescribe velocity for particle (wet-aggregate hold stage: startup_time)
 #undef  FORCES_DAT             // Print out 'forces.dat' - F acting on particle // error here
-#undef  DRY_COLLISION          // Turn off fluid forces for large St collisions
+#define DRY_COLLISION          // Turn off fluid forces for large St collisions ([particle] dry_contact_time)
 #undef ROUGH_COLLISION        // Start collision at surface roughness
 #define  LAG_MARKER_FLAG        // Turn off all competing Lag markers
 #undef  LAG_MARKER_PRIORITY    // Turn off only half of competing Lag markers

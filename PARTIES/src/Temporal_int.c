@@ -298,8 +298,10 @@ int Temporal_int_rk3(Cart3d_bag *data_bag, Debug_trace *dtrace) {
 			#endif
 
 			ParticleOutput_dat(data_bag->lag->p_mobile_list, grid, params, DTRACE("ParticleOutput_dat"));
-			if (params->grain_log > 0 && ntime % params->grain_log == 0)
+			if (ParticleOutput_log_is_due(params, params->grain_log))
 				ParticleOutput_grain_log(data_bag);
+			if (ParticleOutput_log_is_due(params, params->contact_log))
+				ParticleOutput_contact_log(data_bag);
 
 		#endif
 

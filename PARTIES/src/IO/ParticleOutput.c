@@ -136,17 +136,55 @@ void ParticleOutput_dat(Particle_list *p_list, MAC_grid *grid, Parameters *param
  *
  *   time ntime ID x y u v omega_z Fcoll_x Fcoll_y Tcoll_z Fccf_x Fccf_y
  *   Fibm_x Fibm_y R n_contacts max_overlap
+ *
+ * Fibm and Fccf are computed forces; DRY_COLLISION can remove them.  What the
+ * grain really felt:
+ *   Ffluid_x Ffluid_y Tfluid_z   fluid force applied over the previous step
+ *   Fext_x Fext_y                Ffluid + weight and buoyancy: M dU/dt = Fext + Fcoll
+ *   dry_fraction                 share of that step without fluid force
+ *   Jomit_x Jomit_y              impulse removed since the start of this job
+ *   Fc_x Fc_y Tc_z               contact + lubrication force now (sum of contacts.dat)
  */
 /******************************************************************************/
-#define GRAIN_LOG_NREC 14
+#if defined LAG_PARTICLE_RESOLVED
+
+#define GRAIN_LOG_NREC 25
+
+// Is a log written every 'every' steps due now?  (every step in the fine window)
+int ParticleOutput_log_is_due(const Parameters *params, int every) {
+	if (every <= 0)
+		return 0;
+	return params->ntime % every == 0 ||
+	       (params->time >= params->fine_log_start && params->time < params->fine_log_end);
+}
+
+// Gather 'n_send' doubles of every rank on rank 0 (NULL elsewhere)
+static double *ParticleOutput_gather(double *local, int n_send, int *n_total, Parameters *params) {
+	int nproc = params->size;
+	int *counts = (int *)malloc(nproc * sizeof(int));
+	int *displs = (int *)malloc(nproc * sizeof(int));
+	double *all = NULL;
+	MPI_Gather(&n_send, 1, MPI_INT, counts, 1, MPI_INT, 0, PCW);
+	*n_total = 0;
+	if (params->rank == 0) {
+		for (int r = 0; r < nproc; r++) {
+			displs[r] = *n_total;
+			*n_total += counts[r];
+		}
+		all = (double *)malloc((*n_total > 0 ? *n_total : 1) * sizeof(double));
+		Memory_check_allocation(all);
+	}
+	MPI_Gatherv(local, n_send, MPI_DOUBLE, all, counts, displs, MPI_DOUBLE, 0, PCW);
+	free(counts);
+	free(displs);
+	return all;
+}
 
 void ParticleOutput_grain_log(Cart3d_bag *data_bag) {
 
 	Parameters *params = data_bag->params;
 	MAC_grid   *grid   = data_bag->grid;
 	Particle_list *p_list = data_bag->lag->p_mobile_list;
-	int nproc = params->size;
-
 	int n_local = 0;
 	for (Particle *p = p_list->start; p != NULL; p = p->next)
 		if (Particle_center_is_owned_by_rank(p, grid, params, params->rank))
@@ -170,30 +208,28 @@ void ParticleOutput_grain_log(Cart3d_bag *data_bag) {
 #endif
 		r[11] = p->F_IBM[0]; r[12] = p->F_IBM[1];
 		r[13] = p->R;
+		r[14] = p->F_fluid[0]; r[15] = p->F_fluid[1]; r[16] = p->T_fluid[2];
+		r[17] = p->F_ext[0];   r[18] = p->F_ext[1];
+		r[19] = p->dry_fraction;
+		r[20] = p->J_omit[0];  r[21] = p->J_omit[1];
+		r[22] = p->Fc[0];      r[23] = p->Fc[1];      r[24] = p->Tc[2];
 	}
 
-	int *counts = (int *)malloc(nproc * sizeof(int));
-	int *displs = (int *)malloc(nproc * sizeof(int));
-	int n_send = GRAIN_LOG_NREC * n_local;
-	MPI_Gather(&n_send, 1, MPI_INT, counts, 1, MPI_INT, 0, PCW);
 	int n_total = 0;
-	if (params->rank == 0)
-		for (int r = 0; r < nproc; r++) {
-			displs[r] = n_total;
-			n_total += counts[r];
-		}
-	double *all = (double *)malloc((n_total > 0 ? n_total : 1) * sizeof(double));
-	Memory_check_allocation(all);
-	MPI_Gatherv(local, n_send, MPI_DOUBLE, all, counts, displs, MPI_DOUBLE, 0, PCW);
+	double *all = ParticleOutput_gather(local, GRAIN_LOG_NREC * n_local, &n_total, params);
 
 	if (params->rank == 0) {
 		const int ng = n_total / GRAIN_LOG_NREC;
-		const int first = (params->ntime <= params->grain_log);
-		FILE *f = fopen("grains.dat", (first && !params->resume) ? "w" : "a");
+		static int started = 0;
+		const int first = !started && !params->resume;
+		FILE *f = fopen("grains.dat", first ? "w" : "a");
+		started = 1;
 		if (f != NULL) {
-			if (first && !params->resume)
+			if (first)
 				fprintf(f, "# time ntime ID x y u v omega_z Fcoll_x Fcoll_y Tcoll_z "
-				           "Fccf_x Fccf_y Fibm_x Fibm_y R n_contacts max_overlap\n");
+				           "Fccf_x Fccf_y Fibm_x Fibm_y R n_contacts max_overlap "
+				           "Ffluid_x Ffluid_y Tfluid_z Fext_x Fext_y dry_fraction Jomit_x Jomit_y "
+				           "Fc_x Fc_y Tc_z\n");
 			for (int a = 0; a < ng; a++) {
 				const double *ra = all + GRAIN_LOG_NREC * a;
 				int nc = 0;
@@ -213,21 +249,82 @@ void ParticleOutput_grain_log(Cart3d_bag *data_bag) {
 					double overlap = offset - wall_gap[w];
 					if (overlap > 0.0) { nc++; if (overlap > ov) ov = overlap; }
 				}
-				fprintf(f, "%.8e %d %d %.12e %.12e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.6e %d %.6e\n",
+				fprintf(f, "%.8e %d %d %.12e %.12e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.6e %d %.6e",
 				        params->time, params->ntime, (int)ra[0], ra[1], ra[2], ra[3], ra[4], ra[5],
 				        ra[6], ra[7], ra[8], ra[9], ra[10], ra[11], ra[12], ra[13], nc, ov);
+				for (int c = 14; c < GRAIN_LOG_NREC; c++)
+					fprintf(f, " %.10e", ra[c]);
+				fprintf(f, "\n");
 			}
 			fclose(f);
 		}
 	}
 
 	free(local);
-	free(counts);
-	free(displs);
 	free(all);
 }
 
 #undef GRAIN_LOG_NREC
+
+
+/******************************************************************************/
+/*
+ * Append every contact and near contact to contacts.dat, at the same times as
+ * grains.dat but every [output] contact_log steps.  Forces are those of the
+ * last collision evaluation, at the current positions and velocities (nothing
+ * is written before the first one of a job).  Columns: Contact_record in
+ * Collision.h.
+ */
+/******************************************************************************/
+#define CONTACT_LOG_NREC 19
+
+void ParticleOutput_contact_log(Cart3d_bag *data_bag) {
+
+	Parameters *params = data_bag->params;
+	int n_local, n_total = 0;
+	const Contact_record *rec = Collision_contact_records(&n_local);
+
+	double *local = (double *)malloc((n_local > 0 ? n_local : 1) * CONTACT_LOG_NREC * sizeof(double));
+	Memory_check_allocation(local);
+	for (int k = 0; k < n_local; k++) {
+		const Contact_record *c = &rec[k];
+		const double r[CONTACT_LOG_NREC] = {
+			c->kind, c->ID, c->ID2, c->in_contact, c->sliding, c->rolling_limit,
+			c->gap, c->n[0], c->n[1], c->v_n, c->v_t, c->F_n, c->F_t, c->F_r,
+			c->St, c->age, c->F_sub_n, c->F_sub_t, params->rank};
+		memcpy(local + CONTACT_LOG_NREC * k, r, sizeof(r));
+	}
+	double *all = ParticleOutput_gather(local, CONTACT_LOG_NREC * n_local, &n_total, params);
+
+	if (params->rank == 0) {
+		static int started = 0;
+		const int first = !started && !params->resume;
+		FILE *f = fopen("contacts.dat", first ? "w" : "a");
+		started = 1;
+		if (f != NULL) {
+			if (first)
+				fprintf(f, "# time ntime kind ID ID2 in_contact sliding rolling_limit gap n_x n_y "
+				           "v_n v_t F_n F_t F_r St age Fsub_n Fsub_t rank\n");
+			for (int k = 0; k < n_total / CONTACT_LOG_NREC; k++) {
+				const double *r = all + CONTACT_LOG_NREC * k;
+				fprintf(f, "%.8e %d", params->time, params->ntime);
+				for (int c = 0; c < 6; c++)
+					fprintf(f, " %d", (int)r[c]);
+				for (int c = 6; c < CONTACT_LOG_NREC - 1; c++)
+					fprintf(f, " %.10e", r[c]);
+				fprintf(f, " %d\n", (int)r[CONTACT_LOG_NREC - 1]);
+			}
+			fclose(f);
+		}
+	}
+
+	free(local);
+	free(all);
+}
+
+#undef CONTACT_LOG_NREC
+
+#endif 
 
 
 /******************************************************************************/
@@ -801,7 +898,7 @@ void ParticleOutput_h5_collision(Particle_list *p_list, int Np_local, int Nc_max
 	int j, k, stage;
 
 	double **data;   // Buffer for particle data to store
-	int dataSize = 10; // Number of elements per collision to store
+	int dataSize = 11; // Number of elements per collision to store (also written as an attribute)
 	int ndim     = 2;  // Dimension of array to write
 
 	hsize_t dim[ndim], count[ndim], offset[ndim];
@@ -827,6 +924,15 @@ void ParticleOutput_h5_collision(Particle_list *p_list, int Np_local, int Nc_max
 	dataset = H5Dcreate(file_id, fieldname, H5T_NATIVE_DOUBLE, dataspace,
 						H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT);  // Invalid read
 	assert(dataset >= 0);
+
+	// Files without this attribute hold 10 elements per collision (no contact age)
+	hid_t attr_space = H5Screate(H5S_SCALAR);
+	hid_t attr = H5Acreate2(dataset, "values_per_collision", H5T_NATIVE_INT, attr_space,
+	                        H5P_DEFAULT, H5P_DEFAULT);
+	assert(attr >= 0);
+	assert(H5Awrite(attr, H5T_NATIVE_INT, &dataSize) >= 0);
+	H5Aclose(attr);
+	H5Sclose(attr_space);
 
 	// Create property list for collective dataset write
 	plist_id = H5Pcreate(H5P_DATASET_XFER);
@@ -899,6 +1005,7 @@ void ParticleOutput_h5_collision(Particle_list *p_list, int Np_local, int Nc_max
 #endif
 			data[k][j++] = (double)(pc -> other_ID);
 			data[k][j++] = (double)(pc -> type);
+			data[k][j++] = pc -> age;
 
 			// Increment number of particle/wall collisions
 			if (stage == 0)

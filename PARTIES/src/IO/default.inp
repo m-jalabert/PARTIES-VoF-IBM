@@ -72,6 +72,7 @@ CFG(flow, t_release, -2.0, atof)
 CFG(flow, per_fr, 1.5, atof)
 
 CFG(flow, startup_time, 0.0, atof)		// starting time to release the particle (in STARTUP flag)
+CFG(flow, startup_hold, 0.0, atof)		// time-based STARTUP: particles held at zero velocity until this time, then startup_velocity until startup_time
 CFGArray(flow, startup_velocity, "{0.0, 0.0, 0.0}", GVG_DOUBLE)  // Prescribed velocity which acts on the particle during startup time
 CFG(flow, startup_init, 0.0, atof)		// 0 - User defined velocity and startup_time; 1,2 - Gondret testcase St=27 and St = 152
 
@@ -239,6 +240,11 @@ CFG(particle, ibm_face_reaction, 0, atoi)
 CFG(particle, ibm_weight_interior, 0, atoi)
 CFG(particle, roughness, 3e-3, atof)  // Fraction of radius to limit lubrication
 CFG(particle, lub_range, 2.0, atof)  // Range of lubrication force divided by grid cell size
+CFG(particle, lub_subgrid, 0, atoi)  // Phase 0: 1 = subgrid lubrication across contact_gap (replaces the lub_range branch); 0 = off, bitwise as before
+CFG(particle, lub_subgrid_range, 0.1, atof)  // s_act (length): acts while surface gap - contact_gap < s_act; zero at s_act
+CFG(particle, dry_contact_time, 1.0, atof)  // DRY_COLLISION only: a contact with St > 5 removes the fluid force for this many collision times (Ndt_coll*dt); < 0: as long as it lasts
+CFG(particle, lub_resolved_fraction, 1.0, atof)  // alpha: analytical force at the real gap counted as resolved (set from test T1)
+CFG(particle, lub_subgrid_tangential, 0, atoi)  // 1: 2D Couette tangential correction too (only with lub_subgrid = 1)
 CFG(particle, erm_range, 4.0, atof)  // Range of electrostatic force divided by grid cell size
 CFG(particle, F_erm, 3.1415926536, atof)  // Electrostatic repulsion coefficient
 CFG(particle, B1, 1.5, atof)  // Squirmer model velocity constant 1
@@ -312,6 +318,9 @@ CFG(output, output_vfc, NO, atoi)     // particle indicator function
 CFG(output, output_vof_light, 0, atoi) // 1: VOF group of Data_N.h5 keeps C_L, C_S, C_G, psi_LG only
 CFG(output, resume_every, 1, atoi)     // write Resume_N.h5 every k outputs (always at a stop)
 CFG(output, grain_log, 0, atoi)        // append every mobile grain to grains.dat every N steps (0: off)
+CFG(output, contact_log, 0, atoi)      // append every contact and near contact to contacts.dat every N steps (0: off; planar 2D)
+CFG(output, fine_log_start, 0.0, atof) // from this time ...
+CFG(output, fine_log_end, 0.0, atof)   // ... until this one, the logs switched on above are written every step
 
 // SLICE_OUTPUT
 CFG(output, slice_axis, 2, atoi)      // Specification of the axis to be sliced: 0=X, 1=Y, 2=Z
