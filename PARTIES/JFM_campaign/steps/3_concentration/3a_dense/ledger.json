@@ -1,0 +1,610 @@
+{
+ "3a.decision": {
+  "value": "C12 + C16",
+  "uncertainty": null,
+  "unit": "",
+  "definition": "declared 3b rule: C16 only if C04 and C06 are linear in O2 and O3, else C12 + C16",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "3a.gate.G3_max_rel": {
+  "value": 0.0,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "G3: max relative difference of R0 re-scored by the 3a scripts against the 2b scores (limit 1e-6)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "3a.su_used": {
+  "value": 1689.0,
+  "uncertainty": null,
+  "unit": "SU",
+  "definition": "SU charged to the 3a runs (C04, C06); analysis on the login node, 0 SU",
+  "source": "steps/3_concentration/3a_dense/runs.csv",
+  "substep": "3a"
+ },
+ "C.hindered.R0_over_isolated": {
+  "value": 0.9182918451259875,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "terminal speed of R0 (L = 8 d) / w_inf from the confinement law",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C.hindered.a": {
+  "value": 2.1820191875791473,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "prefactor a of the confinement law",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C.hindered.exponent": {
+  "value": 1.579679968079738,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "exponent p of w = w_inf [1 - a (d/L)^p], exact through C04, C06, R0 (three parameters, three points)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C.hindered.pred_ratio_R0.C12": {
+  "value": 1.0420844644324367,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "confinement-law prediction of the C12 terminal speed / R0 (to be tested in 3b)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C.hindered.pred_ratio_R0.C16": {
+  "value": 1.0592101453975902,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "confinement-law prediction of the C16 terminal speed / R0 (to be tested in 3b)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C.hindered.w_inf": {
+  "value": 2.143806356587006,
+  "uncertainty": null,
+  "unit": "U",
+  "definition": "w_inf of the confinement law (isolated-grain speed)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C.hindered.w_inf_over_SN": {
+  "value": 1.003803866643404,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "w_inf / Schiller-Naumann terminal speed (case.json w_s/U_ref); independent check of the fit",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C.return_flow.C04": {
+  "value": 0.05162134190774388,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "cell-mean return velocity / grain speed, (pi/4)(d/L)^2 / (1 - (pi/4)(d/L)^2), C04",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C.return_flow.C06": {
+  "value": 0.022303195902703472,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "cell-mean return velocity / grain speed, (pi/4)(d/L)^2 / (1 - (pi/4)(d/L)^2), C06",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C.return_flow.R0": {
+  "value": 0.01242431559448163,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "cell-mean return velocity / grain speed, (pi/4)(d/L)^2 / (1 - (pi/4)(d/L)^2), R0",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C.w_terminal.C04": {
+  "value": 1.6202276069102663,
+  "uncertainty": null,
+  "unit": "U",
+  "definition": "mean grain speed at depths 10-16 d, C04",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C.w_terminal.C06": {
+  "value": 1.8678666633312468,
+  "uncertainty": null,
+  "unit": "U",
+  "definition": "mean grain speed at depths 10-16 d, C06",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C.w_terminal.R0": {
+  "value": 1.9686398947831023,
+  "uncertainty": null,
+  "unit": "U",
+  "definition": "mean grain speed at depths 10-16 d, R0",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.dragdown.per_grain.D2": {
+  "value": 0.2141941923811064,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "O2: peak over the run (to D16) of the excess meltwater below 2 d, per grain, C04",
+  "source": "steps/3_concentration/3a_dense/figdata/3a_metrics.npz",
+  "substep": "3a"
+ },
+ "C04.dragdown.per_grain.D4": {
+  "value": 0.3881960061885796,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "O2: peak over the run (to D16) of the excess meltwater below 4 d, per grain, C04",
+  "source": "steps/3_concentration/3a_dense/figdata/3a_metrics.npz",
+  "substep": "3a"
+ },
+ "C04.dragdown.per_grain.D8": {
+  "value": 0.06485779998697253,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "O2: peak over the run (to D16) of the excess meltwater below 8 d, per grain, C04",
+  "source": "steps/3_concentration/3a_dense/figdata/3a_metrics.npz",
+  "substep": "3a"
+ },
+ "C04.dragdown.ratio_R0.D2": {
+  "value": 0.4972417150517192,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: peak M_2 per grain, C04 / R0 (sub-linear if < 0.8)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.dragdown.ratio_R0.D4": {
+  "value": 0.40018557598514554,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: peak M_4 per grain, C04 / R0 (sub-linear if < 0.8)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.dragdown.ratio_R0.D8": {
+  "value": 0.30656346699559267,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: peak M_8 per grain, C04 / R0 (sub-linear if < 0.8)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.footprint.core_ratio_R0.D16": {
+  "value": 0.2314102512191498,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: extra ice loss inside r < 1.6 d (minimum-image) of the release point, C04 / R0, at D16",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.footprint.core_ratio_R0.t2": {
+  "value": 0.4666539538162278,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: extra ice loss inside r < 1.6 d (minimum-image) of the release point, C04 / R0, at t2",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.footprint.edge_pct.D16": {
+  "value": 14.245820350027685,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "O4: mean extra loss in the outer 0.5 d of the cell (r > L/2 - 0.5 d) / control thinning, C04, D16",
+  "source": "steps/3_concentration/3a_dense/figdata/3a_metrics.npz",
+  "substep": "3a"
+ },
+ "C04.footprint.edge_pct.t2": {
+  "value": 9.111521139722619,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "O4: mean extra loss in the outer 0.5 d of the cell (r > L/2 - 0.5 d) / control thinning, C04, t2",
+  "source": "steps/3_concentration/3a_dense/figdata/3a_metrics.npz",
+  "substep": "3a"
+ },
+ "C04.footprint.r50": {
+  "value": 2.041454070563975,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "C04: radius holding 50 % of the cell-integrated extra loss at D16 (uniform value sqrt(A/2pi))",
+  "source": "steps/3_concentration/3a_dense/figdata/3a_metrics.npz",
+  "substep": "3a"
+ },
+ "C04.footprint.ring_ratio_R0.D16": {
+  "value": 0.6835137658468566,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: extra ice loss in the rest of the cell (r >= 1.6 d), C04 / R0, at D16",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.footprint.ring_ratio_R0.t2": {
+  "value": 0.7570644476805204,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: extra ice loss in the rest of the cell (r >= 1.6 d), C04 / R0, at t2",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.melt.enhancement_pct.D16": {
+  "value": 6.202711261285714,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "C04: area-averaged enhancement E = 100 x excess / control loss at D16",
+  "source": "steps/3_concentration/3a_dense/figdata/3a_metrics.npz",
+  "substep": "3a"
+ },
+ "C04.melt.excess_ice_loss.D16": {
+  "value": 0.0062144797872862425,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "C04: excess ice loss per grain over R1_n24_ctrl (area-scaled), at its D16",
+  "source": "steps/3_concentration/3a_dense/figdata/3a_metrics.npz",
+  "substep": "3a"
+ },
+ "C04.melt.excess_ice_loss.t818": {
+  "value": 0.005175060705960964,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "C04: excess ice loss per grain at t* = 8.176 (R0 D16, equal time; supplementary)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.melt.ratio_R0.D16": {
+  "value": 1.0351029099103934,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3: excess ice loss per grain C04 / R0, each at its own D16 (linear if within 0.9-1.1)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.melt.ratio_R0.t818": {
+  "value": 0.8619740636476214,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "C04: excess ice loss per grain C04 / R0 at t* = 8.176 (equal time; supplementary)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.reading.O1": {
+  "value": "hindered",
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1 declared reading, C04",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.reading.O2": {
+  "value": "sub-linear",
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2 declared reading, C04",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.reading.O3": {
+  "value": "linear",
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3 declared reading (at D16), C04",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.settling.ratio_R0.mean": {
+  "value": 0.8245947145481872,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: mean of w/w_R0 at equal grain depth, 6-16 d, C04",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.settling.ratio_R0.min": {
+  "value": 0.822547992452984,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: minimum of w/w_R0 at equal grain depth, 6-16 d, C04",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.settling.return_flow_floor": {
+  "value": 0.03919702631326225,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: return-flow estimate of the slowdown relative to R0, u_r(C04) - u_r(R0)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.settling.slowdown": {
+  "value": 0.17540528545181278,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: 1 - mean w/w_R0 (6-16 d), C04; hindered if > 0.02",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.settling.speed_D16_ratio": {
+  "value": 0.8236950207750946,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "C04: grain speed at D16 / R0",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.suction.ratio_R0": {
+  "value": 1.1445772268408732,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O5: max over t* <= 2 of the max upward v on the near-ice plane, C04 / R0",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.t_D16": {
+  "value": 9.625315746188075,
+  "uncertainty": null,
+  "unit": "d/U",
+  "definition": "C04: time at which the grain centre is 16 d below the interface",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.upwelling.per_grain_ratio_R0": {
+  "value": 0.9718211584616526,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O5: peak upward volume flux per grain (cell-mean upwelling x cell area), C04 / R0",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C04.upwelling.ratio_R0": {
+  "value": 3.8872846338466105,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O5: peak (t* <= 2) cell-mean upward part of v on the near-ice plane, C04 / R0",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.dragdown.per_grain.D2": {
+  "value": 0.3664998618496333,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "O2: peak over the run (to D16) of the excess meltwater below 2 d, per grain, C06",
+  "source": "steps/3_concentration/3a_dense/figdata/3a_metrics.npz",
+  "substep": "3a"
+ },
+ "C06.dragdown.per_grain.D4": {
+  "value": 0.7245367893921568,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "O2: peak over the run (to D16) of the excess meltwater below 4 d, per grain, C06",
+  "source": "steps/3_concentration/3a_dense/figdata/3a_metrics.npz",
+  "substep": "3a"
+ },
+ "C06.dragdown.per_grain.D8": {
+  "value": 0.1437316424085246,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "O2: peak over the run (to D16) of the excess meltwater below 8 d, per grain, C06",
+  "source": "steps/3_concentration/3a_dense/figdata/3a_metrics.npz",
+  "substep": "3a"
+ },
+ "C06.dragdown.ratio_R0.D2": {
+  "value": 0.8508121431606318,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: peak M_2 per grain, C06 / R0 (sub-linear if < 0.8)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.dragdown.ratio_R0.D4": {
+  "value": 0.7469143622370901,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: peak M_4 per grain, C06 / R0 (sub-linear if < 0.8)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.dragdown.ratio_R0.D8": {
+  "value": 0.679376584197716,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2: peak M_8 per grain, C06 / R0 (sub-linear if < 0.8)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.footprint.core_ratio_R0.D16": {
+  "value": 0.867639183237698,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: extra ice loss inside r < 1.6 d (minimum-image) of the release point, C06 / R0, at D16",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.footprint.core_ratio_R0.t2": {
+  "value": 0.9335729973101139,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: extra ice loss inside r < 1.6 d (minimum-image) of the release point, C06 / R0, at t2",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.footprint.edge_pct.D16": {
+  "value": 7.5359150031404765,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "O4: mean extra loss in the outer 0.5 d of the cell (r > L/2 - 0.5 d) / control thinning, C06, D16",
+  "source": "steps/3_concentration/3a_dense/figdata/3a_metrics.npz",
+  "substep": "3a"
+ },
+ "C06.footprint.edge_pct.t2": {
+  "value": 2.8887623384208574,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "O4: mean extra loss in the outer 0.5 d of the cell (r > L/2 - 0.5 d) / control thinning, C06, t2",
+  "source": "steps/3_concentration/3a_dense/figdata/3a_metrics.npz",
+  "substep": "3a"
+ },
+ "C06.footprint.r50": {
+  "value": 3.0369541118985937,
+  "uncertainty": null,
+  "unit": "d",
+  "definition": "C06: radius holding 50 % of the cell-integrated extra loss at D16 (uniform value sqrt(A/2pi))",
+  "source": "steps/3_concentration/3a_dense/figdata/3a_metrics.npz",
+  "substep": "3a"
+ },
+ "C06.footprint.ring_ratio_R0.D16": {
+  "value": 0.9627991301285962,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: extra ice loss in the rest of the cell (r >= 1.6 d), C06 / R0, at D16",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.footprint.ring_ratio_R0.t2": {
+  "value": 0.9780456247368343,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O4: extra ice loss in the rest of the cell (r >= 1.6 d), C06 / R0, at t2",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.melt.enhancement_pct.D16": {
+  "value": 3.10208842977102,
+  "uncertainty": null,
+  "unit": "%",
+  "definition": "C06: area-averaged enhancement E = 100 x excess / control loss at D16",
+  "source": "steps/3_concentration/3a_dense/figdata/3a_metrics.npz",
+  "substep": "3a"
+ },
+ "C06.melt.excess_ice_loss.D16": {
+  "value": 0.006172902927549917,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "C06: excess ice loss per grain over R1_n24_ctrl (area-scaled), at its D16",
+  "source": "steps/3_concentration/3a_dense/figdata/3a_metrics.npz",
+  "substep": "3a"
+ },
+ "C06.melt.excess_ice_loss.t818": {
+  "value": 0.0058684089783704665,
+  "uncertainty": null,
+  "unit": "V_g",
+  "definition": "C06: excess ice loss per grain at t* = 8.176 (R0 D16, equal time; supplementary)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.melt.ratio_R0.D16": {
+  "value": 1.0281777399893244,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3: excess ice loss per grain C06 / R0, each at its own D16 (linear if within 0.9-1.1)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.melt.ratio_R0.t818": {
+  "value": 0.9774602891915011,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "C06: excess ice loss per grain C06 / R0 at t* = 8.176 (equal time; supplementary)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.reading.O1": {
+  "value": "hindered",
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1 declared reading, C06",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.reading.O2": {
+  "value": "sub-linear",
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O2 declared reading, C06",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.reading.O3": {
+  "value": "linear",
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O3 declared reading (at D16), C06",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.settling.ratio_R0.mean": {
+  "value": 0.9498388253703808,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: mean of w/w_R0 at equal grain depth, 6-16 d, C06",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.settling.ratio_R0.min": {
+  "value": 0.9484844767719118,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: minimum of w/w_R0 at equal grain depth, 6-16 d, C06",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.settling.return_flow_floor": {
+  "value": 0.009878880308221842,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: return-flow estimate of the slowdown relative to R0, u_r(C06) - u_r(R0)",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.settling.slowdown": {
+  "value": 0.05016117462961922,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O1: 1 - mean w/w_R0 (6-16 d), C06; hindered if > 0.02",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.settling.speed_D16_ratio": {
+  "value": 0.9494776891414968,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "C06: grain speed at D16 / R0",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.suction.ratio_R0": {
+  "value": 1.0103542147712468,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O5: max over t* <= 2 of the max upward v on the near-ice plane, C06 / R0",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.t_D16": {
+  "value": 8.513882187349452,
+  "uncertainty": null,
+  "unit": "d/U",
+  "definition": "C06: time at which the grain centre is 16 d below the interface",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.upwelling.per_grain_ratio_R0": {
+  "value": 0.9972099892386401,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O5: peak upward volume flux per grain (cell-mean upwelling x cell area), C06 / R0",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ },
+ "C06.upwelling.ratio_R0": {
+  "value": 1.7728177586464713,
+  "uncertainty": null,
+  "unit": "",
+  "definition": "O5: peak (t* <= 2) cell-mean upward part of v on the near-ice plane, C06 / R0",
+  "source": "steps/3_concentration/3a_dense/scripts/analyse_3a.py",
+  "substep": "3a"
+ }
+}

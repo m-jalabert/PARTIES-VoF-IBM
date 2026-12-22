@@ -3,7 +3,7 @@
 **Plan:** `PLAN.md` §7 step 3, §4.3 (group C). **Inputs:** 0a–0c (tools, jfm_lib),
 1a–1c (R0 = cut24 = C08, its control `R1_n24_ctrl`, the dt/grid errors, the core/ring finding),
 2b (core/ring bookkeeping, early-suction metric, ×1.5 cost factor).
-**State:** running (submitted 2026-12-13); see State at the end.
+**State:** done, accepted by the user 2026-12-22 (3b = C12 + C16); see State at the end and REPORT.md.
 
 ## Goal
 
@@ -121,3 +121,6 @@ Balance 2026-12-13: 346.6k SU left of 400k. Scratch 7.1 / 100 TB.
 
 - 2026-12-13: plan written (decks dry-built in the session scratchpad only); waiting for approval.
 - 2026-12-13: plan approved by the user. Decks built in `inputs/`; diffs against the default R0 deck as declared, plus `time_max` (10.5 / 10.0). Strips not built (`--no-strip`; control = `R1_n24_ctrl`). Submitted `C04_n24` job 22695622 (wholenode 1 × 16 h), `C06_n24` job 22695623 (wholenode 3 × 11 h). Builder SU 726 / 1555 (×1.6 → 1.16k / 2.49k). **Next:** first-hour `jfm_health.py` if a session is open, G1/G2 at the end; analysis from raw (`JFM_ALLOW_RAW=1`); P5 by the user.
+- 2026-12-13: both COMPLETED (C04 5.4 h, 690 SU; C06 2.6 h, 999 SU; 1.69k SU total, under the 3.65k estimate).
+- 2026-12-22: health PASS ×2 (end of run; no first-hour check, no session open), G2 PASS (D16 at t* 9.63 / 8.51), G3 PASS (R0 re-scored = 2b). runs.csv edited by hand (done, su_used, health). Analysis from raw: ice maps (`jfm_icemap_raw.py`), early near-ice plane (`scripts/near_plane_raw.py`), `analyse_3a.py`, `figs_3a.py` (C-a…C-f), `build_ledger.py` (76 keys). Result: O1 hindered (−17.5 %, −5.0 %), O2 sub-linear, O3 linear at D16 (equal time: C04 0.86); confinement law puts R0 at 0.92 of an isolated grain. Declared rule → 3b = C12 + C16. **Next:** user review; P5 by the user (archive limit 2026-12-27).
+- 2026-12-22: accepted by the user. Next: 3b (C12 + C16) in a new conversation; P5 by the user (archive limit 2026-12-27).

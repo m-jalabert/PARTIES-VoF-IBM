@@ -1,0 +1,7 @@
+C04  L 4 nA 0.0625 tD16 9.625  dVI/Vg 0.00621  E 6.203%  ice/R0 1.035  core/ring D16 0.23/0.68  t2 0.47/0.76  M2/4/8 0.50/0.40/0.31  w 0.8246 [0.8225]  ur 0.0516  supp 1.14 up 3.89
+      core%/ring% D16 -45.3/14.4 r_ring 1.98  edge/mean 2.30 (t2 2.94)  r50 2.04/1.60  plane-mean |v| 1.24e-09  {'O1': 'hindered', 'O1_slowdown': 0.17540528545181278, 'O1_return_flow_floor': 0.03919702631326225, 'O2': 'sub-linear', 'O3': 'linear'}
+C06  L 6 nA 0.0278 tD16 8.514  dVI/Vg 0.00617  E 3.102%  ice/R0 1.028  core/ring D16 0.87/0.96  t2 0.93/0.98  M2/4/8 0.85/0.75/0.68  w 0.9498 [0.9485]  ur 0.0223  supp 1.01 up 1.77
+      core%/ring% D16 -51.4/7.5 r_ring 2.98  edge/mean 2.43 (t2 2.20)  r50 3.04/2.39  plane-mean |v| 4.60e-10  {'O1': 'hindered', 'O1_slowdown': 0.05016117462961922, 'O1_return_flow_floor': 0.009878880308221842, 'O2': 'sub-linear', 'O3': 'linear'}
+R0   L 8 nA 0.0156 tD16 8.176  dVI/Vg 0.00600  E 1.769%  ice/R0 1.000  core/ring D16 1.00/1.00  t2 1.00/1.00  M2/4/8 1.00/1.00/1.00  w 1.0000 [1.0000]  ur 0.0124  supp 1.00 up 1.00
+      core%/ring% D16 -53.6/4.1 r_ring 3.85  edge/mean 2.28 (t2 1.33)  r50 3.98/3.19  plane-mean |v| 3.23e-10  
+G3 0.0 True  3b: C12 + C16
